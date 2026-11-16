@@ -47,7 +47,7 @@ make smoke       # Generate a small demo under ignored tmp/, not tracked docs/
 make serve       # Serve checked-in dashboard on loopback port 8000
 make lint        # Run `ruff check .` and `ruff format --check .`
 make format      # Auto-format code and tests with Ruff
-make test-fast   # Run unit and integration tests without Playwright (`-m "not e2e"`, ~2s)
+make test-fast   # Run unit and integration tests without Playwright (`-m "not e2e"`, ~25s)
 make test        # Run all tests including Playwright desktop/mobile E2E
 make cov         # Run full suite with statement + branch coverage (`--cov-report=term-missing`)
 make demo        # Regenerate offline benchmark summaries, SVGs, and `docs/index.html`

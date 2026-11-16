@@ -23,6 +23,11 @@ dev = [
   "ruff>=0.6",
   "playwright>=1.48",
 ]
+# Regenerate the submitted paper's figures (reports/submission/make_figures.py)
+paper = [
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+]
 
 [project.scripts]
 apart-epistemics = "apart_epistemics.cli:main"

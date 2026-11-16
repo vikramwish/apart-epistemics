@@ -24,7 +24,7 @@ lint: ## Run Ruff static analysis and format check
 format: ## Format source and test files with Ruff
 	$(RUFF) format .
 
-test-fast: ## Run unit and integration tests without browser E2E (~2s)
+test-fast: ## Run unit and integration tests without browser E2E (~25s)
 	$(PYTEST) -m "not e2e" -v
 
 test: ## Run full test suite including Playwright E2E

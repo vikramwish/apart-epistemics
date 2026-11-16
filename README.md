@@ -74,6 +74,32 @@ Verified from `apart-epistemics demo --out reports/results --site docs` (`11` Tr
 
 ---
 
+## Reproduce the paper
+
+Everything below runs offline from the committed results; no API keys or model calls.
+
+```bash
+make install
+.venv/bin/python -m pip install -e ".[paper]"   # matplotlib + numpy for the figures
+
+# P0-P4 audit: re-derives numeric_analysis.json, Wilcoxon/Holm families, LOTO, cross-terms (~20s)
+.venv/bin/python scripts/audit_and_reproduce_p0_p4.py
+
+# Pre-registered controls analysis (prints JSON; matches results/polyphony-controls/preregistered_analysis.json)
+.venv/bin/python scripts/analyze_controls_preregistered.py \
+  results/polyphony-p0-p4/numeric_runs.jsonl results/polyphony-controls/numeric_runs.jsonl
+
+# Paper figures and PDF (requires a TeX distribution with latexmk)
+cd reports/submission && ../../.venv/bin/python make_figures.py && latexmk -pdf main.tex
+```
+
+The replication audit (`scripts/audit_replication_2025.py`) needs the replication's raw
+JSONL, which is too large for git; its outputs (`audit_replication_report.json`,
+`preregistered_analysis.json`) and the raw files' SHA-256 checksums are committed under
+[`results/polyphony-replication-2025/`](results/polyphony-replication-2025/).
+
+---
+
 ## Features
 
 - **Dual-Track Simulation Engine** ([`engine/`](src/apart_epistemics/engine/)): Lightweight peer-exchange communication graph supporting both categorical calibration/open-debate rounds (`GROUND_TRUTH`, `OPEN_DEBATE`) and damped `log10` quantitative belief updating across `C1`–`C6` and clean-room `P0`–`P4` Cross-Architecture Polyphony & Dialectical Counter-Anchoring, with hierarchical between/within-model Page decomposition ([`metrics.py`](src/apart_epistemics/metrics.py)), pre-registered `polyphony_contrast_matrix` inference, and shared Holm-Bonferroni contrast analysis ([`contrasts.py`](src/apart_epistemics/engine/contrasts.py)).
@@ -99,6 +125,7 @@ flowchart LR
 ```
 
 - **Library code ([`src/apart_epistemics/`](src/apart_epistemics/))**: Modular subpackages for [`datasets/`](src/apart_epistemics/datasets/), [`backends/`](src/apart_epistemics/backends/), [`engine/`](src/apart_epistemics/engine/), and [`report/`](src/apart_epistemics/report/), alongside [`models.py`](src/apart_epistemics/models.py), [`parsers.py`](src/apart_epistemics/parsers.py), [`metrics.py`](src/apart_epistemics/metrics.py), [`summarizer.py`](src/apart_epistemics/summarizer.py), [`cli.py`](src/apart_epistemics/cli.py), and PEP 561 [`py.typed`](src/apart_epistemics/py.typed).
+- **Research artifacts**: run configs and task banks in [`configs/`](configs/), pre-registrations in [`docs/`](docs/), recorded live runs in [`results/`](results/) (see its [README](results/README.md)), audit/analysis scripts in [`scripts/`](scripts/), and the paper, reports, and figures in [`reports/`](reports/) ([`reports/submission/`](reports/submission/) holds the paper source).
 - **Testing & Automation ([`tests/`](tests/), [`Makefile`](Makefile), [`CONTRIBUTING.md`](CONTRIBUTING.md))**: Shared pytest fixtures in [`tests/conftest.py`](tests/conftest.py), per-module unit/integration files, strict `e2e` Playwright marker, Ruff complexity/format gates (`C90 <= 16`), and GitHub Actions branch-coverage CI.
 
 ---
@@ -267,7 +294,7 @@ math, provider, CLI, and browser checks. Tests run offline with zero API charges
 
 ```bash
 make lint       # ruff check . && ruff format --check .
-make test-fast  # pytest -m "not e2e" -v (~2s)
+make test-fast  # pytest -m "not e2e" -v (~25s)
 make cov        # pytest --cov=apart_epistemics --cov-report=term-missing -v
 ```
 
