@@ -1,0 +1,28 @@
+{
+  "output_sha256": {
+    "REPORT.md": "09307890dcf7d3aa07f8955ba0ef29ff94aaadfeab2cc1fc5b68dd9fa734dd15",
+    "audit.json": "5b71b7d7f29ff289b76799d6be8b008dce410e3418ec4dedf5e4c1c4fa243346",
+    "probability_diagnostics.pdf": "56fbc8a127d40452d38daebc497557f3d0cb9a5ff74a01905136a7620ea4ee12",
+    "probability_diagnostics.png": "0771a69614361f6bb9dcfe1da3df2af5312aeb4c5a47be766a0cbb88ad5d6c42",
+    "source_snapshots/falcon9_catalog.html": "08dce20acb8d62b90b4ba9d4cc68994b59320ba54133b19d850e068fb9cf813a",
+    "source_snapshots/nea_2025.png": "a1dc2ff09094a09e988ba1696ed753f2aaf52bf1e04fc934f98997f1d7b9646e",
+    "task_values.json": "cf960d3617c5f2d305f77b4916da576e29f83c574f474b060c072df8609cc985"
+  },
+  "audit_implementation_sha256": {
+    "/Users/vikramviswanath/apart_epistemics/scripts/report_study3_audit.py": "159b2fafb71c5b9e1aca5165df10c9f3a77686fd74d93f8096bb871cbac4ab6c",
+    "scripts/audit_study3.py": "c8bf7ec2f31e33f38f578f6d021d145f937c43fab5ca6ebf47d2c98bf04d211a",
+    "tests/test_study3_audit.py": "b34d861b0904888d89e22f41289a2526bddc5f55f15c26cdfa49bf29dc6a673e",
+    "docs/study3_source_review.json": "9c3863896301562385116e7f086dcf902afce846eefc8a68f05f76ac5d41bd8c"
+  },
+  "original_inputs_sha256": {
+    "results/study3-judge-panels/run.jsonl": "6c978623735ad9ce152eaea7fb0d0819d86b87f121deada356e92402d832712b",
+    "results/study3-judge-panels/api_attempts.jsonl": "aaddc4a1ad93480b49a81c98ee0929c4cbc7ca90905fadc59e7f75162da4af64",
+    "results/study3-judge-panels/manifest.json": "988be011611e38fd3109a777adfbb776199b7b6cf2a19452bb0668372217bbaa",
+    "results/study3-judge-panels/execution.json": "167e4d809d8f1388ea8b598a46b9bac4cf851da9cc6145d690c1d5109726448f",
+    "results/study3-judge-panels/budget.json": "c692ca4d49571b5eced4f11ede8fab552ec678a8cf7ff59ec1e4aa31d1f32590",
+    "results/study3-judge-panels/preregistered_analysis.json": "8c7d4949dd3f37b06835eb84f6a4286eac393959363e67c16a577517ed432a3e",
+    "configs/study3_claims.json": "7e2c437ea0e835165c14fe48bfaef52c1b140216e37c7709b74352a5c7eea2dd",
+    "configs/polyphony_replication_tasks_2025.filtered.json": "bba84b16e9ee43775f41d020bdb2891003b04a99c82d21d7228b83aa4b46aafe",
+    "docs/PREREGISTRATION_study3_judge_panels.md": "7e304fbc120d880eb8840266755a83997873a91f5853cd30ea55dfaf12424604"
+  }
+}

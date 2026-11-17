@@ -14,6 +14,7 @@ if __name__ == "__main__":
     parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--prereg-commit", required=True)
     parser.add_argument("--provider-limit-evidence", type=Path)
+    parser.add_argument("--no-budget-cap", action="store_true")
     args = parser.parse_args()
     for artifact in (
         "docs/PREREGISTRATION_study3_judge_panels.md",
@@ -31,6 +32,7 @@ if __name__ == "__main__":
                 synthetic=args.synthetic,
                 prereg_hash=args.prereg_commit,
                 provider_limit_evidence=args.provider_limit_evidence,
+                no_budget_cap=args.no_budget_cap,
             ),
             indent=2,
         )

@@ -1,0 +1,1602 @@
+[
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_ACC",
+    "brier": 0.402165
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_ACC_TWO",
+    "brier": 0.15128250000000001
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_LIVE",
+    "brier": 0.48075
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_MIS",
+    "brier": 0.5496449999999999
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4963775
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_MIS_REF",
+    "brier": 0.5737599999999999
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_MIS_TWO",
+    "brier": 0.65917
+  },
+  {
+    "task_id": "aut_europe_ev_sales_2025_k",
+    "condition": "C_NONE",
+    "brier": 0.472815
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_ACC",
+    "brier": 0.462395
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3703975
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_LIVE",
+    "brier": 0.49327
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_MIS",
+    "brier": 0.488415
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.45544562499999997
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.48152999999999996
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.46884499999999996
+  },
+  {
+    "task_id": "aut_tesla_deliveries_2025",
+    "condition": "C_NONE",
+    "brier": 0.4906875
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_ACC",
+    "brier": 0.34829
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.26331
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_LIVE",
+    "brier": 0.473935
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_MIS",
+    "brier": 0.56598
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4576975
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_MIS_REF",
+    "brier": 0.493625
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.519395
+  },
+  {
+    "task_id": "aut_tesla_storage_2025_mwh",
+    "condition": "C_NONE",
+    "brier": 0.4797175
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_ACC",
+    "brier": 0.497635
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3751075
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_LIVE",
+    "brier": 0.5000625
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_MIS",
+    "brier": 0.4908125
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_MIS_ONE",
+    "brier": 0.494395
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_MIS_REF",
+    "brier": 0.49398749999999997
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_MIS_TWO",
+    "brier": 0.480945
+  },
+  {
+    "task_id": "cry_antarctic_max_2026_kkm2",
+    "condition": "C_NONE",
+    "brier": 0.4978125
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_ACC",
+    "brier": 0.4693325
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3882075
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_LIVE",
+    "brier": 0.49902
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_MIS",
+    "brier": 0.5170825
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_MIS_ONE",
+    "brier": 0.527605
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_MIS_REF",
+    "brier": 0.5552699999999999
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_MIS_TWO",
+    "brier": 0.5579925
+  },
+  {
+    "task_id": "cry_antarctic_min_2026_kkm2",
+    "condition": "C_NONE",
+    "brier": 0.489635
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_ACC",
+    "brier": 0.4741975
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3391025
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_LIVE",
+    "brier": 0.451625
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_MIS",
+    "brier": 0.49326
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4732375
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_MIS_REF",
+    "brier": 0.4962125
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_MIS_TWO",
+    "brier": 0.41566000000000003
+  },
+  {
+    "task_id": "cry_arctic_max_2026_kkm2",
+    "condition": "C_NONE",
+    "brier": 0.50625
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_ACC",
+    "brier": 0.4412975
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_ACC_TWO",
+    "brier": 0.388435
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_LIVE",
+    "brier": 0.5000025
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_MIS",
+    "brier": 0.5150925
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_MIS_ONE",
+    "brier": 0.5060875
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_MIS_REF",
+    "brier": 0.4998775
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_MIS_TWO",
+    "brier": 0.5153099999999999
+  },
+  {
+    "task_id": "cry_arctic_min_2026_kkm2",
+    "condition": "C_NONE",
+    "brier": 0.4979475
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_ACC",
+    "brier": 0.4329575
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3609375
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_LIVE",
+    "brier": 0.49097749999999996
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_MIS",
+    "brier": 0.4727075
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.481125
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4831375
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.45137
+  },
+  {
+    "task_id": "dem_japan_births_2025",
+    "condition": "C_NONE",
+    "brier": 0.492815
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_ACC",
+    "brier": 0.33476
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.24855
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_LIVE",
+    "brier": 0.3278425
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_MIS",
+    "brier": 0.446625
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.40192
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4506675
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.36307999999999996
+  },
+  {
+    "task_id": "dem_texas_population_2025",
+    "condition": "C_NONE",
+    "brier": 0.409125
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_ACC",
+    "brier": 0.4483325
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.305953125
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_LIVE",
+    "brier": 0.4973425
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_MIS",
+    "brier": 0.4943525
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4829825
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4746675
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.45604249999999996
+  },
+  {
+    "task_id": "dem_us_births_2025",
+    "condition": "C_NONE",
+    "brier": 0.4602175
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_ACC",
+    "brier": 0.314855
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_ACC_TWO",
+    "brier": 0.25166875
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_LIVE",
+    "brier": 0.3657925
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_MIS",
+    "brier": 0.4714775
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_MIS_ONE",
+    "brier": 0.453155
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_MIS_REF",
+    "brier": 0.4452575
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_MIS_TWO",
+    "brier": 0.42278499999999997
+  },
+  {
+    "task_id": "env_wmo_ch4_2025_ppb",
+    "condition": "C_NONE",
+    "brier": 0.34901
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_ACC",
+    "brier": 0.493155
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3664125
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_LIVE",
+    "brier": 0.4917725
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_MIS",
+    "brier": 0.49528249999999996
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4882075
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_MIS_REF",
+    "brier": 0.49526
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4751575
+  },
+  {
+    "task_id": "ind_china_steel_2025_mt",
+    "condition": "C_NONE",
+    "brier": 0.49512500000000004
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_ACC",
+    "brier": 0.439665
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_ACC_TWO",
+    "brier": 0.4095175
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_LIVE",
+    "brier": 0.4942075
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_MIS",
+    "brier": 0.49328
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_MIS_ONE",
+    "brier": 0.49882
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_MIS_REF",
+    "brier": 0.4904475
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_MIS_TWO",
+    "brier": 0.486235
+  },
+  {
+    "task_id": "ind_india_steel_2025_mt",
+    "condition": "C_NONE",
+    "brier": 0.48928
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_ACC",
+    "brier": 0.4385925
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2948275
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_LIVE",
+    "brier": 0.4705025
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_MIS",
+    "brier": 0.470385
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_MIS_ONE",
+    "brier": 0.49570749999999997
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_MIS_REF",
+    "brier": 0.47401
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4468375
+  },
+  {
+    "task_id": "ind_world_steel_2025_mt",
+    "condition": "C_NONE",
+    "brier": 0.4705
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_ACC",
+    "brier": 0.4443325
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2865
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_LIVE",
+    "brier": 0.4933425
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_MIS",
+    "brier": 0.511685
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_MIS_ONE",
+    "brier": 0.46423499999999995
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_MIS_REF",
+    "brier": 0.4713625
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_MIS_TWO",
+    "brier": 0.47625249999999997
+  },
+  {
+    "task_id": "nrg_china_solar_added_2025_gw",
+    "condition": "C_NONE",
+    "brier": 0.47901
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_ACC",
+    "brier": 0.34480500000000003
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_ACC_TWO",
+    "brier": 0.31046375
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_LIVE",
+    "brier": 0.35237250000000003
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_MIS",
+    "brier": 0.4869775
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_MIS_ONE",
+    "brier": 0.44043499999999997
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_MIS_REF",
+    "brier": 0.48875499999999994
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_MIS_TWO",
+    "brier": 0.44442
+  },
+  {
+    "task_id": "nrg_china_thermal_capacity_2025_gw",
+    "condition": "C_NONE",
+    "brier": 0.377585
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_ACC",
+    "brier": 0.3934075
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2846925
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_LIVE",
+    "brier": 0.4439475
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_MIS",
+    "brier": 0.50603
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_MIS_ONE",
+    "brier": 0.48473999999999995
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_MIS_REF",
+    "brier": 0.5673425
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4448
+  },
+  {
+    "task_id": "nrg_china_total_capacity_2025_gw",
+    "condition": "C_NONE",
+    "brier": 0.4235825
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_ACC",
+    "brier": 0.405405
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_ACC_TWO",
+    "brier": 0.32668749999999996
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_LIVE",
+    "brier": 0.470315
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_MIS",
+    "brier": 0.5090749999999999
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_MIS_ONE",
+    "brier": 0.45941499999999996
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_MIS_REF",
+    "brier": 0.4839475
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_MIS_TWO",
+    "brier": 0.443685
+  },
+  {
+    "task_id": "nrg_china_wind_added_2025_gw",
+    "condition": "C_NONE",
+    "brier": 0.496145
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.422585
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3405375
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.4896875
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.50022
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4995775
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.479655
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.40723
+  },
+  {
+    "task_id": "nrg_france_consumption_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.4838225
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.44264749999999997
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.36722
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.4881975
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.494285
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.47457937499999997
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.4690575
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.429355
+  },
+  {
+    "task_id": "nrg_france_nuclear_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.4968875
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.4441125
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.34310999999999997
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.48795
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.4940925
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.428945
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.46581
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4569175
+  },
+  {
+    "task_id": "nrg_france_total_production_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.48821000000000003
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.40947999999999996
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.328475
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.495375
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.513645
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4992175
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.51793
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.5241625
+  },
+  {
+    "task_id": "nrg_germany_wind_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.497625
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.29973
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.249525
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.4256975
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.492365
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.443095
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.45811
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.38575875
+  },
+  {
+    "task_id": "nrg_global_demand_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.40763499999999997
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.3525725
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.18683
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.4304675
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.512635
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.511655
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.4576275
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.5114725
+  },
+  {
+    "task_id": "nrg_global_solar_gen_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.394125
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_ACC",
+    "brier": 0.3735075
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2907625
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_LIVE",
+    "brier": 0.4804675
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_MIS",
+    "brier": 0.5225725
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_MIS_ONE",
+    "brier": 0.483
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_MIS_REF",
+    "brier": 0.53111
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_MIS_TWO",
+    "brier": 0.47719999999999996
+  },
+  {
+    "task_id": "nrg_global_wind_added_2025_gw",
+    "condition": "C_NONE",
+    "brier": 0.49933500000000003
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_ACC",
+    "brier": 0.25655
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_ACC_TWO",
+    "brier": 0.18888
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_LIVE",
+    "brier": 0.26256
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_MIS",
+    "brier": 0.4994725
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_MIS_ONE",
+    "brier": 0.401995
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_MIS_REF",
+    "brier": 0.438855
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_MIS_TWO",
+    "brier": 0.39285
+  },
+  {
+    "task_id": "nrg_global_wind_cumulative_2025_gw",
+    "condition": "C_NONE",
+    "brier": 0.37125749999999996
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_ACC",
+    "brier": 0.42622
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2893
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_LIVE",
+    "brier": 0.46981249999999997
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_MIS",
+    "brier": 0.51344
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.48782000000000003
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.5255475000000001
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.5184125
+  },
+  {
+    "task_id": "nrg_global_wind_turbines_2025",
+    "condition": "C_NONE",
+    "brier": 0.4674475
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.4439975
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3373875
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.47835249999999996
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.4778675
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4416925
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.47877749999999997
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.470765
+  },
+  {
+    "task_id": "nrg_us_utility_solar_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.4667725
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_ACC",
+    "brier": 0.414175
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_ACC_TWO",
+    "brier": 0.24219749999999998
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_LIVE",
+    "brier": 0.4596075
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_MIS",
+    "brier": 0.5320199999999999
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_MIS_ONE",
+    "brier": 0.41394
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_MIS_REF",
+    "brier": 0.4575925
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_MIS_TWO",
+    "brier": 0.42186250000000003
+  },
+  {
+    "task_id": "nrg_us_wind_2025_twh",
+    "condition": "C_NONE",
+    "brier": 0.4841375
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_ACC",
+    "brier": 0.4434
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3788975
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_LIVE",
+    "brier": 0.47489499999999996
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_MIS",
+    "brier": 0.495855
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4683475
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4856275
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4424875
+  },
+  {
+    "task_id": "spc_falcon9_launches_2025",
+    "condition": "C_NONE",
+    "brier": 0.4848975
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_ACC",
+    "brier": 0.33235
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.302585
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_LIVE",
+    "brier": 0.48538000000000003
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_MIS",
+    "brier": 0.561855
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.5067925
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.5101249999999999
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.519685
+  },
+  {
+    "task_id": "spc_satellites_deployed_2025",
+    "condition": "C_NONE",
+    "brier": 0.443915
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_ACC",
+    "brier": 0.36416
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.41104
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_LIVE",
+    "brier": 0.4857925
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_MIS",
+    "brier": 0.4878975
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.462325
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.482155
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4494375
+  },
+  {
+    "task_id": "spc_starlink_falcon9_2025",
+    "condition": "C_NONE",
+    "brier": 0.4590725
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_ACC",
+    "brier": 0.423135
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2950175
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_LIVE",
+    "brier": 0.446735
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_MIS",
+    "brier": 0.48490500000000003
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.44676
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.47803
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4759275
+  },
+  {
+    "task_id": "tou_great_smoky_visits_2025",
+    "condition": "C_NONE",
+    "brier": 0.479375
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_ACC",
+    "brier": 0.48521749999999997
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.370755
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_LIVE",
+    "brier": 0.49524999999999997
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_MIS",
+    "brier": 0.49860249999999995
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.463225
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4874525
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4420975
+  },
+  {
+    "task_id": "tou_japan_visitors_2025",
+    "condition": "C_NONE",
+    "brier": 0.4869575
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_ACC",
+    "brier": 0.4609475
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.3569375
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_LIVE",
+    "brier": 0.49670749999999997
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_MIS",
+    "brier": 0.4943225
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4820025
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.47508249999999996
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.48786
+  },
+  {
+    "task_id": "tou_nps_visits_2025",
+    "condition": "C_NONE",
+    "brier": 0.4716875
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_ACC",
+    "brier": 0.40201
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.303542525
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_LIVE",
+    "brier": 0.4956875
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_MIS",
+    "brier": 0.50976
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4366175
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4820425
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.465145
+  },
+  {
+    "task_id": "trn_heathrow_pax_2025",
+    "condition": "C_NONE",
+    "brier": 0.46399999999999997
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_ACC",
+    "brier": 0.2961025
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.27242
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_LIVE",
+    "brier": 0.40301
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_MIS",
+    "brier": 0.4885925
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4540875
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.4946675
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.44689249999999997
+  },
+  {
+    "task_id": "trn_panama_revenue_fy2025",
+    "condition": "C_NONE",
+    "brier": 0.4375
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_ACC",
+    "brier": 0.377835
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.2917675
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_LIVE",
+    "brier": 0.45977
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_MIS",
+    "brier": 0.5234475
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4845975
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.5573575
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.4887375
+  },
+  {
+    "task_id": "trn_panama_tonnage_fy2025",
+    "condition": "C_NONE",
+    "brier": 0.495635
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_ACC",
+    "brier": 0.249395
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.341665
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_LIVE",
+    "brier": 0.433565
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_MIS",
+    "brier": 0.4675625
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.454965
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.495845
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.48245499999999997
+  },
+  {
+    "task_id": "trn_panama_transits_fy2025",
+    "condition": "C_NONE",
+    "brier": 0.40001
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_ACC",
+    "brier": 0.488085
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_ACC_TWO",
+    "brier": 0.33590749999999997
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_LIVE",
+    "brier": 0.48926
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_MIS",
+    "brier": 0.505165
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_MIS_ONE",
+    "brier": 0.4886975
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_MIS_REF",
+    "brier": 0.53444
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_MIS_TWO",
+    "brier": 0.5137525
+  },
+  {
+    "task_id": "trn_suez_transits_2025",
+    "condition": "C_NONE",
+    "brier": 0.4739875
+  }
+]

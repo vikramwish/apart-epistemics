@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
+import sys
 import threading
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -62,8 +64,8 @@ class RequestJournal:
 
     def __call__(self, url, headers, payload):
         with self.lock:
-            if self.spend >= 15:
-                raise BudgetExceededError("Actual reported spend reached $15")
+            if self.ledger is not None and self.spend >= self.ledger.cap:
+                raise BudgetExceededError("Actual reported spend reached configured cap")
         with self.gate:
             self.gate.wait_for(lambda: self.active < (4 if self.failures_5xx >= 3 else 8))
             self.active += 1
@@ -73,8 +75,11 @@ class RequestJournal:
             entry["response"] = response
             return response
         except Exception as exc:
-            # Do not persist upstream exception messages, which can echo credentials.
             entry["error_type"] = type(exc).__name__
+            secret = headers.get("Authorization", "").removeprefix("Bearer ")
+            detail = str(exc)
+            entry["error_message"] = detail.replace(secret, "[REDACTED]") if secret else detail
+            entry["http_status"] = getattr(exc.__cause__, "code", None)
             if isinstance(exc, TransientBackendError) and "HTTP 5" in str(exc):
                 with self.lock:
                     self.failures_5xx += 1
@@ -108,6 +113,32 @@ class RequestJournal:
                         ),
                         flush=True,
                     )
+
+
+class AdaptionKeyPool:
+    """Rotate configured keys without multiplying the worker limit or budget."""
+
+    def __init__(self, journal, ledger):
+        names = ("ADAPTION_API_KEY", "ADAPTION_API_KEY2", "ADAPTION_API_KEY3", "ADAPTION_API_KEY4")
+        keys = list(dict.fromkeys(os.environ[n] for n in names if os.environ.get(n)))
+        if not keys:
+            raise ValueError("No Adaption API key configured")
+        self.backends = []
+        self.lock = threading.Lock()
+        self.next_key = 0
+        for key in keys:
+            backend = AdaptionBackend(api_key=key, transport=journal)
+            backend.budget_ledger = ledger
+            backend.retry_sleep = lambda delay: time.sleep(
+                min(65, max(5, delay)) + random.uniform(0.5, 4)
+            )
+            self.backends.append(backend)
+
+    def for_model(self, model):
+        with self.lock:
+            backend = self.backends[self.next_key % len(self.backends)]
+            self.next_key += 1
+        return backend.for_model(model)
 
 
 class SyntheticBackend:
@@ -191,6 +222,7 @@ def run(
     synthetic: bool,
     prereg_hash: str,
     provider_limit_evidence: Path | None = None,
+    no_budget_cap: bool = False,
 ):
     """Each worker owns one panel; only earlier judges in that panel inform live prompts."""
     output.mkdir(parents=True, exist_ok=True)
@@ -224,7 +256,7 @@ def run(
     lock_path = output / "run.lock"
     lock_fd = lock_path.open("x")
     try:
-        return _run_locked(claims, output, records, synthetic)
+        return _run_locked(claims, output, records, synthetic, no_budget_cap=no_budget_cap)
     finally:
         lock_fd.close()
         lock_path.unlink()
@@ -242,22 +274,59 @@ def load_completed(records):
     return completed
 
 
-def _run_locked(claims, output, records, synthetic):
+def reconcile_journal(journal, completed):
+    """Resume only a drained run with every successful response in a saved judge row.
+
+    Retain all unknown-charge allowances; never refund failed attempts or assume them free.
+    """
+    if not journal.path.exists():
+        return
+    entries = [json.loads(line) for line in journal.path.read_text().splitlines()]
+    ledger = journal.ledger
+    if len(entries) != ledger.requests:
+        raise ValueError("Unjournaled/in-flight requests require manual reconciliation")
+    responses = sum("response" in r for r in entries)
+    saved_responses = sum(len(r["attempts"]) for r in completed.values())
+    if responses != saved_responses:
+        raise ValueError("Unsaved successful responses require manual reconciliation")
+    costs = [r.get("response", {}).get("usage", {}).get("cost") for r in entries]
+    journal.spend = sum(c for c in costs if isinstance(c, int | float) and c >= 0)
+    journal.unknown = sum(not isinstance(c, int | float) or c < 0 for c in costs)
+    expected = journal.spend + journal.unknown * ledger.per_request
+    if abs(expected - ledger.reserved) > 1e-8:
+        raise ValueError("Ledger and journal disagree; manual reconciliation required")
+    journal.calls = len(entries)
+    # Old error rows omitted status. Conservatively keep the four-worker fallback.
+    journal.failures_5xx = sum(
+        r.get("http_status", 500) in range(500, 600) for r in entries if "error_type" in r
+    )
+    write_json_atomic(
+        journal.path.parent / "resume_reconciliation.json",
+        {
+            "reconciled_at": now(),
+            "requests": journal.calls,
+            "reported_spend_usd": journal.spend,
+            "unknown_attempts": journal.unknown,
+            "retained_reserved_usd": ledger.reserved,
+            "all_successful_responses_saved": True,
+            "accounting": "known charges plus full retained allowances for unknown charges",
+        },
+    )
+
+
+def _run_locked(claims, output, records, synthetic, *, no_budget_cap=False):
     completed = load_completed(records)
     journal = RequestJournal(output / "api_attempts.jsonl")
-    if not synthetic and journal.path.exists():
-        raise ValueError(
-            "Live resume needs reconciliation of provider spend; refusing automatically"
-        )
     backend = None
     if not synthetic:
-        backend = AdaptionBackend(transport=journal)
-        # Preserve Adaption's production retry delays when injecting the journal transport.
-        backend.retry_sleep = lambda delay: time.sleep(
-            min(65, max(5, delay)) + random.uniform(0.5, 4)
-        )
-        backend.budget_ledger = SettledBudgetLedger(output / "budget.json", 15, 0.04)
-        journal.ledger = backend.budget_ledger
+        if no_budget_cap:
+            amendment = json.loads((output / "budget_amendment.json").read_text())
+            if amendment.get("user_authorized_no_cap") is not True:
+                raise ValueError("Uncapped execution requires recorded user authorization")
+        cap = sys.float_info.max if no_budget_cap else 15
+        journal.ledger = SettledBudgetLedger(output / "budget.json", cap, 0.04)
+        reconcile_journal(journal, completed)
+        backend = AdaptionKeyPool(journal, journal.ledger)
     # Task blocks keep all comparisons represented before starting another task.
     task_ids = list(dict.fromkeys(c["task_id"] for c in claims))
     random.Random(42).shuffle(task_ids)
@@ -308,6 +377,7 @@ def _run_locked(claims, output, records, synthetic):
         "reported_spend_usd": journal.spend,
         "unknown_charges": journal.unknown,
         "final_workers": workers,
+        "budget_cap_usd": None if no_budget_cap else 15,
         "elapsed_s": time.monotonic() - journal.started,
     }
     write_json_atomic(output / "execution.json", summary)

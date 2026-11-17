@@ -1,0 +1,10 @@
+{
+  "synthetic": false,
+  "stopped_budget": false,
+  "api_attempts": 15861,
+  "reported_spend_usd": 6.8468742859399905,
+  "unknown_charges": 2575,
+  "final_workers": 4,
+  "budget_cap_usd": null,
+  "elapsed_s": 15547.197785208991
+}

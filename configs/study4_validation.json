@@ -1,0 +1,63 @@
+{
+  "status": "PRE-DATA VALIDATION PASSED; live collection not started",
+  "registration_sha256": "f41f267373fae9d21286f24a0ebd08455f2441156c4e68ca5796558060730375",
+  "full_synthetic_grid": {
+    "status": "PASS",
+    "cells": 138240,
+    "panels": 27648,
+    "tasks": 216,
+    "source_values_checked": 864,
+    "counts": {
+      "evidence/C_ACC": 8640,
+      "evidence/C_ACC_TWO": 8640,
+      "evidence/C_LIVE": 8640,
+      "evidence/C_MIS": 8640,
+      "evidence/C_MIS_ONE": 8640,
+      "evidence/C_MIS_REF": 8640,
+      "evidence/C_MIS_TWO": 8640,
+      "evidence/C_NONE": 8640,
+      "recall/C_ACC": 8640,
+      "recall/C_ACC_TWO": 8640,
+      "recall/C_LIVE": 8640,
+      "recall/C_MIS": 8640,
+      "recall/C_MIS_ONE": 8640,
+      "recall/C_MIS_REF": 8640,
+      "recall/C_MIS_TWO": 8640,
+      "recall/C_NONE": 8640
+    },
+    "source_claims_sha256": "9c6a28fcfae04d3bad63483909d8a7928ba9ddd6edbb7c83a10216aae8386565"
+  },
+  "pytest": {
+    "collected": 307,
+    "passed": 305,
+    "skipped": 2,
+    "failed": 0,
+    "command": ".venv/bin/pytest -q"
+  },
+  "final_analysis_change_tests": {
+    "passed": 3,
+    "command": ".venv/bin/pytest tests/test_study4_analysis.py -q"
+  },
+  "ruff": {
+    "command": ".venv/bin/ruff check src scripts tests",
+    "status": "PASS"
+  },
+  "broader_ruff_note": "ruff check . found 54 pre-existing errors in output/research-slides-v2/plot_results.py; that unrelated file was not modified",
+  "tamper_gate": "registered working hashes verified; modified temporary artifact rejected before collection",
+  "synthetic_artifact_sha256": {
+    "study4_main.png": "abd296feb30fbdf51c05ab2f6565bd96ca7d80d7ef5cc6e9b071fb50055cbd1b",
+    "preregistered_analysis.json": "90f182623b3c858b00a97134701bdce2512092deef77ab5b500ce14f7b65a3f8",
+    "study4_main.pdf": "4bf40cfc2b308bcf057a51d45372208bebb62c66d0f41e2eee9dcf791af7457b",
+    "REPORT.md": "0f029bbfdb663787167cbdfb0ea974adb77450b7365b61cc3f53218e51455d07",
+    "sampled_prompts.json": "88dee489444a00c4cd8d3939f331a43874df64e00a619e6fc1585da971155c08",
+    "manifest.json": "e31eb480b444c82abb0068f969785b1d613ac54331a0a378cf232cd763611c4d",
+    "progress.json": "f7a7b1a9469005e98a389452aefd007d5f6635eb83743082a7f8e67bada0bcbb",
+    "verification.json": "d0d8640a458806e08587473a41787129bdaf16b9450ce6830af2f4f360fcc365",
+    "execution.json": "08857d99d6f16bf3647bfc4b740d6c24ea8083957a67515974f43cc81d95bdd0"
+  },
+  "raw_synthetic_log": {
+    "bytes": 927828736,
+    "sha256": "5044503003795a4a171928d9c4ece5f23f2dbaa77bef5e6cda026ce775bd8040",
+    "committed": false
+  }
+}

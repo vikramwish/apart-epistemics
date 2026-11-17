@@ -42,6 +42,9 @@ def render(output):
         deviations.append(
             "Some request charges are unknown; reported spend is a lower bound. Provider billing reconciliation is required for actual total spend."
         )
+    for name in ("OPERATIONS.md", "INTERPRETATION.md"):
+        if (output / name).exists():
+            deviations.append((output / name).read_text())
     report = [
         "# Study 3: AI judge panels",
         "SYNTHETIC HARNESS ONLY — not scientific findings."
@@ -55,15 +58,18 @@ def render(output):
         table(result["primary"]),
         "H6 intervals: " + json.dumps(result["primary"]["H6"]["tost"]),
         "## Secondary per-family H1/H3",
+    ]
+    family_table = [
         "| Family | H | n tasks | Δ | 95% CI | p | Holm p (within family) |",
         "|---|---|---:|---:|---|---:|---:|",
     ]
     for family, hs in result["secondary_per_family"].items():
         for h in ("H1", "H3"):
             r = hs[h]
-            report.append(
+            family_table.append(
                 f"| {family} | {h} | {r['n_tasks']} | {r['mean_delta']} | {r['ci95']} | {r['p']} | {r['holm_p']} |"
             )
+    report.append("\n".join(family_table))
     report += [
         "## Mechanisms",
         "```json\n" + json.dumps(result["mechanism"], indent=2) + "\n```",
