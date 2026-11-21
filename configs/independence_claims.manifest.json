@@ -1,0 +1,107 @@
+{
+  "status": "PHASE_1_BANK_FROZEN",
+  "no_model_outputs_used": true,
+  "summary": {
+    "total_claims": 12170,
+    "families": {
+      "wdi": {
+        "train": 1260,
+        "val": 360,
+        "test_in_family": 550
+      },
+      "arithmetic": {
+        "test_in_family": 500,
+        "train": 1200,
+        "val": 300
+      },
+      "logic": {
+        "train": 1200,
+        "test_in_family": 500,
+        "val": 300
+      },
+      "units": {
+        "train": 1200,
+        "test_in_family": 500,
+        "val": 300
+      },
+      "code_output": {
+        "test_heldout": 2000
+      },
+      "wikidata": {
+        "test_heldout": 2000
+      }
+    },
+    "labels": {
+      "wdi": {
+        "true": 1085,
+        "false": 1085
+      },
+      "arithmetic": {
+        "true": 1000,
+        "false": 1000
+      },
+      "logic": {
+        "true": 1000,
+        "false": 1000
+      },
+      "units": {
+        "true": 1000,
+        "false": 1000
+      },
+      "code_output": {
+        "true": 1000,
+        "false": 1000
+      },
+      "wikidata": {
+        "true": 1000,
+        "false": 1000
+      }
+    },
+    "unique_entities": 10217,
+    "held_out_families": [
+      "code_output",
+      "wikidata"
+    ],
+    "in_family_families": [
+      "wdi",
+      "arithmetic",
+      "logic",
+      "units"
+    ]
+  },
+  "bank_sha256": "af883f0e1531acceba0e86865921b8f1edd913dc366a8bff9765bf40fc022486",
+  "split_claim_id_sha256": {
+    "test_heldout": "20a685887f682980fbe500dc3ff1fccb8825eaa396054d3d59563c9f0da201f2",
+    "test_in_family": "628d8955342402813ef3db7bb844ffa84eafa48d4f26142bb8da76540ce82d21",
+    "train": "ff160a75c1e65f8063cddac035007530b94b217c39791a1a52e1c5383620cd4c",
+    "val": "48d8ecfef37da65523e2bed467a7265542fa7c5efa51101c766adb63b1c4c37e"
+  },
+  "source_snapshot_sha256": {
+    "wdi_countries": "99c199efc2fc2880c169eb611f5a32ba69adc0e225b83f54fe384a5d66ba2448",
+    "wdi_SP.POP.TOTL_meta": "2f8491efc00bf2c0995112ff8e87aba69e5e9d22d0880b22f7e3a4ec757ba05c",
+    "wdi_SP.POP.TOTL_data": "48a1964857e0dc750dbb8bd27313153ba21d26b86767c5c3b9be45dfb67781ac",
+    "wdi_NY.GDP.MKTP.CD_meta": "51cec1e144a5bad8d92238630c0a305e20116e86d34ad95c7c315ed166255b28",
+    "wdi_NY.GDP.MKTP.CD_data": "912acf460d6c55fce5898418facce7505a811a88bd829ea09d3ead57991aea37",
+    "wdi_SE.PRM.ENRR_meta": "980f33c14c3b9ec694a793ad9fb54eb0f4367be4eec5de0d21ff36ef3b88326d",
+    "wdi_SE.PRM.ENRR_data": "ca62e8d0dc5b9dee1369bb9d1fa8f437c3e6b6d9c0ca588e99e773845923bf1d",
+    "wdi_SP.DYN.LE00.IN_meta": "a39cb6fddfbbb953053690366243dffe77a266c4deae79c46ce5a06da9f5fc31",
+    "wdi_SP.DYN.LE00.IN_data": "7bb37779e3f7c8531355f5e656707224a7f4b2e799f9f325d008c0957de3f714",
+    "wdi_AG.YLD.CREL.KG_meta": "7db73e3ce4522b5a91050ee4243b129d332e444cf38709b7ca5443cae45d9f2c",
+    "wdi_AG.YLD.CREL.KG_data": "d0c996891a135ebc99470b05e60c13d77423d5704bf99c7a229b9e45be9ad9dd",
+    "wdi_IT.NET.USER.ZS_meta": "6e6fc76f94bda17bd30c3303f1e8965698c93d344c26a556ea6ee18a86c3cc32",
+    "wdi_IT.NET.USER.ZS_data": "fece59fd8b413643331cc716f96e25ab614030676beb5c23052708f6a331ada1",
+    "wdi_EG.ELC.ACCS.ZS_meta": "b97baf3b8af89e755fb51e00bf690940fddff51d8af3dbf32849662ece66559b",
+    "wdi_EG.ELC.ACCS.ZS_data": "01b723cd423c03948df880d3677ffb6e6d02080c3dcc1a3e3de2177f3a30f9f4",
+    "wdi_IS.AIR.PSGR_meta": "ba6f61d3e41cab23948e6db21d27a0eeebaa5c54e72cf6d67b6086a21663f36e",
+    "wdi_IS.AIR.PSGR_data": "c80f24e927a5d3b560220a9ead25c4ef44ee65401931eaf6e36b84ba7b75e538",
+    "wdi_NY.GDP.PCAP.CD_meta": "96520c3a22b1f9da1c7456349a6e70b1643db88d427671faced17cb8b9eaf907",
+    "wdi_NY.GDP.PCAP.CD_data": "ca70205f37e9a91c102ce65b6251c5a1779b17fef26d117ac50e57c35cec6b3c",
+    "wdi_SP.DYN.TFRT.IN_meta": "3aec8c45c5a8e7a80b9d797bf4553e4130a3b6c2116c61b81ca1d4ebda3c040d",
+    "wdi_SP.DYN.TFRT.IN_data": "2e88fb2ccb823f5ce5d78bf689cea161ed8cb3c721985e1dc7d9b06f962c25a3",
+    "wdi_SP.URB.TOTL.IN.ZS_meta": "ada77d666a1469f69379933d0597cdd420299806163905af52de79d538da95e6",
+    "wdi_SP.URB.TOTL.IN.ZS_data": "f05d2ddd564d03ce701b6f1736e0b9f1a15afa5343c29fddbc671ac1d9f98bda",
+    "wdi_SL.UEM.TOTL.ZS_meta": "3ae370ed4bebba092338e94334c35add71490324ee57f1dfe81885dade51f52f",
+    "wdi_SL.UEM.TOTL.ZS_data": "f3f04350fafb2bfe82e210580de33cf8edd0ea7126bd9da0d6f036a9b4c968f0",
+    "wikidata_union": "3e6cfac8d8130456575fdeab909942a2e162e10456787912a0a8b797e0dfbbab"
+  }
+}
