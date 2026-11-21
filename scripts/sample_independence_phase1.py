@@ -51,32 +51,66 @@ def _load_dotenv(path: Path = Path(".env")) -> None:
 
 
 class ScaledRequestJournal(RequestJournal):
-    """RequestJournal scaling active concurrency with key pool while backing off on 5xx."""
+    """Per-model AIMD concurrency controller and clean spend accounting."""
 
-    def __init__(self, path: Path, ledger: Any = None, max_active: int = 24):
+    def __init__(
+        self,
+        path: Path,
+        ledger: Any = None,
+        max_active: int = 24,
+        per_model_init: int = 6,
+        per_model_max: int = 12,
+    ):
         super().__init__(path, ledger=ledger)
         self.max_active = int(max_active)
+        self.per_model_init = int(per_model_init)
+        self.per_model_max = int(per_model_max)
+        self.active_by_model: dict[str, int] = {}
+        self.limit_by_model: dict[str, int] = {}
+        self.clean_streak: dict[str, int] = {}
 
     def __call__(self, url: str, headers: dict[str, str], payload: dict[str, Any]) -> Any:
+        model = str(payload.get("model") or "default")
         with self.lock:
             if self.ledger is not None and self.spend >= self.ledger.cap:
                 raise BudgetExceededError("Actual reported spend reached configured cap")
         with self.gate:
-            limit = 4 if self.failures_5xx >= 3 else self.max_active
-            self.gate.wait_for(lambda: self.active < limit)
+            self.limit_by_model.setdefault(model, self.per_model_init)
+            self.active_by_model.setdefault(model, 0)
+            self.gate.wait_for(
+                lambda: (
+                    self.active < self.max_active
+                    and self.active_by_model[model] < self.limit_by_model[model]
+                )
+            )
             self.active += 1
-        entry: dict[str, Any] = {"started_at": now(), "model": payload["model"], "request": payload}
+            self.active_by_model[model] += 1
+        entry: dict[str, Any] = {"started_at": now(), "model": model, "request": payload}
+        http_status: int | None = None
         try:
             response = post_json(url, headers, payload)
             entry["response"] = response
+            with self.gate:
+                streak = self.clean_streak.get(model, 0) + 1
+                self.clean_streak[model] = streak
+                if streak >= 25:
+                    self.clean_streak[model] = 0
+                    cur = self.limit_by_model[model]
+                    if cur < self.per_model_max:
+                        self.limit_by_model[model] = cur + 1
             return response
         except Exception as exc:
             entry["error_type"] = type(exc).__name__
             secret = headers.get("Authorization", "").removeprefix("Bearer ")
             detail = str(exc)
             entry["error_message"] = detail.replace(secret, "[REDACTED]") if secret else detail
-            entry["http_status"] = getattr(exc.__cause__, "code", None)
-            if "HTTP 5" in detail:
+            http_status = getattr(exc.__cause__, "code", None)
+            entry["http_status"] = http_status
+            if http_status == 429 or "HTTP 429" in detail:
+                with self.gate:
+                    self.clean_streak[model] = 0
+                    self.limit_by_model[model] = max(1, self.limit_by_model[model] // 2)
+            elif "HTTP 5" in detail:
                 with self.lock:
                     self.failures_5xx += 1
             raise
@@ -84,15 +118,19 @@ class ScaledRequestJournal(RequestJournal):
             entry["finished_at"] = now()
             cost = entry.get("response", {}).get("usage", {}).get("cost")
             if self.ledger is not None:
-                self.ledger.settle(cost)
+                if http_status == 429:
+                    self.ledger.settle(0.0)
+                else:
+                    self.ledger.settle(cost)
             with self.gate:
                 self.active -= 1
+                self.active_by_model[model] -= 1
                 self.gate.notify_all()
             with self.lock:
                 self.calls += 1
                 if isinstance(cost, int | float) and cost >= 0:
                     self.spend += cost
-                else:
+                elif http_status != 429:
                     self.unknown += 1
                 with self.path.open("a") as fh:
                     fh.write(json.dumps(entry) + "\n")
@@ -257,7 +295,6 @@ def run_sampling(
         "splits": list(splits),
         "temperature": temperature,
         "synthetic": synthetic,
-        "budget_usd": budget_usd,
     }
     records_path = output_dir / "run.jsonl"
     validate_manifest(output_dir / "manifest.json", manifest, records_path)
@@ -278,7 +315,7 @@ def run_sampling(
 
     if not synthetic:
         _load_dotenv()
-    ledger = SettledBudgetLedger(output_dir / "budget.json", budget_usd, 0.005)
+    ledger = SettledBudgetLedger(output_dir / "budget.json", budget_usd, 0.002)
     journal = ScaledRequestJournal(
         output_dir / "api_attempts.jsonl", ledger=ledger, max_active=workers
     )
@@ -310,7 +347,11 @@ def run_sampling(
         while pending:
             done, pending = wait(pending, return_when=FIRST_COMPLETED)
             for fut in done:
-                row = fut.result()
+                try:
+                    row = fut.result()
+                except BudgetExceededError:
+                    stopped.set()
+                    continue
                 out_fh.write(json.dumps(row) + "\n")
                 out_fh.flush()
                 written += 1
