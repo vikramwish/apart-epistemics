@@ -299,9 +299,6 @@ def run_sampling(
                 claim, model, sample_idx = next(it)
             except StopIteration:
                 return False
-            if not synthetic and not ledger.reserve():
-                stopped.set()
-                return False
             fut = pool.submit(_run_cell, claim, model, sample_idx, backend, temperature, synthetic)
             pending.add(fut)
             return True
