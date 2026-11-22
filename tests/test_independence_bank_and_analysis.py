@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import random
 from pathlib import Path
@@ -130,6 +131,62 @@ def test_leakage_guard_blocks_test_splits_in_phase1(tmp_path):
         synthetic=True,
     )
     assert res["written_this_run"] > 0
+
+
+def test_load_completed_requeues_backend_error_and_settles_429(tmp_path):
+    import json
+    from unittest.mock import patch
+
+    from apart_epistemics.backends.base import TransientBackendError
+    from apart_epistemics.study3.runner import SettledBudgetLedger
+
+    run_path = tmp_path / "run.jsonl"
+    run_path.write_text(
+        "\n".join(
+            [
+                json.dumps(
+                    {
+                        "claim_id": "c1",
+                        "model": "m1",
+                        "sample_idx": 0,
+                        "error": "backend_error",
+                        "attempts": [],
+                        "miss": True,
+                    }
+                ),
+                json.dumps(
+                    {
+                        "claim_id": "c1",
+                        "model": "m1",
+                        "sample_idx": 1,
+                        "p": 90.0,
+                        "attempts": [{}],
+                        "miss": False,
+                    }
+                ),
+            ]
+        )
+        + "\n"
+    )
+    done = s1._load_completed(run_path)
+    assert ("c1", "m1", 0) not in done
+    assert ("c1", "m1", 1) in done
+
+    ledger = SettledBudgetLedger(tmp_path / "budget.json", 10.0, 0.5)
+    journal = s1.ScaledRequestJournal(tmp_path / "attempts.jsonl", ledger=ledger, max_active=4)
+    ledger.reserve()
+    with (
+        patch.object(
+            s1,
+            "post_json",
+            side_effect=TransientBackendError("HTTP 429: Retry after 1 seconds."),
+        ),
+        contextlib.suppress(TransientBackendError),
+    ):
+        journal("https://example.org", {}, {"model": "m1"})
+    assert ledger.reserved == 0.0
+    assert journal.global_limit == 2
+    assert journal.cooldown_until > 0
 
 
 def test_excess_co_error_detects_residual_correlation_beyond_difficulty():

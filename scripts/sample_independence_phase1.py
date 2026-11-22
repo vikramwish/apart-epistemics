@@ -7,6 +7,7 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import signal
 import threading
 import time
@@ -51,23 +52,24 @@ def _load_dotenv(path: Path = Path(".env")) -> None:
 
 
 class ScaledRequestJournal(RequestJournal):
-    """Per-model AIMD concurrency controller and clean spend accounting."""
+    """Global-aware AIMD concurrency controller, 429 cooldown sync, and exact 429 settlement."""
+
+    _RETRY_RE = re.compile(r"Retry after\s+(\d+(?:\.\d+)?)\s+seconds", re.IGNORECASE)
 
     def __init__(
         self,
         path: Path,
         ledger: Any = None,
-        max_active: int = 24,
-        per_model_init: int = 6,
-        per_model_max: int = 12,
+        max_active: int = 8,
+        global_init: int = 6,
+        global_min: int = 2,
     ):
         super().__init__(path, ledger=ledger)
         self.max_active = int(max_active)
-        self.per_model_init = int(per_model_init)
-        self.per_model_max = int(per_model_max)
-        self.active_by_model: dict[str, int] = {}
-        self.limit_by_model: dict[str, int] = {}
-        self.clean_streak: dict[str, int] = {}
+        self.global_limit = min(self.max_active, int(global_init))
+        self.global_min = int(global_min)
+        self.clean_global_streak = 0
+        self.cooldown_until = 0.0
 
     def __call__(self, url: str, headers: dict[str, str], payload: dict[str, Any]) -> Any:
         model = str(payload.get("model") or "default")
@@ -75,29 +77,27 @@ class ScaledRequestJournal(RequestJournal):
             if self.ledger is not None and self.spend >= self.ledger.cap:
                 raise BudgetExceededError("Actual reported spend reached configured cap")
         with self.gate:
-            self.limit_by_model.setdefault(model, self.per_model_init)
-            self.active_by_model.setdefault(model, 0)
-            self.gate.wait_for(
-                lambda: (
-                    self.active < self.max_active
-                    and self.active_by_model[model] < self.limit_by_model[model]
-                )
-            )
+            while True:
+                now_mono = time.monotonic()
+                if now_mono < self.cooldown_until:
+                    self.gate.wait(timeout=min(5.0, self.cooldown_until - now_mono))
+                    continue
+                cap = 2 if self.failures_5xx >= 3 else min(self.max_active, self.global_limit)
+                if self.active < cap:
+                    break
+                self.gate.wait(timeout=1.0)
             self.active += 1
-            self.active_by_model[model] += 1
         entry: dict[str, Any] = {"started_at": now(), "model": model, "request": payload}
-        http_status: int | None = None
+        is_rate_limit = False
         try:
             response = post_json(url, headers, payload)
             entry["response"] = response
             with self.gate:
-                streak = self.clean_streak.get(model, 0) + 1
-                self.clean_streak[model] = streak
-                if streak >= 25:
-                    self.clean_streak[model] = 0
-                    cur = self.limit_by_model[model]
-                    if cur < self.per_model_max:
-                        self.limit_by_model[model] = cur + 1
+                self.clean_global_streak += 1
+                if self.clean_global_streak >= 40:
+                    self.clean_global_streak = 0
+                    if self.global_limit < self.max_active:
+                        self.global_limit += 1
             return response
         except Exception as exc:
             entry["error_type"] = type(exc).__name__
@@ -106,10 +106,14 @@ class ScaledRequestJournal(RequestJournal):
             entry["error_message"] = detail.replace(secret, "[REDACTED]") if secret else detail
             http_status = getattr(exc.__cause__, "code", None)
             entry["http_status"] = http_status
-            if http_status == 429 or "HTTP 429" in detail:
+            is_rate_limit = http_status == 429 or "HTTP 429" in detail
+            if is_rate_limit:
+                m = self._RETRY_RE.search(detail)
+                wait_s = min(65.0, float(m.group(1))) if m else 15.0
                 with self.gate:
-                    self.clean_streak[model] = 0
-                    self.limit_by_model[model] = max(1, self.limit_by_model[model] // 2)
+                    self.clean_global_streak = 0
+                    self.global_limit = max(self.global_min, self.global_limit // 2)
+                    self.cooldown_until = max(self.cooldown_until, time.monotonic() + wait_s + 0.5)
             elif "HTTP 5" in detail:
                 with self.lock:
                     self.failures_5xx += 1
@@ -118,19 +122,15 @@ class ScaledRequestJournal(RequestJournal):
             entry["finished_at"] = now()
             cost = entry.get("response", {}).get("usage", {}).get("cost")
             if self.ledger is not None:
-                if http_status == 429:
-                    self.ledger.settle(0.0)
-                else:
-                    self.ledger.settle(cost)
+                self.ledger.settle(0.0 if is_rate_limit else cost)
             with self.gate:
                 self.active -= 1
-                self.active_by_model[model] -= 1
                 self.gate.notify_all()
             with self.lock:
                 self.calls += 1
                 if isinstance(cost, int | float) and cost >= 0:
                     self.spend += cost
-                elif http_status != 429:
+                elif not is_rate_limit:
                     self.unknown += 1
                 with self.path.open("a") as fh:
                     fh.write(json.dumps(entry) + "\n")
@@ -163,6 +163,8 @@ def _load_completed(path: Path) -> dict[tuple[str, str, int], dict[str, Any]]:
             if not line.strip():
                 continue
             row = json.loads(line)
+            if row.get("error") == "backend_error" or (row.get("miss") and not row.get("attempts")):
+                continue
             done[(row["claim_id"], row["model"], int(row["sample_idx"]))] = row
     return done
 
