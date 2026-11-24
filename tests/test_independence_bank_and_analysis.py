@@ -226,3 +226,33 @@ def test_excess_co_error_detects_residual_correlation_beyond_difficulty():
     r1r2_excess = dep["pairwise_excess_co_error"]["R1__R2"]["excess_co_error"]
     assert gg2_excess > r1r2_excess + 0.05
     assert dep["pairwise_phi"]["G__G2"] > 0.25
+
+
+def test_verdict_scoring_handles_verdict_confidence_inversion():
+    rows = [
+        {
+            "claim_id": "c1",
+            "family": "arithmetic",
+            "stratum": "test",
+            "split": "val",
+            "label": "false",
+            "model": "G",
+            "sample_idx": 0,
+            "verdict": "FALSE",
+            "p": 100.0,
+        },
+        {
+            "claim_id": "c1",
+            "family": "arithmetic",
+            "stratum": "test",
+            "split": "val",
+            "label": "false",
+            "model": "R1",
+            "sample_idx": 0,
+            "verdict": "FALSE",
+            "p": 0.0,
+        },
+    ]
+    st = compute_item_statistics(rows, "G", ("R1",))
+    assert st["c1"]["e_G"] == 0.0
+    assert st["c1"]["d"] == 0.0

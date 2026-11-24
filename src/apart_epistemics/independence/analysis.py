@@ -20,6 +20,20 @@ def _logit(p: float, eps: float = 1e-4) -> float:
     return float(math.log(p_clip / (1.0 - p_clip)))
 
 
+def _sample_error(row: dict[str, Any], target: bool) -> float | None:
+    """Score binary error using explicit Verdict first, falling back to p > 50."""
+    verdict = row.get("verdict")
+    if verdict in ("TRUE", "FALSE"):
+        return 0.0 if (verdict == "TRUE") == target else 1.0
+    p_val = row.get("p")
+    if p_val is None:
+        return None
+    p_prob = float(p_val) / 100.0
+    if p_prob == 0.5:
+        return 0.5
+    return 0.0 if (p_prob > 0.5) == target else 1.0
+
+
 def _err_summary(
     grouped: dict[tuple[str, str], list[dict[str, Any]]],
     cid: str,
@@ -27,23 +41,23 @@ def _err_summary(
     model: str,
 ) -> dict[str, float | int | None]:
     recs = grouped.get((cid, model), [])
-    valid = [r for r in recs if r.get("p") is not None]
-    if not valid:
-        return {"n": 0, "err_rate": None, "brier": None, "p_mean": None}
     errs, briers, ps = [], [], []
-    for r in valid:
-        p_prob = float(r["p"]) / 100.0
-        ps.append(p_prob)
-        briers.append((p_prob - int(target)) ** 2)
-        if p_prob == 0.5:
-            errs.append(0.5)
-        else:
-            errs.append(0.0 if (p_prob > 0.5) == target else 1.0)
+    for r in recs:
+        err = _sample_error(r, target)
+        if err is None:
+            continue
+        errs.append(err)
+        if r.get("p") is not None:
+            p_prob = float(r["p"]) / 100.0
+            ps.append(p_prob)
+            briers.append((p_prob - int(target)) ** 2)
+    if not errs:
+        return {"n": 0, "err_rate": None, "brier": None, "p_mean": None}
     return {
-        "n": len(valid),
+        "n": len(errs),
         "err_rate": float(np.mean(errs)),
-        "brier": float(np.mean(briers)),
-        "p_mean": float(np.mean(ps)),
+        "brier": float(np.mean(briers)) if briers else None,
+        "p_mean": float(np.mean(ps)) if ps else None,
     }
 
 
@@ -187,7 +201,9 @@ def compute_baseline_dependence(
     """Compute phi, n_eff, P(correct|agree), and difficulty-adjusted excess co-error."""
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
-        if r["model"] in models and r.get("p") is not None:
+        if r["model"] in models and (
+            r.get("verdict") in ("TRUE", "FALSE") or r.get("p") is not None
+        ):
             grouped[(r["claim_id"], r["model"])].append(r)
 
     complete_items: list[str] = []
@@ -203,17 +219,17 @@ def compute_baseline_dependence(
         row_kn: dict[str, tuple[int, int]] = {}
         for m in models:
             recs = grouped.get((cid, m), [])
-            if not recs:
+            sample_errs = [e for r in recs if (e := _sample_error(r, target)) is not None]
+            if not sample_errs:
                 ok = False
                 break
-            ps = [float(r["p"]) / 100.0 for r in recs]
-            mean_p = float(np.mean(ps))
-            if mean_p == 0.5:
+            mean_err = float(np.mean(sample_errs))
+            if abs(mean_err - 0.5) < 1e-12:
                 ok = False
                 break
-            row_errs[m] = 0.0 if (mean_p > 0.5) == target else 1.0
-            k_wrong = int(sum((p != 0.5 and ((p > 0.5) != target)) for p in ps))
-            row_kn[m] = (k_wrong, len(ps))
+            row_errs[m] = 1.0 if mean_err > 0.5 else 0.0
+            k_wrong = int(sum(e > 0.5 for e in sample_errs))
+            row_kn[m] = (k_wrong, len(sample_errs))
         if ok:
             complete_items.append(cid)
             for m in models:
