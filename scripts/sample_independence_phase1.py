@@ -89,6 +89,7 @@ class ScaledRequestJournal(RequestJournal):
             self.active += 1
         entry: dict[str, Any] = {"started_at": now(), "model": model, "request": payload}
         is_rate_limit = False
+        is_unreached = False
         try:
             response = post_json(url, headers, payload)
             entry["response"] = response
@@ -107,6 +108,7 @@ class ScaledRequestJournal(RequestJournal):
             http_status = getattr(exc.__cause__, "code", None)
             entry["http_status"] = http_status
             is_rate_limit = http_status == 429 or "HTTP 429" in detail
+            is_unreached = is_rate_limit or "<urlopen error" in detail
             if is_rate_limit:
                 m = self._RETRY_RE.search(detail)
                 wait_s = min(65.0, float(m.group(1))) if m else 15.0
@@ -122,7 +124,7 @@ class ScaledRequestJournal(RequestJournal):
             entry["finished_at"] = now()
             cost = entry.get("response", {}).get("usage", {}).get("cost")
             if self.ledger is not None:
-                self.ledger.settle(0.0 if is_rate_limit else cost)
+                self.ledger.settle(0.0 if is_unreached else cost)
             with self.gate:
                 self.active -= 1
                 self.gate.notify_all()
@@ -130,7 +132,7 @@ class ScaledRequestJournal(RequestJournal):
                 self.calls += 1
                 if isinstance(cost, int | float) and cost >= 0:
                     self.spend += cost
-                elif not is_rate_limit:
+                elif not is_unreached:
                     self.unknown += 1
                 with self.path.open("a") as fh:
                     fh.write(json.dumps(entry) + "\n")
