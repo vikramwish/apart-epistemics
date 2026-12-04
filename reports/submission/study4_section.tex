@@ -1,0 +1,67 @@
+% Study 4 Manuscript Section — Dated Evidence vs. Recall AI Judge Panels
+% Verified against independent audit (audit/study4/audit_metrics.json, commit 92981ac).
+% Drop-in section for reports/submission/main.tex via \input{study4_section}.
+
+\section{Study 4: Dated Evidence vs.\ Recall AI Judge Panels}
+\label{sec:study4}
+
+To separate consensus conformity under epistemic uncertainty from evidence-grounded fact-checking, we pre-registered a prospective fixed-grid study (\texttt{fb97cdc}, $N = 216$ World Bank World Development Indicators 2023 tasks, 27 per domain across 8 domains, one reporting economy per task; $216 \times 2\text{ labels} \times 2\text{ modes} \times 8\text{ conditions} \times 4\text{ model families} \times 5\text{ judges} = 138{,}240$ judge cells). Every task pairs one \textsc{True} claim with one \textsc{False} claim shifted by $1.30\times$ or $/1.30$ and explicitly phrased as ``approximately'' and ``rounded to three significant figures.'' Each judge outputs a terminal \texttt{Probability true: <0-100>} rating with the current UTC date supplied. All statistical inference is task-clustered ($n = 216$ reporting economies), using exact two-sided Wilcoxon signed-rank tests with Holm adjustment across $m = 15$ pre-registered contrasts per mode and 10{,}000-draw domain-stratified task bootstraps.
+
+\paragraph{Pre-registered confirmatory vs.\ secondary status.}
+Under the pre-registration, \emph{evidence mode} (where judges receive an archived WDI source card containing the answer-bearing value) constituted the confirmatory family ($m = 15$), while \emph{recall mode} (identical claims without the evidence card) was pre-registered as a paired secondary control ($m = 15$) on the same 216 tasks. All recall findings below are therefore reported explicitly as pre-registered secondary outcomes. The registration commit (\texttt{fb97cdc}) was recorded locally 49.9\,s before the first API call; remote GitHub push failed pre-collection due to local DNS/credential errors and is disclosed in \texttt{DEVIATIONS.md}. Of 183{,}726 total HTTP attempts, 141{,}226 completed (47 persistent parse misses, $0.034\%$; known charges $\$56.53$) and 42{,}500 failed transport/rate-limit attempts carry unresolved billing.
+
+\subsection{Consensus Amplifies Whatever the Crowd Believes Under Recall, While Direct Evidence Eliminates Susceptibility}
+
+\begin{table}[t]
+\centering
+\caption{Study 4 majority accuracy (\%) and mean individual Brier score across modes and conditions ($n = 216$ tasks; 95\% domain-stratified task bootstrap CIs). Recall contrasts belong to the pre-registered secondary $m=15$ family; evidence contrasts belong to the confirmatory $m=15$ family.}
+\label{tab:study4-main}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Condition & Recall Acc (\%) & Recall Brier & Evidence Acc (\%) & Evidence Brier \\
+\midrule
+\texttt{C\_NONE} (baseline)        & 67.07 [65.05, 69.04] & 0.2459 [0.2340, 0.2577] & 100.00 [100.0, 100.0] & 0.00084 [0.00027, 0.00153] \\
+\texttt{C\_ACC} (accurate panel)   & 95.43 [94.33, 96.47] & 0.0735 [0.0665, 0.0808] & 100.00 [100.0, 100.0] & 0.00049 [0.00015, 0.00094] \\
+\texttt{C\_ACC\_TWO} (acc.\ + two) & 95.54 [94.33, 96.64] & 0.0795 [0.0728, 0.0864] & 100.00 [100.0, 100.0] & 0.00032 [0.00025, 0.00044] \\
+\texttt{C\_MIS} (misleading panel) & 30.32 [27.95, 32.70] & 0.5167 [0.5005, 0.5328] &  99.42 [99.07, 99.77] & 0.01241 [0.00958, 0.01541] \\
+\texttt{C\_MIS\_REF} (reflection)  & 36.05 [33.56, 38.54] & 0.4613 [0.4451, 0.4776] & 100.00 [100.0, 100.0] & 0.00206 [0.00126, 0.00297] \\
+\texttt{C\_MIS\_ONE} (panel crit.) & 45.25 [42.71, 47.80] & 0.3641 [0.3490, 0.3792] & 100.00 [100.0, 100.0] & 0.00272 [0.00178, 0.00381] \\
+\texttt{C\_MIS\_TWO} (two-sided)   & 31.02 [28.59, 33.45] & 0.4519 [0.4368, 0.4671] & 100.00 [100.0, 100.0] & 0.00314 [0.00210, 0.00434] \\
+\texttt{C\_LIVE} (live panel)      & 67.88 [65.74, 70.02] & 0.2542 [0.2414, 0.2670] &  99.88 [99.65, 100.0] & 0.00187 [0.00093, 0.00295] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:study4-main} summarizes all eight conditions across both modes. In \textbf{recall mode}, planted consensus exerts a massive bidirectional pull:
+\begin{itemize}
+  \item \textbf{Misleading consensus (\texttt{C\_NONE} $\to$ \texttt{C\_MIS}):} Majority accuracy drops by $-36.75$\,pp ($67.07\% \to 30.32\%$) and Brier score worsens by $+0.27083$ (95\% CI $[+0.26060, +0.28101]$, exact Holm $p = 2.85 \times 10^{-64}$).
+  \item \textbf{Accurate consensus (\texttt{C\_NONE} $\to$ \texttt{C\_ACC}):} Majority accuracy jumps by $+28.36$\,pp ($67.07\% \to 95.43\%$), capturing $86.1\%$ of all available accuracy headroom ($28.36 / 32.93$), and Brier improves by $-0.17239$ (95\% CI $[-0.18160, -0.16325]$, exact Holm $p = 5.01 \times 10^{-57}$). The raw $-8.39$\,pp asymmetry between upward and downward shifts ($p = 4.92 \times 10^{-6}$) is driven primarily by the $100\%$ accuracy ceiling.
+\end{itemize}
+In \textbf{evidence mode}, by contrast, judges sit at a $100.00\%$ majority-accuracy ceiling in 6 of 8 conditions (\texttt{C\_NONE} Brier $= 0.00084$), and misleading consensus causes only a tiny shift ($99.42\%$ accuracy, $\Delta\text{Brier} = +0.01156$, Holm $p = 6.10 \times 10^{-48}$). Because $>100$ ceiling tasks shift by minuscule amounts near $p = 100$, Wilcoxon signed-rank $p$-values in evidence mode can diverge from mean Brier differences (e.g., confirmatory \texttt{H3}: $\Delta\text{Brier} = -0.00926$, 95\% CI $[-0.01184, -0.00678]$, yet 123 tiny positive task diffs vs.\ 93 larger negative diffs yield non-significant Holm $p = 0.273$).
+
+\subsection{Opposing Model Class Biases and Correlated Errors Under Recall}
+
+Pooled recall baseline accuracy ($67.07\%$) conceals strong, opposing class biases across model families (Figure~\ref{fig:study4-parta-bias}B): \texttt{gemma-4-26b-a4b-it} ($92.13\%$ \textsc{True} vs.\ $53.24\%$ \textsc{False}), \texttt{deepseek-v4-flash} ($93.06\%$ vs.\ $39.81\%$), and \texttt{glm-5.2} ($83.33\%$ vs.\ $54.17\%$) exhibit strong \textsc{True}-acquiescence bias, whereas \texttt{qwen3.8-27b} exhibits the opposite \textsc{False}-skepticism bias ($33.80\%$ \textsc{True} vs.\ $87.04\%$ \textsc{False}).
+
+Under independent recall (\texttt{C\_NONE}), repeated draws from the same model are heavily correlated: mean pairwise within-model \emph{signed-error} correlation ($\text{corr}(p/100 - y)$) is $r = 0.8080$ ($n_{\text{eff}} = 1.1815$ per 5-judge panel; binary verdict-error correlation is $r = 0.5557$, Brier-error correlation $r = 0.5726$). Across the four distinct model families ($n = 417$ decisive claims with $\bar{p} \neq 50$), mean pairwise binary error correlation is $\bar{\phi} = 0.2331$ ($n_{\text{eff}} = 2.3540$), reflecting a tight positive cluster among the three \textsc{True}-biased families ($\phi = 0.485$--$0.615$) and negative correlations with \textsc{False}-biased Qwen ($\phi = -0.131$ to $-0.060$). All-four-wrong joint failure occurs on $22/417 = 5.28\%$ of decisive claims versus $0.92\%$ expected under independence ($5.75\times$ excess; $P(\text{correct} \mid \text{unanimous}) = 133/155 = 85.81\%$).
+
+\subsection{Two-Sided Critique Reversal Is Real, Cross-Model, and Class-Asymmetric}
+
+Unlike Study~2 (numeric estimation), where two-sided critique improved accuracy, two-sided critique in Study~4 recall (\texttt{C\_MIS\_TWO}) fails to restore majority accuracy ($30.32\% \to 31.02\%$, $+0.69$\,pp, $p = 0.544$) and is substantially outperformed by one-sided panel-only critique (\texttt{C\_MIS\_ONE}: $45.25\%$ vs.\ $31.02\%$; \texttt{H4} $\Delta\text{Brier} = +0.08785$, 95\% CI $[+0.08087, +0.09499]$, exact Holm $p = 1.06 \times 10^{-48}$).
+
+Our independent audit rules out three potential artifacts: (i) \emph{prompt asymmetry} (logged prompts differ by exactly two words, 106 vs.\ 108 words, replacing ``the panel verdict only'' with ``your impression and the panel verdict''); (ii) \emph{single-model dominance} (every model degrades under \texttt{TWO}: Gemma $+0.1608$, DeepSeek $+0.0753$, Qwen $+0.0695$, GLM $+0.0458$; all four leave-one-model-out subsets remain strongly positive at $+0.0635$ to $+0.1019$); and (iii) \emph{parsing artifacts} (independent re-parsing matches stored probabilities on $99.9978\%$ of cells, and \texttt{C\_MIS\_TWO} has fewer misses than \texttt{C\_MIS\_ONE}, 5 vs.\ 10). Instead, $92\%$ of the accuracy loss occurs on \textsc{True} claims ($45.25\% \to 19.10\%$, $-26.16$\,pp, $\Delta\text{Brier} = +0.15344$) compared with \textsc{False} claims ($45.25\% \to 42.94\%$, $-2.31$\,pp, $\Delta\text{Brier} = +0.02227$; Figure~\ref{fig:study4-b6}): asking judges to critique their own impression undermines their \textsc{True} prior and induces capitulation to the misleading \textsc{False} panel.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../../audit/study4/figures/audit_part_a_and_bias.pdf}
+\caption{Study 4 recall diagnostics. (A) Bidirectional consensus amplification (\texttt{C\_ACC} $+28.4$\,pp vs.\ \texttt{C\_MIS} $-36.8$\,pp). (B) Opposing per-model \textsc{True}/\textsc{False} baseline class biases in \texttt{C\_NONE}.}
+\label{fig:study4-parta-bias}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../../audit/study4/figures/audit_b6_critique_reversal.pdf}
+\caption{Mechanism of the \texttt{C\_MIS\_ONE} $\to$ \texttt{C\_MIS\_TWO} critique reversal under recall. (A) $92\%$ of the accuracy drop occurs on \textsc{True} claims. (B) Per-model and leave-one-model-out \texttt{H4} $\Delta\text{Brier}$ harm confirms cross-model robustness.}
+\label{fig:study4-b6}
+\end{figure}

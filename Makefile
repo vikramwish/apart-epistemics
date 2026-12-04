@@ -1,4 +1,4 @@
-.PHONY: help install lint format test check cov smoke reproduce paper clean
+.PHONY: help install lint format test check cov smoke reproduce reproduce-study3 reproduce-study4 reproduce-study4-audit paper clean
 
 PYTHON := .venv/bin/python
 BOOTSTRAP_PYTHON ?= python3
@@ -34,6 +34,18 @@ smoke: ## Run a small synthetic harness check in ignored tmp/
 
 reproduce: ## Re-derive the paper's P0-P4 statistics from committed results (offline)
 	$(PYTHON) scripts/audit_and_reproduce_p0_p4.py
+
+reproduce-study3: ## Re-derive Study 3 judge-panel analysis, report, and audit (offline)
+	$(PYTHON) scripts/analyze_study3.py --input results/study3-judge-panels/run.jsonl --output results/study3-judge-panels/preregistered_analysis.json
+	$(PYTHON) scripts/report_study3.py --analysis results/study3-judge-panels/preregistered_analysis.json --output-dir results/study3-judge-panels
+	$(PYTHON) scripts/audit_study3.py --input results/study3-judge-panels/run.jsonl --output results/study3-audit/audit.json
+
+reproduce-study4: ## Re-derive Study 4 evidence/recall analysis and report (offline)
+	$(PYTHON) scripts/analyze_study4.py --input results/study4-evidence-recall/run.jsonl --output results/study4-evidence-recall/preregistered_analysis.json
+	$(PYTHON) scripts/report_study4.py --analysis results/study4-evidence-recall/preregistered_analysis.json --output-dir results/study4-evidence-recall
+
+reproduce-study4-audit: ## Run the independent Study 4 audit (Part A + B1-B7 + figures, offline)
+	$(PYTHON) audit/study4/run_audit.py
 
 paper: ## Regenerate paper figures and build reports/submission/main.pdf (needs latexmk)
 	cd reports/submission && ../../$(PYTHON) make_figures.py && latexmk -pdf -interaction=nonstopmode main.tex
