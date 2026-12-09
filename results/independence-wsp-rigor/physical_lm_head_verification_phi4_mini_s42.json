@@ -1,0 +1,32 @@
+{
+  "model": "microsoft/Phi-4-mini-instruct+O_uni_s42",
+  "dtype": "torch.bfloat16",
+  "weights_were_tied_untied_for_patch": true,
+  "vocab_size": 200064,
+  "hidden_dim": 3072,
+  "total_model_params": 4450618368,
+  "true_token_id": 19894,
+  "false_token_id": 19451,
+  "theoretical_edited_params": 6144,
+  "changed_rows": [
+    19451,
+    19894
+  ],
+  "changed_scalars_nonzero_in_bf16": 5940,
+  "edited_param_fraction": 1.3804823267201328e-06,
+  "n_eval_claims": 128,
+  "n_blind_spots": 75,
+  "n_wdi_blind_spots": 69,
+  "untouched_vocab_tokens_checked": 200062,
+  "untouched_vocab_max_abs_logit_diff": 0.0,
+  "delta_z_max_abs_err_vs_offline": 0.342908075824691,
+  "delta_z_mean_abs_err_vs_offline": 0.08243470014124472,
+  "delta_z_pearson_r_vs_offline": 0.7869892423412689,
+  "z_post_max_abs_err_vs_offline": 0.34290807582469096,
+  "binary_verdict_agreement_with_offline": 0.9140625,
+  "bs_catch_before_actual": 0.48,
+  "bs_catch_after_actual": 0.5066666666666667,
+  "wdi_bs_auroc_before_actual": 0.552772808586762,
+  "wdi_bs_auroc_after_actual": 0.6381932021466905,
+  "wdi_bs_auroc_after_offline": 0.631484794275492
+}

@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "results/independence-wsp-rigor/wsp_rigor_report.json": "8167f4a75c042fc2",
+    "results/independence-wsp-rigor/wsp_deep_diagnostics.json": "ce6b7e8acae75a35"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "font_policy": "pdf.fonttype=42, ps.fonttype=42, DejaVu Serif, mathtext.fontset=stix (zero Type 3)",
+  "figures": {
+    "fig1": {
+      "files": [
+        "results/independence-wsp-rigor/figures/fig_wsp_monoculture_and_specificity.pdf",
+        "results/independence-wsp-rigor/figures/fig_wsp_monoculture_and_specificity.png"
+      ],
+      "alt_text": "Three-panel figure showing (a) uniform SFT raises error correlation phi(O,M) on all 6 frontier generators, (b) a 5x5 cross-generator delta WDI blind-spot AUROC specificity matrix with 5/5 rank-1 diagonal hits (exact permutation p=0.0083), and (c) DeepSeek-v4 matched controls versus family-by-label stratified permutation nulls (B=2000)."
+    },
+    "fig2": {
+      "files": [
+        "results/independence-wsp-rigor/figures/fig_wsp_mechanism_and_utility.pdf",
+        "results/independence-wsp-rigor/figures/fig_wsp_mechanism_and_utility.png"
+      ],
+      "alt_text": "Four-panel figure showing (a) smooth k-by-lambda WDI blind-spot AUROC plateau where 100% of cells beat O_uni and hard, (b) spectral localization across H_keep PC bands, (c) log-scale generator audit sample-efficiency curve with 1-SD ribbons, and (d) joint G+O blind-spot recall across 5% to 25% human review budgets."
+    },
+    "fig3": {
+      "files": [
+        "results/independence-wsp-rigor/figures/fig_wsp_cross_architecture.pdf",
+        "results/independence-wsp-rigor/figures/fig_wsp_cross_architecture.png"
+      ],
+      "alt_text": "Grouped bar chart comparing WDI blind-spot AUROC for O_base, O_uni, FWSP placebo, FWSP hard, and FWSP O* across multiple open-weights overseer architectures."
+    }
+  }
+}
