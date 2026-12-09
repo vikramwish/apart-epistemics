@@ -69,7 +69,7 @@ checkout, or read a file directly with `git show branch:path`.
 
 | Study | Branch | Code and offline checks | Evidence |
 | --- | --- | --- | --- |
-| 1 · Original 16-task experiment | `numeric-question-bank` | `src/apart_epistemics/engine/`, `scripts/audit_and_reproduce_p0_p4.py`, `tests/test_engine_numeric.py` | `results/polyphony-p0-p4/`, `results/polyphony-controls/` |
+| 1 · Original 16-task experiment | `numeric-question-bank` | `src/apart_epistemics/engine/`, `scripts/audit_and_reproduce_p0_p4.py`, `tests/test_engine_numeric.py` | `results/polyphony-p0-p4/`, `docs/PREREGISTRATION_controls.md` |
 | 2 · 40-task replication | `replication-2025` | `scripts/audit_replication_2025.py`, `tests/test_probe_replication_tasks.py` | `docs/PREREGISTRATION_replication_2025.md`, `results/polyphony-replication-2025/` |
 | 3 · Judge panels | `study3-judge-panels` | `src/apart_epistemics/study3/`, `scripts/analyze_study3.py`, `tests/test_study3_*.py` | `results/study3-judge-panels/REPORT.md`, `results/study3-audit/REPORT.md` |
 | 4 · Evidence and recall | `study4-audit` | `src/apart_epistemics/study4/`, `audit/study4/`, `tests/test_study4_*.py` | `configs/study4_registration.json`, `results/study4-evidence-recall/DEVIATIONS.md`, `audit/study4/REPORT.md` |
