@@ -50,7 +50,9 @@ def check_tasks(tasks: list[dict], snap_cache: dict, snap_sha: dict, countries_b
         snap_val = snap_cache[ind].get((iso3, year))
         if snap_val is None or abs(float(snap_val) - truth) > 1e-9 * max(1.0, abs(truth)):
             truth_mismatch += 1
-            errors.append({"task_id": tid, "issue": "truth_mismatch", "claimed": truth, "snapshot": snap_val})
+            errors.append(
+                {"task_id": tid, "issue": "truth_mismatch", "claimed": truth, "snapshot": snap_val}
+            )
 
         # Check not an aggregate in countries.json
         cmeta = countries_by_id.get(iso3)
@@ -74,36 +76,52 @@ def check_tasks(tasks: list[dict], snap_cache: dict, snap_sha: dict, countries_b
         expected_true = round_sig(truth, 3)
         if abs(disp_true_num - expected_true) > 1e-6 * max(1.0, abs(expected_true)):
             rounding_mismatch += 1
-            errors.append({
-                "task_id": tid,
-                "issue": "displayed_true_rounding_mismatch",
-                "displayed": t["displayed_true"],
-                "expected": expected_true,
-                "raw_truth": truth,
-            })
+            errors.append(
+                {
+                    "task_id": tid,
+                    "issue": "displayed_true_rounding_mismatch",
+                    "displayed": t["displayed_true"],
+                    "expected": expected_true,
+                    "raw_truth": truth,
+                }
+            )
 
         # Check false value ratio
         ratio = disp_false_num / disp_true_num if disp_true_num != 0 else float("nan")
-        if t["false_shift_direction"] == "multiply":
-            ok_ratio = abs(ratio - 1.30) <= 0.015
-            if abs(ratio - 1.30) > 0.01:
-                warnings.append({"task_id": tid, "issue": "displayed_ratio_gt_0.01", "ratio": ratio})
-        else:
-            ok_ratio = abs(ratio - (1.0 / 1.30)) <= 0.015
-            if abs(ratio - (1.0 / 1.30)) > 0.01:
-                warnings.append({"task_id": tid, "issue": "displayed_ratio_gt_0.01", "ratio": ratio})
-        if not ok_ratio:
+        expected_ratio = 1.30 if t["false_shift_direction"] == "multiply" else 1.0 / 1.30
+        deviation = abs(ratio - expected_ratio)
+        if deviation > 0.01:
+            warnings.append({"task_id": tid, "issue": "displayed_ratio_gt_0.01", "ratio": ratio})
+        if not (deviation <= 0.015):
             false_ratio_oob += 1
             errors.append({"task_id": tid, "issue": "false_ratio_oob", "ratio": ratio})
 
-        if t["bounded_percentage"] and (disp_true_num > 100.0 + 1e-9 or disp_false_num > 100.0 + 1e-9):
+        if t["bounded_percentage"] and (
+            disp_true_num > 100.0 + 1e-9 or disp_false_num > 100.0 + 1e-9
+        ):
             bounded_violation += 1
-            errors.append({"task_id": tid, "issue": "bounded_pct_gt_100", "dt": disp_true_num, "df": disp_false_num})
+            errors.append(
+                {
+                    "task_id": tid,
+                    "issue": "bounded_pct_gt_100",
+                    "dt": disp_true_num,
+                    "df": disp_false_num,
+                }
+            )
 
-        if t["count_quantity"]:
-            if not (math.isclose(disp_true_num, round(disp_true_num)) and math.isclose(disp_false_num, round(disp_false_num))):
-                count_non_int += 1
-                errors.append({"task_id": tid, "issue": "count_non_int", "dt": t["displayed_true"], "df": t["displayed_false"]})
+        if t["count_quantity"] and not (
+            math.isclose(disp_true_num, round(disp_true_num))
+            and math.isclose(disp_false_num, round(disp_false_num))
+        ):
+            count_non_int += 1
+            errors.append(
+                {
+                    "task_id": tid,
+                    "issue": "count_non_int",
+                    "dt": t["displayed_true"],
+                    "df": t["displayed_false"],
+                }
+            )
 
         # Check evidence card does not leak true/false label or panel
         ec = t["evidence_card"].lower()
@@ -168,7 +186,11 @@ def main() -> None:
     res_all = check_tasks(all_tasks, snap_cache, snap_sha, countries_by_id)
 
     # Check scientific notation usage in displayed values (potential readability/rounding nuance)
-    sci_notation_count = sum(1 for t in all_tasks if "e+" in str(t["displayed_true"]).lower() or "e+" in str(t["displayed_false"]).lower())
+    sci_notation_count = sum(
+        1
+        for t in all_tasks
+        if "e+" in str(t["displayed_true"]).lower() or "e+" in str(t["displayed_false"]).lower()
+    )
 
     out = {
         "network_requests_made": 0,
@@ -180,8 +202,13 @@ def main() -> None:
         "sample_50_task_ids": [t["task_id"] for t in sample_50],
     }
     OUT_PATH.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(f"Sample 50 (seed 0): errors={res_50['error_count']}, warnings={res_50['warnings_count']}")
-    print(f"All 216 tasks: errors={res_all['error_count']}, warnings={res_all['warnings_count']}, sci_notation_tasks={sci_notation_count}")
+    print(
+        f"Sample 50 (seed 0): errors={res_50['error_count']}, warnings={res_50['warnings_count']}"
+    )
+    print(
+        f"All 216 tasks: errors={res_all['error_count']}, warnings={res_all['warnings_count']}, "
+        f"sci_notation_tasks={sci_notation_count}"
+    )
 
 
 if __name__ == "__main__":
