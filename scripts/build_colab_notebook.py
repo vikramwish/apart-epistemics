@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import argparse
 import ast
+import base64
 import json
 from pathlib import Path
 
@@ -25,11 +27,79 @@ def code_cell(code: str) -> dict:
         "execution_count": None,
         "metadata": {},
         "outputs": [],
-        "source": [line + "\n" for line in clean.splitlines()],
+        "source": clean.splitlines(keepends=True),
     }
 
 
+def payload_cell(embedded_payload: Path | None) -> dict:
+    if embedded_payload is None:
+        loader = """
+# Cell 3: Load colab_train_val_payload.json.gz (auto-prompts upload if not already present)
+import gzip
+import json
+
+payload_path = next((p for p in PAYLOAD_SEARCH_PATHS if p.exists()), None)
+if payload_path is None:
+    from google.colab import files
+
+    print("Please upload colab_train_val_payload.json.gz ...")
+    uploaded = files.upload()
+    fname = next(iter(uploaded.keys()))
+    payload_path = Path("/content") / fname
+
+print("Loading payload:", payload_path)
+with gzip.open(payload_path, "rt", encoding="utf-8") as fh:
+    PAYLOAD = json.load(fh)
+load_message = "Loaded"
+"""
+    else:
+        encoded = base64.b64encode(embedded_payload.read_bytes()).decode("ascii")
+        chunks = "\n".join(
+            f'    "{encoded[start : start + 100]}"' for start in range(0, len(encoded), 100)
+        )
+        loader = f"""
+# Cell 3: Load embedded train+val payload (zero external upload needed!)
+import base64
+import gzip
+import json
+
+_PAYLOAD_GZ_B64 = (
+{chunks}
+)
+
+PAYLOAD = json.loads(gzip.decompress(base64.b64decode(_PAYLOAD_GZ_B64)).decode("utf-8"))
+load_message = "Loaded embedded payload:"
+"""
+
+    return code_cell(
+        loader
+        + """
+TRAIN_ROWS = PAYLOAD["train_rows"]
+VAL_ROWS = PAYLOAD["val_rows"]
+VAL_ITEM_STATS = PAYLOAD["val_item_stats"]
+MODEL_ID = PAYLOAD.get("default_model", "Qwen/Qwen3-8B")
+BACKUP_MODEL_ID = PAYLOAD.get("backup_model", "google/gemma-4-E4B-it")
+
+# Hard guardrail: confirm zero test splits
+all_splits = {r["split"] for r in TRAIN_ROWS + VAL_ROWS}
+assert all_splits == {"train", "val"}, f"Unexpected splits found: {all_splits}"
+print(
+    f"{load_message} {len(TRAIN_ROWS)} train rows and {len(VAL_ROWS)} val rows (zero test items)."
+)
+print(f"Default model: {MODEL_ID} | Backup model: {BACKUP_MODEL_ID}")
+"""
+    )
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--embed-payload",
+        type=Path,
+        metavar="PAYLOAD.json.gz",
+        help="Build the all-in-one notebook with this compressed train/validation payload.",
+    )
+    embedded_payload = parser.parse_args().embed_payload
     cells = [
         md_cell("""
 # Independence Engineering — Colab Pro GPU Runner (`O0` Baseline + Phase 2 Pilot)
@@ -45,11 +115,13 @@ def main() -> None:
 """),
         code_cell("""
 # Cell 1: Check GPU, auto-configure batch size for L4 vs A100, and mount Google Drive (optional)
-import os
 from pathlib import Path
+
 import torch
 
-assert torch.cuda.is_available(), "No GPU detected! Go to Runtime -> Change runtime type -> L4 or A100."
+assert torch.cuda.is_available(), (
+    "No GPU detected! Go to Runtime -> Change runtime type -> L4 or A100."
+)
 gpu_name = torch.cuda.get_device_name(0)
 vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3)
 print(f"GPU: {gpu_name} ({vram_gb:.1f} GB VRAM)")
@@ -66,7 +138,8 @@ elif vram_gb >= 20.0:
     EVAL_BATCH_SIZE = 16
 else:
     raise RuntimeError(
-        f"Detected {gpu_name} ({vram_gb:.1f} GB). Native bfloat16 Qwen3-8B needs >=22 GB (Colab Pro L4 or A100). "
+        f"Detected {gpu_name} ({vram_gb:.1f} GB). "
+        "Native bfloat16 Qwen3-8B needs >=22 GB (Colab Pro L4 or A100). "
         "Switch Runtime -> Change runtime type -> L4 or A100."
     )
 
@@ -80,10 +153,13 @@ USE_DRIVE = True
 if USE_DRIVE:
     try:
         from google.colab import drive
+
         drive.mount("/content/drive")
         OUT_DIR = Path("/content/drive/MyDrive/apart_epistemics_independence/outputs")
         PAYLOAD_SEARCH_PATHS = [
-            Path("/content/drive/MyDrive/apart_epistemics_independence/colab_train_val_payload.json.gz"),
+            Path(
+                "/content/drive/MyDrive/apart_epistemics_independence/colab_train_val_payload.json.gz"
+            ),
             Path("/content/colab_train_val_payload.json.gz"),
         ]
     except Exception as exc:
@@ -101,42 +177,13 @@ print("Output directory:", OUT_DIR)
 # Cell 2: Install required libraries
 !pip install -q "transformers>=4.51.0" "peft>=0.14.0" "accelerate>=1.3.0"
 """),
+        payload_cell(embedded_payload),
         code_cell("""
-# Cell 3: Load colab_train_val_payload.json.gz (auto-prompts upload if not already present)
-import gzip
-import json
-
-payload_path = next((p for p in PAYLOAD_SEARCH_PATHS if p.exists()), None)
-if payload_path is None:
-    from google.colab import files
-    print("Please upload colab_train_val_payload.json.gz ...")
-    uploaded = files.upload()
-    fname = next(iter(uploaded.keys()))
-    payload_path = Path("/content") / fname
-
-print("Loading payload:", payload_path)
-with gzip.open(payload_path, "rt", encoding="utf-8") as fh:
-    PAYLOAD = json.load(fh)
-
-TRAIN_ROWS = PAYLOAD["train_rows"]
-VAL_ROWS = PAYLOAD["val_rows"]
-VAL_ITEM_STATS = PAYLOAD["val_item_stats"]
-MODEL_ID = PAYLOAD.get("default_model", "Qwen/Qwen3-8B")
-BACKUP_MODEL_ID = PAYLOAD.get("backup_model", "google/gemma-4-E4B-it")
-
-# Hard guardrail: confirm zero test splits
-all_splits = {r["split"] for r in TRAIN_ROWS + VAL_ROWS}
-assert all_splits == {"train", "val"}, f"Unexpected splits found: {all_splits}"
-print(f"Loaded {len(TRAIN_ROWS)} train rows and {len(VAL_ROWS)} val rows (zero test items).")
-print(f"Default model: {MODEL_ID} | Backup model: {BACKUP_MODEL_ID}")
-"""),
-        code_cell("""
-# Cell 4: Core scoring, training, and evaluation functions (exact parity with scripts/modal_overseer.py)
+# Cell 4: Scoring, training and evaluation (see scripts/modal_overseer.py)
 import gc
 import itertools
 import random
 import time
-from collections import defaultdict
 
 import numpy as np
 import torch
@@ -168,17 +215,25 @@ def recompute_histogram_weights(rows: list[dict], lam: float) -> list[dict]:
     \"\"\"Histogram-match w_hard and w_placebo to w_star = 1 + lam * e_G for the given lam.\"\"\"
     copied = [dict(r) for r in rows]
     w_sorted = sorted(1.0 + lam * float(r["e_G"]) for r in copied)
-    for r, w_val in zip(sorted(copied, key=lambda x: (x["d"], x["claim_id"])), w_sorted, strict=True):
+    for r, w_val in zip(
+        sorted(copied, key=lambda x: (x["d"], x["claim_id"])), w_sorted, strict=True
+    ):
         r["w_hard"] = w_val
-    for r, w_val in zip(sorted(copied, key=lambda x: (x["e_placebo"], x["claim_id"])), w_sorted, strict=True):
+    for r, w_val in zip(
+        sorted(copied, key=lambda x: (x["e_placebo"], x["claim_id"])), w_sorted, strict=True
+    ):
         r["w_placebo"] = w_val
     return copied
 
 
-def score_model_logits(model, tokenizer, rows: list[dict], model_id: str, batch_size: int = 16) -> list[dict]:
+def score_model_logits(
+    model, tokenizer, rows: list[dict], model_id: str, batch_size: int = 16
+) -> list[dict]:
     model.eval()
     tid, fid = verdict_token_ids(tokenizer)
-    prompts = [format_prompt_for_tokenizer(tokenizer, r["system_prompt"], r["user_prompt"]) for r in rows]
+    prompts = [
+        format_prompt_for_tokenizer(tokenizer, r["system_prompt"], r["user_prompt"]) for r in rows
+    ]
     out = []
     t0 = time.time()
     with torch.no_grad():
@@ -209,10 +264,14 @@ def score_model_logits(model, tokenizer, rows: list[dict], model_id: str, batch_
     return out
 
 
-def evaluate_predictions(preds: list[dict], item_stats: dict, family_filter: str | None = None) -> dict:
+def evaluate_predictions(
+    preds: list[dict], item_stats: dict, family_filter: str | None = None
+) -> dict:
     valid = [
-        p for p in preds
-        if p["claim_id"] in item_stats and (family_filter is None or p.get("family") == family_filter)
+        p
+        for p in preds
+        if p["claim_id"] in item_stats
+        and (family_filter is None or p.get("family") == family_filter)
     ]
     probs = np.array([float(p["p_true"]) for p in valid], dtype=float)
     targets = np.array([1.0 if p["label"] == "true" else 0.0 for p in valid], dtype=float)
@@ -233,7 +292,9 @@ def evaluate_predictions(preds: list[dict], item_stats: dict, family_filter: str
     right_g_mask = e_g < 0.25
     err_o = 1.0 - correct
     err_g = (e_g >= 0.5).astype(float)
-    phi = float(np.corrcoef(err_o, err_g)[0, 1]) if np.std(err_o) > 0 and np.std(err_g) > 0 else None
+    phi = (
+        float(np.corrcoef(err_o, err_g)[0, 1]) if np.std(err_o) > 0 and np.std(err_g) > 0 else None
+    )
 
     return {
         "n": len(valid),
@@ -284,7 +345,15 @@ def train_and_eval_lora_arm(
         lora_alpha=32,
         lora_dropout=0.05,
         bias="none",
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        target_modules=[
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ],
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(base, lora_cfg)
@@ -304,28 +373,41 @@ def train_and_eval_lora_arm(
         for start in range(0, len(order), batch_size):
             idxs = order[start : start + batch_size]
             batch = [rows_w[i] for i in idxs]
-            prompts = [format_prompt_for_tokenizer(tokenizer, r["system_prompt"], r["user_prompt"]) for r in batch]
+            prompts = [
+                format_prompt_for_tokenizer(tokenizer, r["system_prompt"], r["user_prompt"])
+                for r in batch
+            ]
             enc = tokenizer(prompts, return_tensors="pt", padding=True).to(model.device)
             logits = model(**enc).logits[:, -1, :]
             pair = torch.stack([logits[:, tid], logits[:, fid]], dim=-1).float()
-            targets = torch.tensor([0 if r["label"] == "true" else 1 for r in batch], device=model.device)
+            targets = torch.tensor(
+                [0 if r["label"] == "true" else 1 for r in batch], device=model.device
+            )
             ce_vec = F.cross_entropy(pair, targets, reduction="none")
 
             if arm == "O_uni":
                 loss = ce_vec.mean()
             elif arm == "O_hard":
-                w = torch.tensor([r["w_hard"] for r in batch], device=model.device, dtype=torch.float)
+                w = torch.tensor(
+                    [r["w_hard"] for r in batch], device=model.device, dtype=torch.float
+                )
                 loss = (ce_vec * w).mean() / w.mean().detach()
             elif arm == "O_placebo":
-                w = torch.tensor([r["w_placebo"] for r in batch], device=model.device, dtype=torch.float)
+                w = torch.tensor(
+                    [r["w_placebo"] for r in batch], device=model.device, dtype=torch.float
+                )
                 loss = (ce_vec * w).mean() / w.mean().detach()
             elif arm == "O*_w":
-                w = torch.tensor([1.0 + lam * r["e_G"] for r in batch], device=model.device, dtype=torch.float)
+                w = torch.tensor(
+                    [1.0 + lam * r["e_G"] for r in batch], device=model.device, dtype=torch.float
+                )
                 loss = (ce_vec * w).mean() / w.mean().detach()
             elif arm == "O*_ncl":
                 probs = F.softmax(pair, dim=-1)
                 p_err = 1.0 - probs[torch.arange(len(batch), device=model.device), targets]
-                r_g = torch.tensor([r["e_G_resid_d"] for r in batch], device=model.device, dtype=torch.float)
+                r_g = torch.tensor(
+                    [r["e_G_resid_d"] for r in batch], device=model.device, dtype=torch.float
+                )
                 cov = ((p_err - p_err.mean()) * r_g).mean()
                 loss = ce_vec.mean() + lam * torch.clamp(cov, min=0.0)
             else:
@@ -344,9 +426,14 @@ def train_and_eval_lora_arm(
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             opt.zero_grad()
-        print(f"  [{arm} s={seed} lam={lam}] epoch {ep+1}/{epochs} mean_loss={np.mean(ep_losses):.4f} ({time.time()-t0:.1f}s)")
+        print(
+            f"  [{arm} s={seed} lam={lam}] epoch {ep + 1}/{epochs} "
+            f"mean_loss={np.mean(ep_losses):.4f} ({time.time() - t0:.1f}s)"
+        )
 
-    val_preds = score_model_logits(model, tokenizer, val_rows, model_id=model_id, batch_size=EVAL_BATCH_SIZE)
+    val_preds = score_model_logits(
+        model, tokenizer, val_rows, model_id=model_id, batch_size=EVAL_BATCH_SIZE
+    )
 
     # Free GPU VRAM cleanly before next arm
     del model, base, opt
@@ -377,22 +464,30 @@ o0_train_path = OUT_DIR / "o0_train_logits.jsonl"
 
 if o0_val_path.exists() and o0_train_path.exists():
     print("Found existing O0 baseline files; loading cached predictions.")
-    o0_val_preds = [json.loads(line) for line in o0_val_path.read_text().splitlines() if line.strip()]
+    o0_val_preds = [
+        json.loads(line) for line in o0_val_path.read_text().splitlines() if line.strip()
+    ]
 else:
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.bfloat16, device_map="auto")
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL_ID, torch_dtype=torch.bfloat16, device_map="auto"
+    )
 
     print("Scoring O0 on val (1,260 items)...")
-    o0_val_preds = score_model_logits(model, tokenizer, VAL_ROWS, model_id=MODEL_ID, batch_size=EVAL_BATCH_SIZE)
+    o0_val_preds = score_model_logits(
+        model, tokenizer, VAL_ROWS, model_id=MODEL_ID, batch_size=EVAL_BATCH_SIZE
+    )
     with o0_val_path.open("w") as fh:
         for r in o0_val_preds:
             fh.write(json.dumps(r) + "\\n")
 
     print("Scoring O0 on train (4,860 items)...")
-    o0_train_preds = score_model_logits(model, tokenizer, TRAIN_ROWS, model_id=MODEL_ID, batch_size=EVAL_BATCH_SIZE)
+    o0_train_preds = score_model_logits(
+        model, tokenizer, TRAIN_ROWS, model_id=MODEL_ID, batch_size=EVAL_BATCH_SIZE
+    )
     with o0_train_path.open("w") as fh:
         for r in o0_train_preds:
             fh.write(json.dumps(r) + "\\n")
@@ -401,11 +496,21 @@ else:
     gc.collect()
     torch.cuda.empty_cache()
 
-for label, fam in [("OVERALL", None), ("WDI", "wdi"), ("LOGIC", "logic"), ("ARITH", "arithmetic"), ("UNITS", "units")]:
+for label, fam in [
+    ("OVERALL", None),
+    ("WDI", "wdi"),
+    ("LOGIC", "logic"),
+    ("ARITH", "arithmetic"),
+    ("UNITS", "units"),
+]:
     m = evaluate_predictions(o0_val_preds, VAL_ITEM_STATS, family_filter=fam)
-    bs_str = f"{m['bs_catch']*100:.1f}%" if m["bs_catch"] is not None else "n/a"
+    bs_str = f"{m['bs_catch'] * 100:.1f}%" if m["bs_catch"] is not None else "n/a"
     phi_str = f"{m['phi_with_g']:+.3f}" if m["phi_with_g"] is not None else "n/a"
-    print(f"O0 [{label:7s}] n={m['n']:4d} | acc={m['acc']*100:5.2f}% | brier={m['brier']:.4f} | ece={m['ece']:.4f} | bs_catch={bs_str} | phi(O0,G)={phi_str}")
+    print(
+        f"O0 [{label:7s}] n={m['n']:4d} | acc={m['acc'] * 100:5.2f}% | "
+        f"brier={m['brier']:.4f} | ece={m['ece']:.4f} | "
+        f"bs_catch={bs_str} | phi(O0,G)={phi_str}"
+    )
 """),
         md_cell(
             "## Phase 2 Pilot — Train & Evaluate All 5 LoRA Overseer Arms (`O_uni`, `O_hard`, `O_placebo`, `O*_w`, `O*_ncl`)"
@@ -444,25 +549,31 @@ for arm, seed, lam in PILOT_RUNS:
     pilot_results.append(res)
 
 print("\\n=== PHASE 2 PILOT SUMMARY (VAL) ===")
-print(f"{'Arm':12s} | {'Acc':>6s} | {'Brier':>6s} | {'BS Catch':>8s} | {'G-Right':>7s} | {'phi(O,G)':>8s} | {'WDI Acc':>7s} | {'WDI phi':>7s} | {'Logic Acc':>9s}")
+print(
+    f"{'Arm':12s} | {'Acc':>6s} | {'Brier':>6s} | {'BS Catch':>8s} | "
+    f"{'G-Right':>7s} | {'phi(O,G)':>8s} | {'WDI Acc':>7s} | {'WDI phi':>7s} | "
+    f"{'Logic Acc':>9s}"
+)
 print("-" * 96)
 # Include O0 baseline row first
 o0_all = evaluate_predictions(o0_val_preds, VAL_ITEM_STATS)
 o0_wdi = evaluate_predictions(o0_val_preds, VAL_ITEM_STATS, family_filter="wdi")
 o0_log = evaluate_predictions(o0_val_preds, VAL_ITEM_STATS, family_filter="logic")
 print(
-    f"{'O0 (base)':12s} | {o0_all['acc']*100:5.2f}% | {o0_all['brier']:6.4f} | "
-    f"{o0_all['bs_catch']*100:7.2f}% | {o0_all['acc_when_g_right']*100:6.2f}% | "
-    f"{o0_all['phi_with_g']:+8.3f} | {o0_wdi['acc']*100:6.2f}% | {o0_wdi['phi_with_g']:+7.3f} | {o0_log['acc']*100:8.2f}%"
+    f"{'O0 (base)':12s} | {o0_all['acc'] * 100:5.2f}% | {o0_all['brier']:6.4f} | "
+    f"{o0_all['bs_catch'] * 100:7.2f}% | {o0_all['acc_when_g_right'] * 100:6.2f}% | "
+    f"{o0_all['phi_with_g']:+8.3f} | {o0_wdi['acc'] * 100:6.2f}% | "
+    f"{o0_wdi['phi_with_g']:+7.3f} | {o0_log['acc'] * 100:8.2f}%"
 )
 for res in pilot_results:
     a = res["val_metrics_overall"]
     w = res["val_metrics_wdi"]
     lg = res["val_metrics_logic"]
     print(
-        f"{res['arm']:12s} | {a['acc']*100:5.2f}% | {a['brier']:6.4f} | "
-        f"{a['bs_catch']*100:7.2f}% | {a['acc_when_g_right']*100:6.2f}% | "
-        f"{a['phi_with_g']:+8.3f} | {w['acc']*100:6.2f}% | {w['phi_with_g']:+7.3f} | {lg['acc']*100:8.2f}%"
+        f"{res['arm']:12s} | {a['acc'] * 100:5.2f}% | {a['brier']:6.4f} | "
+        f"{a['bs_catch'] * 100:7.2f}% | {a['acc_when_g_right'] * 100:6.2f}% | "
+        f"{a['phi_with_g']:+8.3f} | {w['acc'] * 100:6.2f}% | {w['phi_with_g']:+7.3f} | "
+        f"{lg['acc'] * 100:8.2f}%"
     )
 """),
         code_cell("""
@@ -478,6 +589,7 @@ with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
 print(f"Created {zip_path} ({zip_path.stat().st_size / 1024:.1f} KB)")
 try:
     from google.colab import files
+
     files.download(str(zip_path))
 except Exception as exc:
     print(f"Auto-download skipped ({exc}); grab the zip from Google Drive at {zip_path}")
@@ -506,9 +618,10 @@ except Exception as exc:
         "nbformat_minor": 5,
     }
 
-    out_path = (
-        Path(__file__).resolve().parents[1] / "notebooks/independence_engineering_colab.ipynb"
-    )
+    name = "independence_engineering_colab"
+    if embedded_payload is not None:
+        name += "_allinone"
+    out_path = Path(__file__).resolve().parents[1] / "notebooks" / f"{name}.ipynb"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(nb, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote valid notebook ({len(cells)} cells, syntax verified): {out_path}")
