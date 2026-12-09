@@ -42,6 +42,9 @@ reports/**/*.blg
 reports/**/*.log
 reports/**/*.out
 reports/**/*.synctex.gz
+reports/**/*.fls
+reports/**/*.fdb_latexmk
+reports/**/*.xdv
 reports/**/__pycache__/
 
 # Raw replication traces exceed GitHub's 100 MB limit; SHA-256 checksums are
