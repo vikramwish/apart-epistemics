@@ -1,5 +1,5 @@
 {
-  "source": "reports/manuscript/task_metrics.json",
+  "source": "research/manuscript/task_metrics.json",
   "sha256": "5ea9d7c6126ab646cdd60f38007b15c2282551f33f0afc3074b9689d5698de5a",
   "n": 40,
   "unit": "task; average of three replicates",
