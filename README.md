@@ -15,7 +15,19 @@ Apart Research, November 2026.
 
 ---
 
-## Study
+## Study 5 — Judge consensus calibration
+
+The [Study 5 proposal](reports/LLM%20judge%20consensus%20calibration.md) asks how judges
+weigh a unanimous panel against conflicting direct evidence when the panel's reports
+share a source. The [literature notes](research_notes/LLM%20judge%20consensus%20calibration/)
+and [Study 4 audit](audit/study4/REPORT.md) document the background for this design.
+
+The [generator](src/apart_epistemics/study5/generator.py) builds 72 conditions for each
+of 160 fictional tasks. The [ideal observer](src/apart_epistemics/study5/ideal_observer.py)
+calculates the Bayesian benchmark for each condition. After `make install`, run
+`.venv/bin/python -m pytest tests/test_study5_design.py` to check the design offline.
+
+## Original discovery study
 
 Eight LLM-assisted agents estimate 16 scientific quantities over two rounds, updating
 their `log10` belief toward their assistant's answer (`alpha = 0.4`). Five conditions vary
