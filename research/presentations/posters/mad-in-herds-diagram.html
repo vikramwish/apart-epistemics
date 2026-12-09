@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;color:#0B0B0C}body{font-family:'Andale Mono','Courier New',monospace} .poster{position:relative;width:1920px;height:1080px;background-image:linear-gradient(#00000006 1px,transparent 1px),linear-gradient(90deg,#00000006 1px,transparent 1px);background-size:80px 80px}.top{position:absolute;left:72px;right:72px;top:53px;display:flex;justify-content:space-between;color:#666666;font-size:17px;letter-spacing:1.2px}.rule{position:absolute;left:72px;right:72px;height:1px;background:#CCCCCC}.toprule{top:112px}.bottomrule{top:858px}.crop{position:absolute;width:32px;height:32px;border-color:#B3B3B3;border-style:solid}.tl{top:24px;left:24px;border-width:1px 0 0 1px}.tr{top:24px;right:24px;border-width:1px 1px 0 0}.bl{bottom:24px;left:24px;border-width:0 0 1px 1px}.br{bottom:24px;right:24px;border-width:0 1px 1px 0}
+h1{position:absolute;left:72px;top:155px;margin:0;font-family:Impact,'Arial Narrow',sans-serif;font-size:133px;font-weight:900;line-height:1.01;letter-spacing:-2px} .subtitle{position:absolute;left:76px;top:448px;font-family:'Arial Narrow',sans-serif;font-weight:bold;font-size:30px;line-height:1.25;letter-spacing:1px;color:#666666}.hero{position:absolute;left:65px;top:548px;font-family:Impact,'Arial Narrow',sans-serif;font-weight:900;font-size:236px;line-height:1;color:#FF5A1F;letter-spacing:-6px}.caption{position:absolute;left:76px;top:795px;font-size:17px;letter-spacing:.8px;color:#666666}.chart{position:absolute;left:1030px;top:182px;width:818px}.chart-title{font-size:19px;letter-spacing:.4px;color:#0B0B0C}.legend{display:flex;gap:50px;margin-top:24px;font-size:15px;color:#666666;letter-spacing:.8px}.legend span{display:flex;align-items:center;gap:12px}.swatch{display:block;width:25px;height:7px;background:#B3B3B3}.swatch.orange{background:#FF5A1F}.rows{margin-top:58px;display:grid;gap:50px}.row{display:grid;grid-template-columns:175px 1fr;align-items:center;height:50px}.model{font-size:22px;letter-spacing:1px}.pair{display:flex;flex-direction:column;gap:10px}.bar{position:relative;height:20px;background:#B3B3B3}.bar.social{background:#FF5A1F}.value{position:absolute;left:calc(100% + 16px);top:-2px;font-size:21px;color:#666666}.social .value{color:#0B0B0C;font-weight:bold}.findings{position:absolute;left:72px;right:72px;top:891px;display:grid;grid-template-columns:556px 632px 588px}.finding{height:65px;padding-left:32px;border-left:1px solid #CCCCCC}.finding:first-child{padding:0;border:0}.label{font-size:16px;letter-spacing:1.5px;color:#666666}.body{margin-top:19px;font-size:17px;letter-spacing:-.5px;white-space:nowrap}.footer{position:absolute;left:72px;right:72px;top:991px;display:flex;justify-content:space-between;align-items:center}.source{display:flex;align-items:center;gap:20px;font-size:13px;letter-spacing:1px;color:#666666}.qr{position:relative;width:48px;height:48px;border:2px solid #0B0B0C}.qr i{position:absolute;width:12px;height:12px;border:2px solid #0B0B0C}.qr i:nth-child(1){left:4px;top:4px}.qr i:nth-child(2){right:4px;top:4px}.qr i:nth-child(3){left:4px;bottom:4px}.qr i:nth-child(4){right:4px;bottom:4px;border-width:4px 2px 2px 4px}.qr:after{content:'QR PLACEHOLDER';position:absolute;top:56px;left:0;white-space:nowrap;font-size:8px;color:#666666;letter-spacing:0}.cta{font-size:20px;letter-spacing:.5px;color:#0B0B0C}
+
+.diagram{position:absolute;left:1030px;top:182px;width:818px}
+.diagram-title{font-size:19px;letter-spacing:.4px}
+.pathway{margin-top:52px}
+.path-label{font-size:16px;letter-spacing:1.5px;color:#666;margin-bottom:28px}
+.pathway.shown .path-label{color:#0B0B0C}
+.flow{display:grid;grid-template-columns:190px 90px 190px 90px 230px;align-items:center;min-height:100px}
+.step{font-family:'Arial Narrow',sans-serif;font-size:32px;font-weight:bold;line-height:1.12}
+.connector{position:relative;width:60px;height:1px;background:#B3B3B3}
+.connector:after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid #B3B3B3;border-right:1px solid #B3B3B3;transform:rotate(45deg)}
+.shown .connector{background:#FF5A1F}.shown .connector:after{border-color:#FF5A1F}
+.step.result{color:#666}.shown .step.result{color:#FF5A1F}
+.intervention{position:relative;margin-top:55px;padding-left:24px;border-left:3px solid #FF5A1F}
+.intervention .small{font-size:16px;letter-spacing:1px;color:#666}
+.intervention .question{font-family:Georgia,serif;font-style:italic;font-size:30px;margin-top:20px;line-height:1.3}
+.intervention .outcome{margin-top:24px;font-family:'Arial Narrow',sans-serif;font-size:29px;font-weight:bold;letter-spacing:.2px}
+
+.process{position:absolute;left:730px;top:180px;width:1118px;height:650px}
+.process-title{position:absolute;left:20px;top:0;font-size:19px;letter-spacing:.7px}
+.drawing-ref{position:absolute;right:8px;top:4px;font-size:12px;letter-spacing:1.4px;color:#777}
+.stage{position:absolute;top:60px;font-size:14px;letter-spacing:1.5px;color:#666}.stage1{left:20px}.stage2{left:390px}.stage3{left:800px}
+.stage-rule{position:absolute;top:87px;left:20px;right:8px;height:1px;background:#CCC}
+.wires{position:absolute;inset:0;width:1118px;height:650px;pointer-events:none}
+.lane{position:absolute;left:20px;font-size:12px;letter-spacing:1.4px;color:#666}.lane-a{top:107px}.lane-b{top:307px}
+.node{position:absolute;height:100px;background:#FFF;border:1px solid #B3B3B3;padding:12px 18px}
+.node.input{left:20px;width:240px}.node.advice{left:390px;width:260px}.node.outcome{left:800px;width:280px}
+.node.independent{top:130px}.node.social{top:330px;border-color:#FF5A1F}.node.correction,.node.recovery{top:510px;height:115px}
+.node.correction{border-color:#FF5A1F}.node.recovery{border:none;border-left:3px solid #FF5A1F;padding-left:21px}
+.node-id{display:block;font-size:10px;letter-spacing:1.5px;color:#777;margin-bottom:8px}
+.node>div{font-family:'Arial Narrow',Arial,sans-serif;font-size:26px;font-weight:700;line-height:1.1}
+.node.outcome.social>div{color:#0B0B0C}.node.social .node-id,.node.correction .node-id{color:#FF5A1F}
+.feedback-label{position:absolute;left:410px;top:257px;font-size:12px;letter-spacing:1px;color:#666;background:#FFF;padding:0 8px}
+.control-label{position:absolute;left:20px;top:534px;font-size:13px;letter-spacing:1px}.control-label span{display:block;margin-top:13px;font-size:12px;color:#777}
+.node>.check-question{font-family:Georgia,serif;font-style:italic;font-size:25px;font-weight:400;line-height:1.2}
+.node.recovery>div{font-size:27px;line-height:1.15}
+
+.model-rail{position:absolute;left:750px;right:80px;top:138px;height:36px;display:flex;align-items:center;justify-content:space-between}
+.rail-label,.rail-mixed{font-size:11px;letter-spacing:1px;color:#666}.rail-brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.6px}.rail-brand small{font-size:10px;color:#777}.model-logo{width:30px;height:30px;object-fit:contain;display:block}.process{top:207px}.process-title{font-size:20px;letter-spacing:.5px}.node{border-color:#AAA}.node.social{border-color:#FF5A1F}.node.recovery .node-id{color:#555}.drawing-ref{top:5px}.node-id{font-size:11px;letter-spacing:1px}
+
+.signal-map{position:absolute;left:730px;top:207px;width:1118px;height:650px}
+.signal-heading{position:absolute;top:0;left:20px;font-size:19px;letter-spacing:.5px}
+.signal-note{position:absolute;top:28px;right:20px;font-size:10px;letter-spacing:1px;color:#777}
+.signal-drawing{width:1118px;height:650px;display:block}
+.signal-drawing .micro{font-family:'Andale Mono',monospace;font-size:13px;letter-spacing:1px}
+.signal-drawing .lane-name{font-family:'Andale Mono',monospace;font-size:12px;letter-spacing:1px}
+.signal-drawing .main-label{font-family:'Arial Narrow',Arial,sans-serif;font-size:29px;font-weight:bold}
+.signal-drawing .explain{font-family:'Arial Narrow',Arial,sans-serif;font-size:23px;font-weight:bold;fill:#0B0B0C}
+.signal-drawing .question{font-family:Georgia,serif;font-size:22px;font-style:italic;fill:#0B0B0C}
+.signal-drawing .recovery-label{font-family:'Arial Narrow',Arial,sans-serif;font-size:22px;font-weight:bold;fill:#0B0B0C}
+
+.clean-process{position:absolute;left:750px;top:215px;width:1098px}
+.clean-process h2{margin:0;font-family:'Arial Narrow',Arial,sans-serif;font-size:33px;font-weight:700;letter-spacing:.3px}
+.process-steps{display:grid;grid-template-columns:repeat(3,310px);justify-content:space-between;gap:50px;margin-top:44px}
+.clean-step{border-top:1px solid #B3B3B3;padding-top:18px}
+.step-kicker{font-size:14px;letter-spacing:1.3px;color:#666}
+.step-visual{position:relative;width:300px;height:220px;margin-top:24px;margin-bottom:17px}.step-visual svg{display:block;width:300px;height:220px}
+.clean-step h3{margin:0;font-family:'Arial Narrow',Arial,sans-serif;font-size:31px;font-weight:bold;line-height:1.15;letter-spacing:-.2px}
+.clean-step p{margin:14px 0 0;font-family:Arial,sans-serif;font-size:21px;line-height:1.45;color:#666}
+.check-visual span{position:absolute;left:83px;width:138px;text-align:center;background:#FFF;font-family:Georgia,serif;font-size:27px;font-style:italic;line-height:38px}.check-visual .high{top:35px}.check-visual .low{top:147px}
+.result-band{margin-top:48px;border-top:1px solid #B3B3B3;padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+.fix-label{font-size:12px;letter-spacing:1.3px;color:#666}.fix-label span{display:block;font-size:14px;color:#0B0B0C;margin-top:10px}
+.fix-result{display:flex;align-items:center;gap:26px}.fix-result strong{font-family:'Arial Narrow',Arial,sans-serif;font-weight:bold;font-size:61px;letter-spacing:-1px;color:#FF5A1F}.fix-result>span{font-family:Arial,sans-serif;font-size:23px;line-height:1.3}
+.footer{top:976px}.real-qr{display:block;width:74px;height:74px;object-fit:contain;image-rendering:pixelated}.source{gap:16px}
+@font-face{font-family:'Poster Condensed';src:url('../assets/BarlowCondensed-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal}
+@font-face{font-family:'Poster Mono';src:url('../assets/IBMPlexMono-Regular.ttf') format('truetype');font-weight:400;font-style:normal}
+.clean-process h2{font-family:'Poster Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:36px;letter-spacing:.4px}
+.clean-step h3{font-family:'Poster Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:34px;letter-spacing:0;line-height:1.15}
+.clean-step p{font-family:'Poster Mono','Andale Mono',monospace;font-size:18px;font-weight:400;line-height:1.55;letter-spacing:-.3px;color:#666}
+.step-kicker,.fix-label,.fix-label span{font-family:'Poster Mono','Andale Mono',monospace;font-weight:400}
+.fix-result strong{font-family:'Poster Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:62px;letter-spacing:0}
+.fix-result>span{font-family:'Poster Mono','Andale Mono',monospace;font-size:19px;line-height:1.45;letter-spacing:-.3px}
+.top{top:43px;align-items:center}.apart-brand{display:flex;align-items:center;gap:15px}.apart-brand img{display:block;width:40px;height:40px;object-fit:contain}</style></head><body><main class="poster">
+<div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+<header class="top"><div class="apart-brand"><img src="../assets/apart-official.svg" alt="Apart Research official logo"><span>APART RESEARCH // AI×EPISTEMICS SPRINT // NOV 2026</span></div><span>V. VISWANATH // UNIVERSITY OF SYDNEY</span></header><div class="rule toprule"></div>
+<h1>MAD IN<br>HERDS</h1><div class="subtitle" style="font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:400;font-style:italic;line-height:1.3;letter-spacing:0">“Consensus makes AI assistants<br>worse advisers.”</div><div class="hero"><span style="letter-spacing:7px">2.1</span><span style="display:inline-block;margin-left:28px">×</span></div><div class="caption">GEMMA ERROR¹ / MEDIAN SHOWN VS HIDDEN</div>
+<div class="model-rail"><span class="rail-label">TESTED FAMILIES</span><div class="rail-brand"><img class="model-logo" src="../assets/gemma-official.png" alt="GEMMA"><span>GEMMA</span></div><div class="rail-brand"><img class="model-logo" src="../assets/deepseek-official.svg" alt="DEEPSEEK"><span>DEEPSEEK</span></div><div class="rail-brand"><img class="model-logo" src="../assets/qwen-official.png" alt="QWEN"><span>QWEN</span></div><div class="rail-brand"><img class="model-logo" src="../assets/zai-official.svg" alt="Z.ai, maker of GLM"><span>GLM <small>/ Z.ai</small></span></div><span class="rail-mixed">+ MIXED PANEL</span></div><section class="clean-process" aria-label="Conceptual three-stage process: a visible crowd median anchors AI advice; advice converges; a two-sided check reduces the added error.">
+<h2>HOW CONSENSUS BECOMES SHARED ERROR</h2>
+<div class="process-steps">
+<div class="clean-step"><div class="step-kicker">01 / THE ANCHOR</div><div class="step-visual">
+<svg viewBox="0 0 300 220" aria-hidden="true"><g stroke="#B3B3B3" stroke-width="1.5" fill="none"><path d="M45 40V75L150 125 M115 40V85L150 125 M185 40V85L150 125 M255 40V75L150 125"/></g><g fill="#999"><circle cx="45" cy="40" r="6"/><circle cx="115" cy="40" r="6"/><circle cx="185" cy="40" r="6"/><circle cx="255" cy="40" r="6"/></g><circle cx="150" cy="125" r="13" fill="#FF5A1F"/><path d="M150 140V178 M85 178H215" stroke="#FF5A1F" stroke-width="2" fill="none"/></svg>
+</div><h3>One shared median.</h3><p>The AI sees the crowd’s<br>central estimate.</p></div>
+<div class="clean-step"><div class="step-kicker">02 / THE HERD</div><div class="step-visual">
+<svg viewBox="0 0 300 220" aria-hidden="true"><g stroke="#FF5A1F" stroke-width="2" fill="none"><path d="M35 40L248 110 M35 87L248 110 M35 133L248 110 M35 180L248 110"/></g><g fill="#999"><circle cx="35" cy="40" r="6"/><circle cx="35" cy="87" r="6"/><circle cx="35" cy="133" r="6"/><circle cx="35" cy="180" r="6"/></g><circle cx="248" cy="110" r="13" fill="#FF5A1F"/></svg>
+</div><h3>Errors align.</h3><p>Advice follows the anchor.<br>Mistakes reinforce.</p></div>
+<div class="clean-step"><div class="step-kicker">03 / THE CHECK</div><div class="step-visual check-visual">
+<svg viewBox="0 0 300 220" aria-hidden="true"><g stroke="#FF5A1F" stroke-width="1.5" fill="none"><path d="M20 110H50V54H250V110H280 M50 110V166H250V110"/></g><circle cx="20" cy="110" r="5" fill="#FF5A1F"/><path d="M270 104L280 110L270 116" stroke="#FF5A1F" fill="none" stroke-width="1.5"/></svg><span class="high">Too high?</span><span class="low">Too low?</span>
+</div><h3>Challenge both sides.</h3><p>Test both directions.<br>Re-estimate independently.</p></div>
+</div>
+<div class="result-band"><div class="fix-label">THE INTERVENTION<span>53-WORD TWO-SIDED CHECK</span></div><div class="fix-result"><strong>≈ HALF</strong><span>of the added<br>error removed</span></div></div>
+</section>
+<div class="rule bottomrule"></div><section class="findings"><div class="finding"><div class="label">// 01 FINDING</div><div class="body">ALL FIVE GROUPS HERDED. p ≤ 0.003.</div></div><div class="finding"><div class="label">// 02 WHY</div><div class="body">SIMILAR ADVICE CAN REPEAT THE SAME MISTAKE.</div></div><div class="finding"><div class="label">// 03 WHAT HELPS</div><div class="body">TEST OVERSHOOT AND UNDERSHOOT FIRST.</div></div></section>
+<footer class="footer"><div class="source"><img class="real-qr" src="../assets/apart-epistemics-qr.png" alt="Scan to open github.com/vikramwish/apart-epistemics"><span>GITHUB.COM/VIKRAMWISH/APART-EPISTEMICS<br><span style="display:block;margin-top:8px;font-size:10px;letter-spacing:.6px">¹ SQUARED-LOG ERROR · CONCEPTUAL PROCESS DIAGRAM</span></span></div><div class="cta">KEEP THE CONSENSUS OUT OF VIEW <span style="color:#FF5A1F">→</span></div></footer>
+</main></body></html>
