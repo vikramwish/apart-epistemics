@@ -20,6 +20,7 @@ CODE_FILES_TO_HASH: tuple[str, ...] = (
     "src/apart_epistemics/independence/overseer.py",
     "src/apart_epistemics/independence/wsp.py",
     "scripts/evaluate_phase2_gate.py",
+    "src/apart_epistemics/independence/phase2_gate.py",
     "scripts/analyze_independence_phase3.py",
     "scripts/run_colab_independence.py",
     "scripts/run_fwsp_overseer.py",

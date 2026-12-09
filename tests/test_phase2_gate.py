@@ -1,22 +1,17 @@
-"""Offline tests for scripts/evaluate_phase2_gate.py."""
+"""Offline tests for the Phase 2 gate and its command-line report."""
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import random
+import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location(
-    "evaluate_phase2_gate", Path("scripts/evaluate_phase2_gate.py")
-)
-p2 = importlib.util.module_from_spec(spec)
-assert spec is not None
-assert spec.loader is not None
-spec.loader.exec_module(p2)
+from apart_epistemics.independence import phase2_gate as p2
 
 
 def _make_synthetic_val_logs(
@@ -126,14 +121,34 @@ def test_phase2_gate_passes_from_zip_with_three_seeds(tmp_path: Path):
             )
 
     out_dir = tmp_path / "gate_out"
-    report = p2.run_phase2_gate_evaluation(
-        colab_outputs=zip_path,
-        phase1_logs=[log_path],
-        output_dir=out_dir,
-        generator="G",
-        g2="G2",
-        reference_models=("R1", "R2", "R3", "R4"),
+    cli = subprocess.run(
+        [
+            sys.executable,
+            "scripts/evaluate_phase2_gate.py",
+            "--colab-outputs",
+            str(zip_path),
+            "--phase1-logs",
+            str(log_path),
+            "--output-dir",
+            str(out_dir),
+            "--generator",
+            "G",
+            "--g2",
+            "G2",
+            "--reference-models",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "--item-stats",
+            str(tmp_path / "no-precomputed-stats.json"),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
     )
+    report = json.loads((out_dir / "phase2_gate_report.json").read_text())
+    assert cli.stdout == (out_dir / "PHASE2_GATE_REPORT.md").read_text() + "\n"
 
     assert report["gate"]["overall_gate_status"] == "PASS"
     assert report["gate"]["recommended_treatment"] == {"arm": "O*_w", "lam": 2.0}
@@ -142,8 +157,6 @@ def test_phase2_gate_passes_from_zip_with_three_seeds(tmp_path: Path):
     assert comp["n_seeds_passed_diff_only"] == 3
     assert comp["any_contrarian_warning"] is False
     assert all(a["glmm_fit"]["converged"] is True for a in report["arms"])
-    assert (out_dir / "phase2_gate_report.json").exists()
-    assert (out_dir / "PHASE2_GATE_REPORT.md").exists()
 
 
 def test_phase2_gate_single_seed_is_provisional_and_detects_contrarian_fail(tmp_path: Path):

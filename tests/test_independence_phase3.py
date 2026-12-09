@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import random
@@ -134,7 +135,11 @@ def test_phase3_freeze_blocks_lock_until_gate_passes(tmp_path: Path):
     draft = f3.build_phase3_preregistration(root, phase2_gate_report=prov_gate, lock=False)
     assert draft["status"] == "DRAFT_PENDING_3_SEED_GATE"
     assert "test_heldout" in draft["data_bank"]["split_claim_id_sha256"]
-    assert len(draft["code_sha256"]) >= 5
+    for path in (
+        "scripts/evaluate_phase2_gate.py",
+        "src/apart_epistemics/independence/phase2_gate.py",
+    ):
+        assert draft["code_sha256"][path] == hashlib.sha256((root / path).read_bytes()).hexdigest()
 
     with pytest.raises(ValueError, match="Cannot lock Phase 3"):
         f3.build_phase3_preregistration(root, phase2_gate_report=prov_gate, lock=True)

@@ -22,6 +22,10 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6",
 ]
+independence = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+]
 # Regenerate the submitted paper's figures (reports/submission/make_figures.py)
 paper = [
   "matplotlib>=3.8",

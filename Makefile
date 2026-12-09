@@ -9,9 +9,9 @@ CLI := .venv/bin/apart-epistemics
 help: ## Show available developer targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-install: ## Create/reuse .venv and install package, test tools, and figure deps (Python 3.11+)
+install: ## Create/reuse .venv and install package, test tools, and study dependencies (Python 3.11+)
 	$(BOOTSTRAP_PYTHON) -m venv .venv
-	$(PYTHON) -m pip install -e ".[dev,paper]"
+	$(PYTHON) -m pip install -e ".[dev,paper,independence]"
 
 lint: ## Run Ruff static analysis and format check
 	$(RUFF) check .
