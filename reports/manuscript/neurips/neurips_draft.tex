@@ -1,0 +1,85 @@
+% Provisional NeurIPS Anonymous Drafting Wrapper (Paper C: Mad in Herds)
+% NOTE (checked 2026-12-08): Replace the provisional geometry/article setup below
+% with `\usepackage{neurips_2027}` (no `final` or `preprint` option) as soon as
+% the official NeurIPS 2027 author kit is released at https://neurips.cc/.
+\documentclass{article}
+
+% Official template swap-in (uncomment after downloading official neurips_2027.sty):
+% \usepackage{neurips_2027}
+
+% Provisional NeurIPS-approximating single-column drafting layout (5.5in x 9in body):
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,centering]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{lineno.sty}{\usepackage{lineno}\linenumbers}{}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,graphicx,microtype,xcolor,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Mad in Herds: AI Assistants Amplify a Biased Crowd},
+  pdfauthor={Anonymous},
+  pdfsubject={},
+  pdfkeywords={},
+}
+
+\newtheorem{proposition}{Proposition}
+\graphicspath{{../}}
+
+\title{Mad in Herds: AI Assistants Amplify a Biased Crowd}
+\author{
+  Anonymous Author(s)\\
+  Affiliation\\
+  Address\\
+  \texttt{email}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a consensus signal make AI advice less accurate? Eight simulated agents sharing a
+misconception each consult an LLM assistant about quantities with known answers. In a
+discovery study (16 tasks) and a replication under a committed analysis plan (40 new tasks,
+three replicates; 24,960 cells), showing the assistant the crowd's median and interquartile
+range increased final crowd error relative to the same model without peer statistics. Final
+crowd error more than doubled with Gemma-4-26B ($+115\%$, worse on 36 of 40 tasks) and rose
+with DeepSeek ($+106\%$), Qwen ($+29\%$), GLM ($+24\%$), and a four-model panel ($+64\%$; all
+$p_{\text{Holm}} \le 0.003$), though assistants still improved on the crowd's starting point.
+An exact accounting identity places 56--69\% of the added error in the product of the crowd's
+and assistants' signed errors. A 53-word critique of both the user's estimate and the crowd
+consensus beat length-matched generic reflection ($p_{\text{Holm}} = 0.0005$) but recovered
+only about half of Gemma's added error; the discovery study's near-full recovery did not
+replicate. Finally, an elementary variance identity shows why pooled single-model baselines
+conflate static averaging with interaction; against a seat-matched virtual panel, mixing
+reduced error modestly ($-8\%$, $p_{\text{Holm}} = 0.011$).
+\end{abstract}
+
+% Page-budget guide (strict <= 9 content pages for initial submission):
+%   p. 1   : Title, Abstract, inline Fig. 1 (fig0.pdf), Intro start
+%   p. 2   : Intro end + Related Work
+%   p. 3   : Methods + Table 1 (Conditions)
+%   p. 4   : Study 1 summary (compressed from main.tex Sec. 4)
+%   pp. 5-6: Study 2 replication (fig5.pdf + Table 2 + Table 3)
+%   pp. 7-8: Baseline Trap (Propositions 1 & 2 + proofs)
+%   p. 9   : Discussion, Limitations, Conclusion
+%   p. 10+ : References (unlimited) -> NeurIPS Paper Checklist -> Technical Appendices A-J
+%
+% Anonymous repository placeholder: replace github URL with anonymous OSF/GitHub mirror.
+
+\section{Introduction}
+\noindent\textit{[Port body sections from \texttt{../main.tex} without author names,
+identifying headers, acknowledgments, or personal repository URLs once optional
+accurate-consensus and one-sided critique ablations are complete.]}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig0.pdf}
+  \caption{Study design overview (Type 42 embedded TrueType vector graphic; zero Type 3 fonts).}
+\end{figure}
+
+\end{document}
