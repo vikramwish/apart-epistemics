@@ -64,6 +64,35 @@ run on the 16 tasks, then replicated under a
 
 ## Repository layout
 
+Each row gives paths on the named local branch. Use `git worktree list` to locate a
+checkout, or read a file directly with `git show branch:path`.
+
+| Study | Branch | Code and offline checks | Evidence |
+| --- | --- | --- | --- |
+| 1 · Original 16-task experiment | `numeric-question-bank` | `src/apart_epistemics/engine/`, `scripts/audit_and_reproduce_p0_p4.py`, `tests/test_engine_numeric.py` | `results/polyphony-p0-p4/`, `docs/PREREGISTRATION_controls.md` |
+| 2 · 40-task replication | `replication-2025` | `scripts/audit_replication_2025.py`, `tests/test_probe_replication_tasks.py` | `docs/PREREGISTRATION_replication_2025.md`, `results/polyphony-replication-2025/` |
+| 3 · Judge panels | `study3-judge-panels` | `src/apart_epistemics/study3/`, `scripts/analyze_study3.py`, `tests/test_study3_*.py` | `results/study3-judge-panels/REPORT.md`, `results/study3-audit/REPORT.md` |
+| 4 · Evidence and recall | `study4-audit` | `src/apart_epistemics/study4/`, `audit/study4/`, `tests/test_study4_*.py` | `configs/study4_registration.json`, `results/study4-evidence-recall/DEVIATIONS.md`, `audit/study4/REPORT.md` |
+| 5 · Consensus calibration design | `study5-consensus-calibration` | `src/apart_epistemics/study5/`, `tests/test_study5_design.py` | `reports/LLM judge consensus calibration.md`, `research_notes/LLM judge consensus calibration/` |
+| Independence engineering | `independence-engineering` | [Analysis, gate and WSP](src/apart_epistemics/independence/), [Colab notebooks](notebooks/), `tests/test_independence_*.py`, `tests/test_phase2_gate.py`, `tests/test_wsp.py` | [Baseline](results/independence-phase1-analysis/PHASE1_BASELINE_REPORT.md), [validation gate](results/independence-phase2-gate/PHASE2_GATE_REPORT.md), [weight-space diagnostics](results/independence-wsp-rigor/WSP_RIGOR_REPORT.md), [Phase 3 draft](results/independence-a/preregistered_analysis.draft.json) |
+
+The Phase 2 command is `python scripts/evaluate_phase2_gate.py --help`. Its
+[evaluation module](src/apart_epistemics/independence/phase2_gate.py) reads a validation
+export and Phase 1 logs and writes `phase2_gate_report.json` and `PHASE2_GATE_REPORT.md`.
+Run `make install` followed by `.venv/bin/python -m pytest tests/test_phase2_gate.py` for
+an offline fixture. The frozen claim bank and split manifest live in `configs/independence_claims*.json`.
+Raw API logs and model tensors stay local. The historical Phase 3 draft records an earlier
+provisional gate report and earlier versions of the gate evaluator and FWSP runner. Its
+hashes refer to that draft, while the archived validation report records a later pass.
+
+For the revised discovery and replication manuscript, use `manuscript-release`
+(`reports/manuscript/`, `make paper-audit`). The later arXiv revision and claim audit
+are under `research/manuscript/` on `revision/arxiv-v1`. The supplied submission PDF is
+`reports/Mad_in_Herds.pdf` on `submission/ready`. Slide sources and figure provenance
+live in `research/presentations/` on `study2-presentations`.
+
+The original discovery and replication files in this checkout are arranged as follows.
+
 ```text
 reports/submission/     Paper source (main.tex), PDF, bibliography, figure script
 reports/                Experiment report, claim-evidence table, revision changelog, SVG figures
@@ -85,7 +114,7 @@ LITERATURE_REVIEW.md    Background literature, including the control-arm rationa
 Everything below runs offline from the committed results, with no API keys or model calls.
 
 ```bash
-make install     # .venv with the package, test tools, matplotlib + numpy (Python 3.11+)
+make install     # .venv with the package, test tools, NumPy, SciPy and Matplotlib (Python 3.11+)
 make reproduce   # Re-derive P0-P4 statistics, Holm families, LOTO, cross-terms (~20s)
 make paper       # Regenerate figures and build the PDF (needs latexmk)
 

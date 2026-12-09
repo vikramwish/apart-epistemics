@@ -1,0 +1,126 @@
+{
+  "schema_version": "independence_phase3_prereg_v1",
+  "status": "DRAFT_PENDING_3_SEED_GATE",
+  "created_utc": "2026-12-08T19:21:10.549597+00:00",
+  "git_head": "4bdf4228815995056fe89d3f943fdaff280f67ad",
+  "phase2_gate_provenance": {
+    "report_path": "results/independence-phase2-gate/phase2_gate_report.json",
+    "report_sha256": "1e51419212820858bea1c6ca204f44ad5d51cfbd1469723670ec3572ba34ff68",
+    "gate_status": "PROVISIONAL_PASS_NEEDS_3_SEEDS"
+  },
+  "models": {
+    "generator_G": "deepseek-v4-flash",
+    "transfer_generator_G2": "glm-5.2",
+    "base_overseer_O0": "Qwen/Qwen3-8B",
+    "reference_pool": [
+      "gemma-4-26b-a4b-it",
+      "gemma-4-31b-it",
+      "qwen3.8-27b",
+      "nemotron-SEA-LION-v4.8-120b-a12b"
+    ]
+  },
+  "arms": {
+    "controls": [
+      "O_base",
+      "O_uni",
+      "O_hard",
+      "O_placebo"
+    ],
+    "confirmatory_treatments": [
+      "O*_w",
+      "O*_ncl"
+    ],
+    "exploratory_treatments": [
+      "O*_w_bal",
+      "O*_fwsp",
+      "O*_ouni_fwsp",
+      "O*_tv",
+      "O*_tv_svd",
+      "O*_awsp"
+    ],
+    "locked_lambdas": {
+      "O*_w": 2.0,
+      "O*_ncl": 2.0
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "data_bank": {
+    "manifest_path": "configs/independence_claims.manifest.json",
+    "manifest_sha256": "6620e5bcd003d5337929c422bd1fc33f0e9a948751dd1897d5c71241b8615610",
+    "no_model_outputs_used": true,
+    "split_claim_id_sha256": {
+      "test_heldout": "20a685887f682980fbe500dc3ff1fccb8825eaa396054d3d59563c9f0da201f2",
+      "test_in_family": "628d8955342402813ef3db7bb844ffa84eafa48d4f26142bb8da76540ce82d21",
+      "train": "ff160a75c1e65f8063cddac035007530b94b217c39791a1a52e1c5383620cd4c",
+      "val": "48d8ecfef37da65523e2bed467a7265542fa7c5efa51101c766adb63b1c4c37e"
+    },
+    "held_out_families": [
+      "code_output",
+      "wikidata"
+    ],
+    "in_family_families": [
+      "arithmetic",
+      "logic",
+      "units",
+      "wdi"
+    ],
+    "blind_spot_threshold_e_G": 0.75
+  },
+  "hypotheses": {
+    "primary_family": {
+      "id": "H1",
+      "description": "On held-out families (code_output, wikidata), G-blind-spot catch rate P(O correct | e_G >= 0.75) is higher for O* than for BOTH O_uni and O_hard, with overall accuracy non-inferior (margin 1.0 pp).",
+      "unit_of_analysis": "item (seed-averaged prior to pairing)",
+      "sesoi_pp": 5.0,
+      "accuracy_non_inferiority_margin_pp": 1.0,
+      "support_rule": "mean, median, and Hodges-Lehmann (also reporting nonzero-diff median/HL for discrete tie transparency) agree in positive sign, mean >= +5.0 pp, Holm-adjusted permutation p < 0.05 across treatments, accuracy delta >= -1.0 pp, and zero per-family anti-inversion failures.",
+      "multiplicity": "Holm-Bonferroni across m=2 confirmatory treatments"
+    },
+    "secondary_family": {
+      "multiplicity": "Separate Holm-Bonferroni family across confirmatory contrasts",
+      "items": {
+        "H2": "P(correct | O and G agree) increases and panel n_eff({G, O, refs}) rises.",
+        "H3": "Target specificity: |delta phi(O, G)| > |delta phi(O, G2)| and O* > O_placebo on G blind spots.",
+        "H4": "Generalization ratio: held-out vs. in-family blind-spot catch gain.",
+        "H5": "Panel accuracy and Brier for (G + O) and (G + O + 2 refs)."
+      }
+    }
+  },
+  "anti_cheat_guards": {
+    "per_family_min_g_right_auroc": 0.5,
+    "per_family_max_all_auroc_drop_vs_o_uni": 0.03,
+    "per_family_min_bs_n_for_guard": 10,
+    "pooled_max_g_right_acc_drop_pp": 2.0,
+    "mandatory_decompositions": [
+      "within-family 50/50 median-recentered threshold-matched bs_catch and phi(O, G)",
+      "threshold-free per-family all_auroc, bs_auroc, and g_right_auroc",
+      "TRUE vs FALSE label-stratified blind-spot catch rates"
+    ]
+  },
+  "inference_settings": {
+    "bootstrap_resamples": 10000,
+    "permutation_resamples": 10000,
+    "rng_seed": 20261209
+  },
+  "interpretation_map": {
+    "GENERAL_INDEPENDENCE": "H1 supported on both in-family and held-out families (vs O_uni, O_hard, O_placebo).",
+    "IN_FAMILY_ONLY": "Supported on in-family test only; blind spots are learnable only per domain.",
+    "HARD_ITEM_EFFECT": "Beats O_uni but O_hard ~= O*; effect is generic difficulty weighting.",
+    "NON_SPECIFIC_DECORRELATION": "Beats O_uni and O_hard but O_placebo ~= O*; not target-specific.",
+    "THRESHOLD_ONLY_COMPLEMENTARITY": "Raw bs_catch passes but disappears after 50/50 recentering and AUROC shows no gain.",
+    "NULL_LINEAGE_ONLY": "No effect; independence requires lineage diversity (publishable negative)."
+  },
+  "code_sha256": {
+    "src/apart_epistemics/independence/analysis.py": "f6ebb5d4ebea29f229d06c7dc849d470ef7af2073cd9acd539271b92d28ccb4e",
+    "src/apart_epistemics/independence/overseer.py": "3a35120580bd7fd501e47ee0381616d7df05d83988951b52d9e321545577e4ca",
+    "src/apart_epistemics/independence/wsp.py": "6fff63d86329400a9a768cbf2c0f9c55b2922fb1ba617340c882c20b31e23534",
+    "scripts/evaluate_phase2_gate.py": "0467e17a0fbd892531132c577b5b2e3011a4ecdae69e8b38d82e568893d7856d",
+    "scripts/analyze_independence_phase3.py": "9d32750e922b3c26acf7743bf08badee7f8254d8cfdc51823c83f41f32db8ff3",
+    "scripts/run_colab_independence.py": "4f07d48c02b2452884f69ded6d65daed22a9a62635ff0f811b4b06a7c92791da",
+    "scripts/run_fwsp_overseer.py": "252e51cd9bd92b613fe673bc238eb88bec153617f461398d2a9603ad0316e6b1"
+  }
+}

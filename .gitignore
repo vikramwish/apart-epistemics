@@ -52,3 +52,13 @@ reports/**/__pycache__/
 
 # Non-paper material kept locally only (untracked)
 /_local_archive/
+
+# Local presentation previews and rendered slide images.
+/output/*-preview.png
+/output/preview-file-[0-9]*.png
+/output/logo-preview-file-[0-9]*.png
+/output/apart-header-file-[0-9]*.png
+/output/clean-file-[0-9]*.png
+/output/research-slides/slide-[0-9][0-9].png
+/output/research-slides-v2/slide-[0-9][0-9].png
+/output/mad-in-herds-slides-png.zip

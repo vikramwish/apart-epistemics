@@ -1,0 +1,85 @@
+{
+  "tag": "olmo2_7b",
+  "model_id": "allenai/OLMo-2-1124-7B-Instruct",
+  "n_params": 7298617344,
+  "train_elapsed_s": 814.2190823554993,
+  "tokens": {
+    "true": "' TRUE'",
+    "false": "' FALSE'"
+  },
+  "o_base": {
+    "acc": 0.5246031746031746,
+    "phi": 0.042722184387229384,
+    "wdi_bs_auroc": 0.5974955277280859,
+    "wdi_gr_auroc": 0.47358980702622466
+  },
+  "o_uni_s42": {
+    "acc": 0.746031746031746,
+    "phi": 0.20990525648191669,
+    "wdi_bs_auroc": 0.5232558139534884,
+    "wdi_gr_auroc": 0.7045398317664523,
+    "bs_catch": 0.4266666666666667
+  },
+  "fwsp_clean_k64_lam1": {
+    "uni": {
+      "acc": 0.7571428571428571,
+      "phi": 0.2103067559755681,
+      "wdi_bs_auroc": 0.5796064400715564,
+      "wdi_gr_auroc": 0.712889658584859,
+      "bs_catch": 0.4666666666666667
+    },
+    "placebo": {
+      "acc": 0.7404761904761905,
+      "phi": 0.22716825544299613,
+      "wdi_bs_auroc": 0.4543828264758497,
+      "wdi_gr_auroc": 0.7104156358238496,
+      "bs_catch": 0.4666666666666667
+    },
+    "hard": {
+      "acc": 0.7420634920634921,
+      "phi": 0.14176259762424276,
+      "wdi_bs_auroc": 0.7432915921288015,
+      "wdi_gr_auroc": 0.6578426521523998,
+      "bs_catch": 0.64
+    },
+    "O*": {
+      "acc": 0.7531746031746032,
+      "phi": 0.07625908962824342,
+      "wdi_bs_auroc": 0.815742397137746,
+      "wdi_gr_auroc": 0.6493072736269173,
+      "bs_catch": 0.7333333333333333
+    }
+  },
+  "physical_verify": {
+    "model": "allenai/OLMo-2-1124-7B-Instruct+O_uni_s42",
+    "dtype": "torch.bfloat16",
+    "weights_were_tied_untied_for_patch": false,
+    "vocab_size": 100352,
+    "hidden_dim": 4096,
+    "total_model_params": 7298617344,
+    "true_token_id": 8378,
+    "false_token_id": 7989,
+    "theoretical_edited_params": 8192,
+    "changed_rows": [
+      7989,
+      8378
+    ],
+    "changed_scalars_nonzero_in_bf16": 8150,
+    "edited_param_fraction": 1.1224043697446922e-06,
+    "n_eval_claims": 128,
+    "n_blind_spots": 75,
+    "n_wdi_blind_spots": 69,
+    "untouched_vocab_tokens_checked": 100350,
+    "untouched_vocab_max_abs_logit_diff": 0.0,
+    "delta_z_max_abs_err_vs_offline": 0.11799502754716784,
+    "delta_z_mean_abs_err_vs_offline": 0.03251392962253079,
+    "delta_z_pearson_r_vs_offline": 0.9981703900068734,
+    "z_post_max_abs_err_vs_offline": 0.10929056241743185,
+    "binary_verdict_agreement_with_offline": 0.9765625,
+    "bs_catch_before_actual": 0.4266666666666667,
+    "bs_catch_after_actual": 0.72,
+    "wdi_bs_auroc_before_actual": 0.5272808586762076,
+    "wdi_bs_auroc_after_actual": 0.8233452593917711,
+    "wdi_bs_auroc_after_offline": 0.815742397137746
+  }
+}

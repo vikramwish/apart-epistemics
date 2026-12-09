@@ -22,6 +22,10 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6",
 ]
+independence = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+]
 # Regenerate the submitted paper's figures (reports/submission/make_figures.py)
 paper = [
   "matplotlib>=3.8",
@@ -48,6 +52,10 @@ source = ["apart_epistemics"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.format]
+# Study 4 registered the exact bytes of this shared analyzer before data collection.
+exclude = ["scripts/analyze_study3.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "C90", "PT", "RUF"]
