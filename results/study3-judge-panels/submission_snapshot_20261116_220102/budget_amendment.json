@@ -1,0 +1,10 @@
+{
+  "user_authorized_no_cap": true,
+  "user_instruction": "I have unlimited bidget",
+  "recorded_at": "2026-11-16T10:41:16.660058+00:00",
+  "previous_cap_usd": 15,
+  "new_cap_usd": null,
+  "target_judge_cells": 12800,
+  "partial_results_already_viewed": true,
+  "note": "User-authorized stopping-rule deviation after viewing interim results. Original preregistration remains unchanged. Preserve all original observations; no judge resampling."
+}

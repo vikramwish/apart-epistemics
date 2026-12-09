@@ -31,12 +31,8 @@ htmlcov/
 reports/results/*.jsonl
 tmp/
 .DS_Store
-node_modules/
-/frontend/test-results/
-/frontend/playwright-report/
 
 
-/frontend/.designs/
 *.cpgz
 
 # LaTeX build byproducts (sources and final PDFs stay tracked)
@@ -53,3 +49,6 @@ reports/**/__pycache__/
 /results/polyphony-replication-2025/numeric_runs.jsonl
 /results/polyphony-replication-2025/provider_requests.jsonl
 /results/polyphony-replication-2025/dry_run/
+
+# Non-paper material kept locally only (untracked)
+/_local_archive/

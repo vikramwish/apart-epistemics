@@ -1,0 +1,7 @@
+{
+  "reserved_usd": 14.971657833258675,
+  "requests": 2310,
+  "cap_usd": 15,
+  "per_request_allowance_usd": 0.04,
+  "accounting": "conservative request allowances, not actual billing"
+}

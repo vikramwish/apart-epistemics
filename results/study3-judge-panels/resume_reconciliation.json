@@ -1,0 +1,9 @@
+{
+  "reconciled_at": "2026-11-16T10:41:16.973407+00:00",
+  "requests": 2310,
+  "reported_spend_usd": 1.17165783326,
+  "unknown_attempts": 345,
+  "retained_reserved_usd": 14.971657833258675,
+  "all_successful_responses_saved": true,
+  "accounting": "known charges plus full retained allowances for unknown charges"
+}

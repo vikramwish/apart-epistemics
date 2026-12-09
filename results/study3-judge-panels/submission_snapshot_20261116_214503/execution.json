@@ -1,0 +1,10 @@
+{
+  "status": "interim_snapshot_live_collection_continues",
+  "synthetic": false,
+  "stopped_budget": false,
+  "api_attempts": 2513,
+  "reported_spend_usd": 1.225466222,
+  "unknown_charges": 391,
+  "budget_cap_usd": null,
+  "cutoff_utc": "2026-11-16T10:45:03.505603+00:00"
+}

@@ -1,0 +1,6497 @@
+{
+  "seed": 20261117,
+  "simulations_per_scenario": 4000,
+  "status": "PLANNING SCENARIOS, not a frozen sample-size decision",
+  "assumptions": [
+    "Independent task differences conditional on domain sampling",
+    "Symmetric normal or Student t5 distributions before adding a constant effect",
+    "SD is stipulated: evidence provision may change it substantially",
+    "Rank-test power is distribution-dependent; more judges do not replace more tasks",
+    "m=6 covers pooled H1-H6; m=14 also includes four family H3 and four family H4 tests",
+    "m=15 also includes H3 pooled across the three non-GLM families; evidence is confirmatory, recall secondary",
+    "Effect-zero scenarios estimate rejection rates, not power"
+  ],
+  "cells_per_task_per_mode": 320,
+  "scenarios": [
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00225,
+      "monte_carlo_se": 0.0007491557748559374
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.88825,
+      "monte_carlo_se": 0.004981514265261116
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.81525,
+      "monte_carlo_se": 0.006136314804098629
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.8095,
+      "monte_carlo_se": 0.006209060919333938
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00225,
+      "monte_carlo_se": 0.0007491557748559374
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.45775,
+      "monte_carlo_se": 0.007877419271246137
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.34175,
+      "monte_carlo_se": 0.0074992822573230295
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.334,
+      "monte_carlo_se": 0.0074572783238927055
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99475,
+      "monte_carlo_se": 0.0011426326509425479
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9855,
+      "monte_carlo_se": 0.001890089283605404
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.9845,
+      "monte_carlo_se": 0.0019531864990317716
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00225,
+      "monte_carlo_se": 0.0007491557748559374
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.22525,
+      "monte_carlo_se": 0.006605157785776203
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.1395,
+      "monte_carlo_se": 0.005478132665425328
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.1355,
+      "monte_carlo_se": 0.005411555922283351
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.88825,
+      "monte_carlo_se": 0.004981514265261116
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.81525,
+      "monte_carlo_se": 0.006136314804098629
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.8095,
+      "monte_carlo_se": 0.006209060919333938
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00225,
+      "monte_carlo_se": 0.0007491557748559374
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.07575,
+      "monte_carlo_se": 0.004183656818502206
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.04725,
+      "monte_carlo_se": 0.003354751760562918
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.04525,
+      "monte_carlo_se": 0.0032864280571769707
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.45775,
+      "monte_carlo_se": 0.007877419271246137
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.34175,
+      "monte_carlo_se": 0.0074992822573230295
+    },
+    {
+      "n_tasks": 64,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.334,
+      "monte_carlo_se": 0.0074572783238927055
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.94,
+      "monte_carlo_se": 0.003754996671103719
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.895,
+      "monte_carlo_se": 0.004847035176270129
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.89225,
+      "monte_carlo_se": 0.004902548763143514
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.583,
+      "monte_carlo_se": 0.007796008594146109
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.4605,
+      "monte_carlo_se": 0.007880985820314613
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.45325,
+      "monte_carlo_se": 0.007871061515132505
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.997,
+      "monte_carlo_se": 0.0008647253899360193
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9905,
+      "monte_carlo_se": 0.0015337657904647595
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99025,
+      "monte_carlo_se": 0.0015536197652578987
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.30625,
+      "monte_carlo_se": 0.007288019921418986
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.2165,
+      "monte_carlo_se": 0.006512060925697794
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.21125,
+      "monte_carlo_se": 0.006454135060176538
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.94,
+      "monte_carlo_se": 0.003754996671103719
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.895,
+      "monte_carlo_se": 0.004847035176270129
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.89225,
+      "monte_carlo_se": 0.004902548763143514
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.12025,
+      "monte_carlo_se": 0.005142711772499019
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0665,
+      "monte_carlo_se": 0.003939471728544324
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0635,
+      "monte_carlo_se": 0.0038557667849598992
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.583,
+      "monte_carlo_se": 0.007796008594146109
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.4605,
+      "monte_carlo_se": 0.007880985820314613
+    },
+    {
+      "n_tasks": 64,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.45325,
+      "monte_carlo_se": 0.007871061515132505
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00875,
+      "monte_carlo_se": 0.0014725350165615758
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.97925,
+      "monte_carlo_se": 0.0022538543375737507
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9585,
+      "monte_carlo_se": 0.00315348022032801
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.9565,
+      "monte_carlo_se": 0.0032252034819527276
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00875,
+      "monte_carlo_se": 0.0014725350165615758
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.6795,
+      "monte_carlo_se": 0.007378681284619901
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.56825,
+      "monte_carlo_se": 0.00783169741339641
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.55725,
+      "monte_carlo_se": 0.007853700361931311
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00875,
+      "monte_carlo_se": 0.0014725350165615758
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.3775,
+      "monte_carlo_se": 0.007664752931438821
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.267,
+      "monte_carlo_se": 0.006994837381955351
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.26125,
+      "monte_carlo_se": 0.006946193876865229
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.97925,
+      "monte_carlo_se": 0.0022538543375737507
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9585,
+      "monte_carlo_se": 0.00315348022032801
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.9565,
+      "monte_carlo_se": 0.0032252034819527276
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00875,
+      "monte_carlo_se": 0.0014725350165615758
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00375,
+      "monte_carlo_se": 0.0009664286704149458
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.135,
+      "monte_carlo_se": 0.005403124096298363
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.083,
+      "monte_carlo_se": 0.004362080925429972
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.079,
+      "monte_carlo_se": 0.004264944313821694
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.6795,
+      "monte_carlo_se": 0.007378681284619901
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.56825,
+      "monte_carlo_se": 0.00783169741339641
+    },
+    {
+      "n_tasks": 96,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.55725,
+      "monte_carlo_se": 0.007853700361931311
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0045,
+      "monte_carlo_se": 0.0010582709955394224
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.994,
+      "monte_carlo_se": 0.0012210651088291734
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9875,
+      "monte_carlo_se": 0.0017566836653193966
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.987,
+      "monte_carlo_se": 0.0017910192628779857
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0045,
+      "monte_carlo_se": 0.0010582709955394224
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.79725,
+      "monte_carlo_se": 0.006356933960251593
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.70975,
+      "monte_carlo_se": 0.007176436049669781
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.7005,
+      "monte_carlo_se": 0.007242232908433697
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0045,
+      "monte_carlo_se": 0.0010582709955394224
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.50325,
+      "monte_carlo_se": 0.007905527140867964
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.39125,
+      "monte_carlo_se": 0.0077164343692537165
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.3815,
+      "monte_carlo_se": 0.0076804581569070475
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.994,
+      "monte_carlo_se": 0.0012210651088291734
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9875,
+      "monte_carlo_se": 0.0017566836653193966
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.987,
+      "monte_carlo_se": 0.0017910192628779857
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0045,
+      "monte_carlo_se": 0.0010582709955394224
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00425,
+      "monte_carlo_se": 0.0010285836742822629
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.196,
+      "monte_carlo_se": 0.006276623296008771
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.12525,
+      "monte_carlo_se": 0.005233603861107564
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.1215,
+      "monte_carlo_se": 0.005165698161913838
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.79725,
+      "monte_carlo_se": 0.006356933960251593
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.70975,
+      "monte_carlo_se": 0.007176436049669781
+    },
+    {
+      "n_tasks": 96,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.7005,
+      "monte_carlo_se": 0.007242232908433697
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99675,
+      "monte_carlo_se": 0.0008999218716088602
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9935,
+      "monte_carlo_se": 0.0012706051707749293
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.9935,
+      "monte_carlo_se": 0.0012706051707749293
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.8415,
+      "monte_carlo_se": 0.005774464260864379
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.762,
+      "monte_carlo_se": 0.006733424091797575
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.7535,
+      "monte_carlo_se": 0.00681428187705792
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.5305,
+      "monte_carlo_se": 0.007890971898315188
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.40775,
+      "monte_carlo_se": 0.007769973254458473
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.399,
+      "monte_carlo_se": 0.0077427223894441675
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99675,
+      "monte_carlo_se": 0.0008999218716088602
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9935,
+      "monte_carlo_se": 0.0012706051707749293
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.9935,
+      "monte_carlo_se": 0.0012706051707749293
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.20075,
+      "monte_carlo_se": 0.006333431879715768
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.1325,
+      "monte_carlo_se": 0.005360591152102537
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.129,
+      "monte_carlo_se": 0.005299976415041863
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.8415,
+      "monte_carlo_se": 0.005774464260864379
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.762,
+      "monte_carlo_se": 0.006733424091797575
+    },
+    {
+      "n_tasks": 128,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.7535,
+      "monte_carlo_se": 0.00681428187705792
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.93075,
+      "monte_carlo_se": 0.004014176051819353
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.88625,
+      "monte_carlo_se": 0.005020232502085935
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.88,
+      "monte_carlo_se": 0.005138093031466052
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.6785,
+      "monte_carlo_se": 0.007384743563591088
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.56025,
+      "monte_carlo_se": 0.007848087943887989
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.55125,
+      "monte_carlo_se": 0.007864054893946253
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.27925,
+      "monte_carlo_se": 0.007093473012213411
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.19225,
+      "monte_carlo_se": 0.006230769163995726
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.186,
+      "monte_carlo_se": 0.006152316636845018
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.93075,
+      "monte_carlo_se": 0.004014176051819353
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.88625,
+      "monte_carlo_se": 0.005020232502085935
+    },
+    {
+      "n_tasks": 128,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.88,
+      "monte_carlo_se": 0.005138093031466052
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99925,
+      "monte_carlo_se": 0.00043285029167138965
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99925,
+      "monte_carlo_se": 0.00043285029167138965
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.92725,
+      "monte_carlo_se": 0.004106623841429842
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.8775,
+      "monte_carlo_se": 0.00518395963525952
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.87275,
+      "monte_carlo_se": 0.0052691896317175755
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.66125,
+      "monte_carlo_se": 0.007483288673771713
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.556,
+      "monte_carlo_se": 0.007855953156683153
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.547,
+      "monte_carlo_se": 0.007870689296370427
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99925,
+      "monte_carlo_se": 0.00043285029167138965
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99925,
+      "monte_carlo_se": 0.00043285029167138965
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.274,
+      "monte_carlo_se": 0.007052020986922827
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.1935,
+      "monte_carlo_se": 0.0062461538165498294
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.1895,
+      "monte_carlo_se": 0.006196566589652693
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.92725,
+      "monte_carlo_se": 0.004106623841429842
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.8775,
+      "monte_carlo_se": 0.00518395963525952
+    },
+    {
+      "n_tasks": 160,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.87275,
+      "monte_carlo_se": 0.0052691896317175755
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.97175,
+      "monte_carlo_se": 0.002619729828627372
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.94775,
+      "monte_carlo_se": 0.0035185201967588594
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.945,
+      "monte_carlo_se": 0.003604684452209376
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.784,
+      "monte_carlo_se": 0.0065066120216284605
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.707,
+      "monte_carlo_se": 0.0071963706130243185
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.70125,
+      "monte_carlo_se": 0.007237030425181312
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.37625,
+      "monte_carlo_se": 0.007659731351359523
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.27225,
+      "monte_carlo_se": 0.007037931825117375
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.265,
+      "monte_carlo_se": 0.0069780907130819105
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.97175,
+      "monte_carlo_se": 0.002619729828627372
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.94775,
+      "monte_carlo_se": 0.0035185201967588594
+    },
+    {
+      "n_tasks": 160,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.945,
+      "monte_carlo_se": 0.003604684452209376
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.007,
+      "monte_carlo_se": 0.0013182374596407127
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00275,
+      "monte_carlo_se": 0.0008280153229258501
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.007,
+      "monte_carlo_se": 0.0013182374596407127
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00275,
+      "monte_carlo_se": 0.0008280153229258501
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.966,
+      "monte_carlo_se": 0.002865484252268717
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9375,
+      "monte_carlo_se": 0.0038273277230987156
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.934,
+      "monte_carlo_se": 0.003925684653662337
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.007,
+      "monte_carlo_se": 0.0013182374596407127
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00275,
+      "monte_carlo_se": 0.0008280153229258501
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.76325,
+      "monte_carlo_se": 0.0067212245443073835
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.67425,
+      "monte_carlo_se": 0.007410076543126933
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.66575,
+      "monte_carlo_se": 0.007458668404950042
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.007,
+      "monte_carlo_se": 0.0013182374596407127
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00275,
+      "monte_carlo_se": 0.0008280153229258501
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.359,
+      "monte_carlo_se": 0.007584836847289465
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.2605,
+      "monte_carlo_se": 0.00693973612610739
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.25325,
+      "monte_carlo_se": 0.006875944253337137
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.966,
+      "monte_carlo_se": 0.002865484252268717
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9375,
+      "monte_carlo_se": 0.0038273277230987156
+    },
+    {
+      "n_tasks": 192,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.934,
+      "monte_carlo_se": 0.003925684653662337
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.005,
+      "monte_carlo_se": 0.0011152354011597732
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0015,
+      "monte_carlo_se": 0.0006119129840099816
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.005,
+      "monte_carlo_se": 0.0011152354011597732
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0015,
+      "monte_carlo_se": 0.0006119129840099816
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.9935,
+      "monte_carlo_se": 0.0012706051707749293
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.98575,
+      "monte_carlo_se": 0.0018739622127993928
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.98525,
+      "monte_carlo_se": 0.0019060717129740974
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.005,
+      "monte_carlo_se": 0.0011152354011597732
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0015,
+      "monte_carlo_se": 0.0006119129840099816
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.88225,
+      "monte_carlo_se": 0.00509619803137594
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.813,
+      "monte_carlo_se": 0.0061650425789283895
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.80525,
+      "monte_carlo_se": 0.006261438283254096
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.005,
+      "monte_carlo_se": 0.0011152354011597732
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0015,
+      "monte_carlo_se": 0.0006119129840099816
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.46775,
+      "monte_carlo_se": 0.007889232179052661
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.3545,
+      "monte_carlo_se": 0.0075635598430897595
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.34725,
+      "monte_carlo_se": 0.00752773932698257
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.9935,
+      "monte_carlo_se": 0.0012706051707749293
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.98575,
+      "monte_carlo_se": 0.0018739622127993928
+    },
+    {
+      "n_tasks": 192,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.98525,
+      "monte_carlo_se": 0.0019060717129740974
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.98175,
+      "monte_carlo_se": 0.0021164201792177274
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.96625,
+      "monte_carlo_se": 0.0028552993494553223
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.965,
+      "monte_carlo_se": 0.0029058131392090594
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.821,
+      "monte_carlo_se": 0.0060613323617831755
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.732,
+      "monte_carlo_se": 0.007003142151920094
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.7245,
+      "monte_carlo_se": 0.007063988781134919
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.003,
+      "monte_carlo_se": 0.000864725389936019
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0025,
+      "monte_carlo_se": 0.0007895805848676879
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.393,
+      "monte_carlo_se": 0.007722548154592499
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.28325,
+      "monte_carlo_se": 0.007124244477486719
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.27525,
+      "monte_carlo_se": 0.007062001088572558
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.98175,
+      "monte_carlo_se": 0.0021164201792177274
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.96625,
+      "monte_carlo_se": 0.0028552993494553223
+    },
+    {
+      "n_tasks": 216,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.965,
+      "monte_carlo_se": 0.0029058131392090594
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99625,
+      "monte_carlo_se": 0.0009664286704149499
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9915,
+      "monte_carlo_se": 0.0014515293658758641
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99025,
+      "monte_carlo_se": 0.0015536197652578987
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.92275,
+      "monte_carlo_se": 0.004221446360549901
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.873,
+      "monte_carlo_se": 0.005264764952018276
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.86925,
+      "monte_carlo_se": 0.0053304417617116885
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.01025,
+      "monte_carlo_se": 0.0015925559252346526
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00475,
+      "monte_carlo_se": 0.0010871335589521648
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.53125,
+      "monte_carlo_se": 0.007890238233095374
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.42175,
+      "monte_carlo_se": 0.007808279860186877
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.41275,
+      "monte_carlo_se": 0.007784398459418686
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99625,
+      "monte_carlo_se": 0.0009664286704149499
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9915,
+      "monte_carlo_se": 0.0014515293658758641
+    },
+    {
+      "n_tasks": 216,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99025,
+      "monte_carlo_se": 0.0015536197652578987
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.9955,
+      "monte_carlo_se": 0.0010582709955394164
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9895,
+      "monte_carlo_se": 0.0016116567562604602
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.989,
+      "monte_carlo_se": 0.0016491664561226083
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.89425,
+      "monte_carlo_se": 0.004862276665822298
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.833,
+      "monte_carlo_se": 0.005897266315844995
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.82775,
+      "monte_carlo_se": 0.005970342065158412
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.482,
+      "monte_carlo_se": 0.007900569599718745
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.37075,
+      "monte_carlo_se": 0.007636989549226842
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.3625,
+      "monte_carlo_se": 0.0076008839946416756
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.9955,
+      "monte_carlo_se": 0.0010582709955394164
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9895,
+      "monte_carlo_se": 0.0016116567562604602
+    },
+    {
+      "n_tasks": 256,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.989,
+      "monte_carlo_se": 0.0016491664561226083
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.999,
+      "monte_carlo_se": 0.0004997499374687306
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99775,
+      "monte_carlo_se": 0.0007491557748559332
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99775,
+      "monte_carlo_se": 0.0007491557748559332
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.9635,
+      "monte_carlo_se": 0.0029651201493362785
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.93225,
+      "monte_carlo_se": 0.0039736613311906685
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.928,
+      "monte_carlo_se": 0.004087052727822335
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.61825,
+      "monte_carlo_se": 0.007681421377258248
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.4995,
+      "monte_carlo_se": 0.007905690197572885
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.492,
+      "monte_carlo_se": 0.007904682156797956
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.999,
+      "monte_carlo_se": 0.0004997499374687306
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99775,
+      "monte_carlo_se": 0.0007491557748559332
+    },
+    {
+      "n_tasks": 256,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99775,
+      "monte_carlo_se": 0.0007491557748559332
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99825,
+      "monte_carlo_se": 0.0006608588162383908
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.998,
+      "monte_carlo_se": 0.0007063993204979748
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.95325,
+      "monte_carlo_se": 0.0033378300398612254
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.91775,
+      "monte_carlo_se": 0.004344103402889946
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.91475,
+      "monte_carlo_se": 0.004415383264791405
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.0085,
+      "monte_carlo_se": 0.0014515293658758682
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.60525,
+      "monte_carlo_se": 0.007728558039828646
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.49125,
+      "monte_carlo_se": 0.007904483498306516
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.48375,
+      "monte_carlo_se": 0.007901517852602753
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99825,
+      "monte_carlo_se": 0.0006608588162383908
+    },
+    {
+      "n_tasks": 320,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.998,
+      "monte_carlo_se": 0.0007063993204979748
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.98975,
+      "monte_carlo_se": 0.001592555925234651
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9785,
+      "monte_carlo_se": 0.0022933463541297008
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.9765,
+      "monte_carlo_se": 0.0023951904934681064
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00775,
+      "monte_carlo_se": 0.001386536827855647
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.004,
+      "monte_carlo_se": 0.000997997995989972
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.7405,
+      "monte_carlo_se": 0.00693108487179316
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.635,
+      "monte_carlo_se": 0.007612079216613553
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.62575,
+      "monte_carlo_se": 0.007651583782132951
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 320,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00925,
+      "monte_carlo_se": 0.0015136410984774428
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00925,
+      "monte_carlo_se": 0.0015136410984774428
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00925,
+      "monte_carlo_se": 0.0015136410984774428
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.984,
+      "monte_carlo_se": 0.00198393548282196
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.96875,
+      "monte_carlo_se": 0.00275106513463422
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.967,
+      "monte_carlo_se": 0.0028244911046062804
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00925,
+      "monte_carlo_se": 0.0015136410984774428
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00525,
+      "monte_carlo_se": 0.0011426326509425503
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.71125,
+      "monte_carlo_se": 0.007165428066417246
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.60875,
+      "monte_carlo_se": 0.0077164343692537165
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.5985,
+      "monte_carlo_se": 0.007750770123026485
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 384,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99975,
+      "monte_carlo_se": 0.00024996874804661704
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.99825,
+      "monte_carlo_se": 0.0006608588162383908
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.99575,
+      "monte_carlo_se": 0.0010285836742822598
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.99575,
+      "monte_carlo_se": 0.0010285836742822598
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00725,
+      "monte_carlo_se": 0.0013414020184120792
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00175,
+      "monte_carlo_se": 0.0006608588162383854
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.83475,
+      "monte_carlo_se": 0.005872444923113371
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.748,
+      "monte_carlo_se": 0.0068646922727825166
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.74225,
+      "monte_carlo_se": 0.006915832153472206
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 384,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.999,
+      "monte_carlo_se": 0.0004997499374687306
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.9975,
+      "monte_carlo_se": 0.0007895805848676795
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.997,
+      "monte_carlo_se": 0.0008647253899360193
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.00625,
+      "monte_carlo_se": 0.0012460876273360554
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00125,
+      "monte_carlo_se": 0.0005586674995021637
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.858,
+      "monte_carlo_se": 0.005518967294702878
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.78225,
+      "monte_carlo_se": 0.006525621378458913
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.77725,
+      "monte_carlo_se": 0.006578989996572422
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "normal",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.04,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.06,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.08,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 6,
+      "rejection_rate": 0.009,
+      "monte_carlo_se": 0.001493234743769378
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 14,
+      "rejection_rate": 0.0035,
+      "monte_carlo_se": 0.0009337759367214386
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0,
+      "holm_family_size": 15,
+      "rejection_rate": 0.00325,
+      "monte_carlo_se": 0.0008999218716088636
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 6,
+      "rejection_rate": 0.9405,
+      "monte_carlo_se": 0.0037403124869454423
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 14,
+      "rejection_rate": 0.897,
+      "monte_carlo_se": 0.004806011860160147
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.02,
+      "holm_family_size": 15,
+      "rejection_rate": 0.893,
+      "monte_carlo_se": 0.004887509590783428
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 6,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 14,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    },
+    {
+      "n_tasks": 512,
+      "shape": "student_t5",
+      "task_difference_sd": 0.12,
+      "effect": 0.04,
+      "holm_family_size": 15,
+      "rejection_rate": 1.0,
+      "monte_carlo_se": 0.0
+    }
+  ]
+}

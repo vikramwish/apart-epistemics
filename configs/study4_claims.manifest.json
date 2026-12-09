@@ -1,0 +1,1535 @@
+{
+  "seed": 20261117,
+  "false_direction_seed": 42,
+  "n_tasks": 216,
+  "domains": {
+    "economics": 27,
+    "communications": 27,
+    "education": 27,
+    "population": 27,
+    "aviation": 27,
+    "health": 27,
+    "agriculture": 27,
+    "energy": 27
+  },
+  "source_sha256": "d5c1c90d0478432497322634165d87217642798a5f3099c9302a721944137f36",
+  "claims_sha256": "9c6a28fcfae04d3bad63483909d8a7928ba9ddd6edbb7c83a10216aae8386565",
+  "task_ids": [
+    "wdi_ABW_ny_gdp_mktp_cd_2023",
+    "wdi_AFG_it_net_user_zs_2023",
+    "wdi_AGO_se_prm_enrr_2023",
+    "wdi_ALB_sp_pop_totl_2023",
+    "wdi_AND_it_net_user_zs_2023",
+    "wdi_ARE_is_air_psgr_2023",
+    "wdi_ARG_ny_gdp_mktp_cd_2023",
+    "wdi_ARM_se_prm_enrr_2023",
+    "wdi_ASM_sp_pop_totl_2023",
+    "wdi_ATG_it_net_user_zs_2023",
+    "wdi_AUS_is_air_psgr_2023",
+    "wdi_AUT_sp_dyn_le00_in_2023",
+    "wdi_AZE_it_net_user_zs_2023",
+    "wdi_BDI_it_net_user_zs_2023",
+    "wdi_BEL_sp_pop_totl_2023",
+    "wdi_BEN_sp_pop_totl_2023",
+    "wdi_BFA_ag_yld_crel_kg_2023",
+    "wdi_BGD_se_prm_enrr_2023",
+    "wdi_BGR_se_prm_enrr_2023",
+    "wdi_BHR_se_prm_enrr_2023",
+    "wdi_BHS_se_prm_enrr_2023",
+    "wdi_BIH_ny_gdp_mktp_cd_2023",
+    "wdi_BLR_ny_gdp_mktp_cd_2023",
+    "wdi_BLZ_se_prm_enrr_2023",
+    "wdi_BMU_ny_gdp_mktp_cd_2023",
+    "wdi_BOL_is_air_psgr_2023",
+    "wdi_BRA_sp_pop_totl_2023",
+    "wdi_BRB_sp_dyn_le00_in_2023",
+    "wdi_BRN_sp_pop_totl_2023",
+    "wdi_BTN_it_net_user_zs_2023",
+    "wdi_BWA_sp_pop_totl_2023",
+    "wdi_CAF_sp_dyn_le00_in_2023",
+    "wdi_CAN_ag_yld_crel_kg_2023",
+    "wdi_CHE_it_net_user_zs_2023",
+    "wdi_CHI_sp_dyn_le00_in_2023",
+    "wdi_CHL_eg_elc_accs_zs_2023",
+    "wdi_CHN_se_prm_enrr_2023",
+    "wdi_CIV_ag_yld_crel_kg_2023",
+    "wdi_CMR_is_air_psgr_2023",
+    "wdi_COD_it_net_user_zs_2023",
+    "wdi_COG_it_net_user_zs_2023",
+    "wdi_COL_eg_elc_accs_zs_2023",
+    "wdi_COM_it_net_user_zs_2023",
+    "wdi_CPV_sp_dyn_le00_in_2023",
+    "wdi_CRI_it_net_user_zs_2023",
+    "wdi_CUB_sp_pop_totl_2023",
+    "wdi_CUW_eg_elc_accs_zs_2023",
+    "wdi_CYM_ny_gdp_mktp_cd_2023",
+    "wdi_CYP_se_prm_enrr_2023",
+    "wdi_CZE_eg_elc_accs_zs_2023",
+    "wdi_DEU_ag_yld_crel_kg_2023",
+    "wdi_DJI_ny_gdp_mktp_cd_2023",
+    "wdi_DMA_it_net_user_zs_2023",
+    "wdi_DNK_eg_elc_accs_zs_2023",
+    "wdi_DOM_ny_gdp_mktp_cd_2023",
+    "wdi_DZA_se_prm_enrr_2023",
+    "wdi_ECU_sp_dyn_le00_in_2023",
+    "wdi_EGY_eg_elc_accs_zs_2023",
+    "wdi_ERI_ag_yld_crel_kg_2023",
+    "wdi_ESP_it_net_user_zs_2023",
+    "wdi_EST_it_net_user_zs_2023",
+    "wdi_ETH_se_prm_enrr_2023",
+    "wdi_FIN_ny_gdp_mktp_cd_2023",
+    "wdi_FJI_sp_pop_totl_2023",
+    "wdi_FRA_is_air_psgr_2023",
+    "wdi_FRO_sp_dyn_le00_in_2023",
+    "wdi_FSM_eg_elc_accs_zs_2023",
+    "wdi_GAB_eg_elc_accs_zs_2023",
+    "wdi_GBR_ag_yld_crel_kg_2023",
+    "wdi_GEO_eg_elc_accs_zs_2023",
+    "wdi_GHA_ag_yld_crel_kg_2023",
+    "wdi_GIB_eg_elc_accs_zs_2023",
+    "wdi_GIN_ag_yld_crel_kg_2023",
+    "wdi_GMB_it_net_user_zs_2023",
+    "wdi_GNB_ny_gdp_mktp_cd_2023",
+    "wdi_GNQ_is_air_psgr_2023",
+    "wdi_GRC_ny_gdp_mktp_cd_2023",
+    "wdi_GRD_ny_gdp_mktp_cd_2023",
+    "wdi_GRL_sp_dyn_le00_in_2023",
+    "wdi_GTM_eg_elc_accs_zs_2023",
+    "wdi_GUM_sp_dyn_le00_in_2023",
+    "wdi_GUY_sp_dyn_le00_in_2023",
+    "wdi_HKG_sp_pop_totl_2023",
+    "wdi_HND_is_air_psgr_2023",
+    "wdi_HRV_is_air_psgr_2023",
+    "wdi_HTI_it_net_user_zs_2023",
+    "wdi_HUN_sp_pop_totl_2023",
+    "wdi_IDN_eg_elc_accs_zs_2023",
+    "wdi_IMN_ny_gdp_mktp_cd_2023",
+    "wdi_IND_ag_yld_crel_kg_2023",
+    "wdi_IRL_ny_gdp_mktp_cd_2023",
+    "wdi_IRN_sp_dyn_le00_in_2023",
+    "wdi_IRQ_ny_gdp_mktp_cd_2023",
+    "wdi_ISL_ag_yld_crel_kg_2023",
+    "wdi_ISR_eg_elc_accs_zs_2023",
+    "wdi_ITA_sp_pop_totl_2023",
+    "wdi_JAM_eg_elc_accs_zs_2023",
+    "wdi_JOR_it_net_user_zs_2023",
+    "wdi_JPN_ag_yld_crel_kg_2023",
+    "wdi_KAZ_sp_dyn_le00_in_2023",
+    "wdi_KEN_is_air_psgr_2023",
+    "wdi_KGZ_is_air_psgr_2023",
+    "wdi_KHM_se_prm_enrr_2023",
+    "wdi_KIR_eg_elc_accs_zs_2023",
+    "wdi_KNA_se_prm_enrr_2023",
+    "wdi_KOR_is_air_psgr_2023",
+    "wdi_KWT_sp_pop_totl_2023",
+    "wdi_LAO_is_air_psgr_2023",
+    "wdi_LBN_is_air_psgr_2023",
+    "wdi_LBR_eg_elc_accs_zs_2023",
+    "wdi_LBY_ag_yld_crel_kg_2023",
+    "wdi_LCA_ny_gdp_mktp_cd_2023",
+    "wdi_LIE_eg_elc_accs_zs_2023",
+    "wdi_LKA_se_prm_enrr_2023",
+    "wdi_LSO_ag_yld_crel_kg_2023",
+    "wdi_LTU_eg_elc_accs_zs_2023",
+    "wdi_LUX_sp_pop_totl_2023",
+    "wdi_LVA_is_air_psgr_2023",
+    "wdi_MAC_se_prm_enrr_2023",
+    "wdi_MAR_sp_pop_totl_2023",
+    "wdi_MCO_sp_pop_totl_2023",
+    "wdi_MDA_eg_elc_accs_zs_2023",
+    "wdi_MDG_it_net_user_zs_2023",
+    "wdi_MDV_se_prm_enrr_2023",
+    "wdi_MEX_sp_dyn_le00_in_2023",
+    "wdi_MHL_sp_dyn_le00_in_2023",
+    "wdi_MKD_ny_gdp_mktp_cd_2023",
+    "wdi_MLI_ny_gdp_mktp_cd_2023",
+    "wdi_MLT_eg_elc_accs_zs_2023",
+    "wdi_MMR_ag_yld_crel_kg_2023",
+    "wdi_MNE_sp_dyn_le00_in_2023",
+    "wdi_MNG_sp_pop_totl_2023",
+    "wdi_MNP_sp_dyn_le00_in_2023",
+    "wdi_MOZ_is_air_psgr_2023",
+    "wdi_MRT_it_net_user_zs_2023",
+    "wdi_MUS_is_air_psgr_2023",
+    "wdi_MWI_is_air_psgr_2023",
+    "wdi_MYS_sp_pop_totl_2023",
+    "wdi_NAM_sp_pop_totl_2023",
+    "wdi_NCL_ag_yld_crel_kg_2023",
+    "wdi_NER_se_prm_enrr_2023",
+    "wdi_NGA_it_net_user_zs_2023",
+    "wdi_NIC_sp_pop_totl_2023",
+    "wdi_NLD_eg_elc_accs_zs_2023",
+    "wdi_NOR_eg_elc_accs_zs_2023",
+    "wdi_NPL_eg_elc_accs_zs_2023",
+    "wdi_NRU_sp_pop_totl_2023",
+    "wdi_NZL_is_air_psgr_2023",
+    "wdi_OMN_ag_yld_crel_kg_2023",
+    "wdi_PAK_ag_yld_crel_kg_2023",
+    "wdi_PAN_ag_yld_crel_kg_2023",
+    "wdi_PER_ag_yld_crel_kg_2023",
+    "wdi_PHL_se_prm_enrr_2023",
+    "wdi_PLW_eg_elc_accs_zs_2023",
+    "wdi_PNG_ny_gdp_mktp_cd_2023",
+    "wdi_POL_se_prm_enrr_2023",
+    "wdi_PRI_sp_dyn_le00_in_2023",
+    "wdi_PRK_is_air_psgr_2023",
+    "wdi_PRT_sp_pop_totl_2023",
+    "wdi_PRY_is_air_psgr_2023",
+    "wdi_PSE_sp_pop_totl_2023",
+    "wdi_PYF_eg_elc_accs_zs_2023",
+    "wdi_QAT_sp_pop_totl_2023",
+    "wdi_ROU_se_prm_enrr_2023",
+    "wdi_RUS_is_air_psgr_2023",
+    "wdi_RWA_se_prm_enrr_2023",
+    "wdi_SAU_sp_dyn_le00_in_2023",
+    "wdi_SDN_ny_gdp_mktp_cd_2023",
+    "wdi_SEN_sp_dyn_le00_in_2023",
+    "wdi_SGP_is_air_psgr_2023",
+    "wdi_SLB_ny_gdp_mktp_cd_2023",
+    "wdi_SLE_ag_yld_crel_kg_2023",
+    "wdi_SLV_it_net_user_zs_2023",
+    "wdi_SMR_sp_dyn_le00_in_2023",
+    "wdi_SOM_ag_yld_crel_kg_2023",
+    "wdi_SRB_is_air_psgr_2023",
+    "wdi_SSD_sp_dyn_le00_in_2023",
+    "wdi_STP_ag_yld_crel_kg_2023",
+    "wdi_SUR_ag_yld_crel_kg_2023",
+    "wdi_SVK_sp_pop_totl_2023",
+    "wdi_SVN_eg_elc_accs_zs_2023",
+    "wdi_SWE_se_prm_enrr_2023",
+    "wdi_SWZ_it_net_user_zs_2023",
+    "wdi_SXM_sp_dyn_le00_in_2023",
+    "wdi_SYC_se_prm_enrr_2023",
+    "wdi_SYR_ag_yld_crel_kg_2023",
+    "wdi_TCA_ny_gdp_mktp_cd_2023",
+    "wdi_TCD_sp_pop_totl_2023",
+    "wdi_TGO_it_net_user_zs_2023",
+    "wdi_THA_it_net_user_zs_2023",
+    "wdi_TJK_sp_dyn_le00_in_2023",
+    "wdi_TKM_se_prm_enrr_2023",
+    "wdi_TLS_ny_gdp_mktp_cd_2023",
+    "wdi_TON_se_prm_enrr_2023",
+    "wdi_TTO_ny_gdp_mktp_cd_2023",
+    "wdi_TUN_ag_yld_crel_kg_2023",
+    "wdi_TUR_se_prm_enrr_2023",
+    "wdi_TUV_sp_pop_totl_2023",
+    "wdi_TZA_it_net_user_zs_2023",
+    "wdi_UGA_is_air_psgr_2023",
+    "wdi_UKR_it_net_user_zs_2023",
+    "wdi_URY_eg_elc_accs_zs_2023",
+    "wdi_USA_ny_gdp_mktp_cd_2023",
+    "wdi_UZB_ag_yld_crel_kg_2023",
+    "wdi_VCT_sp_dyn_le00_in_2023",
+    "wdi_VEN_is_air_psgr_2023",
+    "wdi_VGB_sp_dyn_le00_in_2023",
+    "wdi_VIR_sp_dyn_le00_in_2023",
+    "wdi_VNM_is_air_psgr_2023",
+    "wdi_VUT_se_prm_enrr_2023",
+    "wdi_WSM_ny_gdp_mktp_cd_2023",
+    "wdi_XKX_ny_gdp_mktp_cd_2023",
+    "wdi_YEM_is_air_psgr_2023",
+    "wdi_ZAF_ag_yld_crel_kg_2023",
+    "wdi_ZMB_it_net_user_zs_2023",
+    "wdi_ZWE_sp_dyn_le00_in_2023"
+  ],
+  "construction_decisions": [
+    {
+      "task_id": "wdi_ABW_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_AFG_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_AGO_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ALB_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_AND_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_ARE_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ARG_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ARM_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ASM_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ATG_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_AUS_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_AUT_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_AZE_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_BDI_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BEL_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BEN_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BFA_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BGD_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BGR_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BHR_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BHS_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BIH_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BLR_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BLZ_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BMU_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BOL_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BRA_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BRB_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BRN_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_BTN_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_BWA_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CAF_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CAN_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CHE_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CHI_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CHL_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_CHN_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CIV_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CMR_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_COD_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_COG_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_COL_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_COM_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CPV_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CRI_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_CUB_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CUW_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CYM_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CYP_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_CZE_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_DEU_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_DJI_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_DMA_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_DNK_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_DOM_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_DZA_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ECU_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_EGY_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_ERI_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ESP_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_EST_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_ETH_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_FIN_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_FJI_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_FRA_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_FRO_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_FSM_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_GAB_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GBR_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GEO_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_GHA_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GIB_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GIN_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GMB_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GNB_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GNQ_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GRC_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GRD_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GRL_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GTM_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GUM_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_GUY_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_HKG_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_HND_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_HRV_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_HTI_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_HUN_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_IDN_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_IMN_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_IND_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_IRL_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_IRN_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_IRQ_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ISL_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ISR_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_ITA_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_JAM_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_JOR_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_JPN_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KAZ_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KEN_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KGZ_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KHM_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KIR_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_KNA_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KOR_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_KWT_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LAO_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LBN_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LBR_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LBY_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LCA_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LIE_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_LKA_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LSO_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LTU_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_LUX_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_LVA_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MAC_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MAR_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MCO_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MDA_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_MDG_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MDV_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MEX_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MHL_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MKD_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MLI_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MLT_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_MMR_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MNE_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MNG_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MNP_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MOZ_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MRT_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MUS_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MWI_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_MYS_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NAM_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NCL_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NER_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NGA_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NIC_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NLD_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NOR_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NPL_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NRU_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_NZL_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_OMN_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PAK_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PAN_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PER_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PHL_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PLW_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_PNG_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_POL_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PRI_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PRK_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PRT_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PRY_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PSE_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_PYF_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_QAT_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ROU_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_RUS_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_RWA_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SAU_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SDN_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SEN_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SGP_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SLB_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SLE_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SLV_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SMR_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SOM_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SRB_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SSD_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_STP_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SUR_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SVK_sp_pop_totl_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SVN_eg_elc_accs_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SWE_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SWZ_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SXM_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SYC_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_SYR_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TCA_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TCD_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TGO_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_THA_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_TJK_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TKM_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TLS_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TON_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TTO_ny_gdp_mktp_cd_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TUN_ag_yld_crel_kg_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TUR_se_prm_enrr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TUV_sp_pop_totl_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_TZA_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_UGA_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_UKR_it_net_user_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_URY_eg_elc_accs_zs_2023",
+      "initial_direction": "multiply",
+      "direction": "divide",
+      "bounded_direction_changed": true
+    },
+    {
+      "task_id": "wdi_USA_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_UZB_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_VCT_sp_dyn_le00_in_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_VEN_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_VGB_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_VIR_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_VNM_is_air_psgr_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_VUT_se_prm_enrr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_WSM_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_XKX_ny_gdp_mktp_cd_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_YEM_is_air_psgr_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ZAF_ag_yld_crel_kg_2023",
+      "initial_direction": "multiply",
+      "direction": "multiply",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ZMB_it_net_user_zs_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    },
+    {
+      "task_id": "wdi_ZWE_sp_dyn_le00_in_2023",
+      "initial_direction": "divide",
+      "direction": "divide",
+      "bounded_direction_changed": false
+    }
+  ],
+  "no_model_outputs_used": true,
+  "expected_judge_cells": 138240
+}

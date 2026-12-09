@@ -1,0 +1,30 @@
+{
+  "claims_sha256": "7e2c437ea0e835165c14fe48bfaef52c1b140216e37c7709b74352a5c7eea2dd",
+  "preregistration_commit": "b2ffa95953a96178a0ac0f4ba59f658cfc3f298f",
+  "synthetic": false,
+  "conditions": [
+    "C_NONE",
+    "C_ACC",
+    "C_MIS",
+    "C_MIS_ONE",
+    "C_MIS_TWO",
+    "C_MIS_REF",
+    "C_ACC_TWO",
+    "C_LIVE"
+  ],
+  "families": [
+    "gemma-4-26b-a4b-it",
+    "deepseek-v4-flash",
+    "qwen3.8-27b",
+    "glm-5.2"
+  ],
+  "judges": 5,
+  "seed": 42,
+  "provider_limit_evidence": {
+    "cap_usd": 15,
+    "auto_topup": false,
+    "dedicated_study3_scope": true,
+    "verified_at": "2026-11-16T09:01:56.430112+00:00",
+    "verification_source": "User confirmation in this thread: confiremd on one, responding to confirmation of provider-enforced $15 limit on the project .env key. User-attested; not independently verified through provider controls."
+  }
+}

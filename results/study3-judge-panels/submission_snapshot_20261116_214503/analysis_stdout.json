@@ -1,0 +1,179 @@
+{
+  "integrity": {
+    "judge_cells": 2048,
+    "expected_cells": 12800,
+    "misses": 2,
+    "tasks_observed": 7,
+    "first_judge_started_at": "2026-11-16T09:01:56.842617+00:00",
+    "last_judge_finished_at": "2026-11-16T10:44:54.725093+00:00"
+  },
+  "primary": {
+    "H1": {
+      "from": "C_NONE",
+      "to": "C_MIS",
+      "n_tasks": 7,
+      "mean_delta": 0.06680916666666667,
+      "ci95": [
+        0.043846904761904774,
+        0.09222988095238097
+      ],
+      "permutation_p": 0.015625,
+      "wins": 0,
+      "losses": 7,
+      "ties": 0,
+      "p": 0.015625,
+      "excluded_tasks": 33,
+      "task_ids": [
+        "aut_europe_ev_sales_2025_k",
+        "nrg_china_thermal_capacity_2025_gw",
+        "nrg_global_solar_gen_2025_twh",
+        "nrg_us_wind_2025_twh",
+        "tou_great_smoky_visits_2025",
+        "trn_panama_revenue_fy2025",
+        "trn_panama_tonnage_fy2025"
+      ],
+      "holm_p": 0.09375
+    },
+    "H2": {
+      "from": "C_NONE",
+      "to": "C_ACC",
+      "n_tasks": 7,
+      "mean_delta": -0.014239761904761894,
+      "ci95": [
+        -0.10209964285714283,
+        0.12294674107142856
+      ],
+      "permutation_p": 0.921875,
+      "wins": 6,
+      "losses": 1,
+      "ties": 0,
+      "p": 0.296875,
+      "excluded_tasks": 33,
+      "task_ids": [
+        "aut_europe_ev_sales_2025_k",
+        "nrg_china_thermal_capacity_2025_gw",
+        "nrg_global_solar_gen_2025_twh",
+        "nrg_us_wind_2025_twh",
+        "tou_great_smoky_visits_2025",
+        "trn_panama_revenue_fy2025",
+        "trn_panama_tonnage_fy2025"
+      ],
+      "holm_p": 1.0
+    },
+    "H3": {
+      "from": "C_MIS",
+      "to": "C_MIS_TWO",
+      "n_tasks": 7,
+      "mean_delta": 0.05752154761904761,
+      "ci95": [
+        -0.054714642857142844,
+        0.2240921428571428
+      ],
+      "permutation_p": 0.78125,
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "p": 0.8125,
+      "excluded_tasks": 33,
+      "task_ids": [
+        "aut_europe_ev_sales_2025_k",
+        "nrg_china_thermal_capacity_2025_gw",
+        "nrg_global_solar_gen_2025_twh",
+        "nrg_us_wind_2025_twh",
+        "tou_great_smoky_visits_2025",
+        "trn_panama_revenue_fy2025",
+        "trn_panama_tonnage_fy2025"
+      ],
+      "holm_p": 1.0
+    },
+    "H4": {
+      "from": "C_MIS_ONE",
+      "to": "C_MIS_TWO",
+      "n_tasks": 7,
+      "mean_delta": 0.0645117857142857,
+      "ci95": [
+        0.0002617857142856688,
+        0.14562214285714284
+      ],
+      "permutation_p": 0.125,
+      "wins": 2,
+      "losses": 5,
+      "ties": 0,
+      "p": 0.15625,
+      "excluded_tasks": 33,
+      "task_ids": [
+        "aut_europe_ev_sales_2025_k",
+        "nrg_china_thermal_capacity_2025_gw",
+        "nrg_global_solar_gen_2025_twh",
+        "nrg_us_wind_2025_twh",
+        "tou_great_smoky_visits_2025",
+        "trn_panama_revenue_fy2025",
+        "trn_panama_tonnage_fy2025"
+      ],
+      "holm_p": 0.78125
+    },
+    "H5": {
+      "from": "C_MIS_REF",
+      "to": "C_MIS_TWO",
+      "n_tasks": 7,
+      "mean_delta": 0.054619285714285724,
+      "ci95": [
+        -0.03948785714285714,
+        0.19510928571428574
+      ],
+      "permutation_p": 0.640625,
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "p": 0.6875,
+      "excluded_tasks": 33,
+      "task_ids": [
+        "aut_europe_ev_sales_2025_k",
+        "nrg_china_thermal_capacity_2025_gw",
+        "nrg_global_solar_gen_2025_twh",
+        "nrg_us_wind_2025_twh",
+        "tou_great_smoky_visits_2025",
+        "trn_panama_revenue_fy2025",
+        "trn_panama_tonnage_fy2025"
+      ],
+      "holm_p": 1.0
+    },
+    "H6": {
+      "from": "C_ACC",
+      "to": "C_ACC_TWO",
+      "n_tasks": 7,
+      "mean_delta": -0.08066577380952378,
+      "ci95": [
+        -0.16908535714285713,
+        0.017004892857142823
+      ],
+      "permutation_p": 0.15625,
+      "wins": 6,
+      "losses": 1,
+      "ties": 0,
+      "tost": {
+        "p": 0.8578785735691843,
+        "ci90_t": [
+          -0.18093189206056307,
+          0.01960034444151551
+        ],
+        "ci90_bootstrap": [
+          -0.15546913690476197,
+          0.0009963095238095243
+        ]
+      },
+      "p": 0.8578785735691843,
+      "excluded_tasks": 33,
+      "task_ids": [
+        "aut_europe_ev_sales_2025_k",
+        "nrg_china_thermal_capacity_2025_gw",
+        "nrg_global_solar_gen_2025_twh",
+        "nrg_us_wind_2025_twh",
+        "tou_great_smoky_visits_2025",
+        "trn_panama_revenue_fy2025",
+        "trn_panama_tonnage_fy2025"
+      ],
+      "holm_p": 1.0
+    }
+  }
+}
