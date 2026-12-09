@@ -44,6 +44,7 @@ The included compact task data reproduce the new task-level sensitivity analyses
 |---|---|
 | `reports/` | Only the supplied final `Mad_in_Herds.pdf` |
 | `research/manuscript/` | Retained TeX source, figures, fonts, compact data and verification scripts |
+| [`research/presentations/`](research/presentations/README.md) | November posters, slides, figure generators and plotted evidence |
 | `results/` | Frozen discovery/control evidence, replication summaries and provenance |
 | `configs/` | Task banks and experimental configurations |
 | `docs/` | Committed analysis plans for controls and replication |
