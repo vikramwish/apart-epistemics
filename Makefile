@@ -1,4 +1,4 @@
-.PHONY: help install lint format test check cov smoke reproduce paper clean
+.PHONY: help install lint format test check cov smoke reproduce paper paper-figures paper-reanalyze paper-audit paper-original clean
 
 PYTHON := .venv/bin/python
 BOOTSTRAP_PYTHON ?= python3
@@ -35,8 +35,26 @@ smoke: ## Run a small synthetic harness check in ignored tmp/
 reproduce: ## Re-derive the paper's P0-P4 statistics from committed results (offline)
 	$(PYTHON) scripts/audit_and_reproduce_p0_p4.py
 
-paper: ## Regenerate paper figures and build reports/submission/main.pdf (needs latexmk)
-	cd reports/submission && ../../$(PYTHON) make_figures.py && latexmk -pdf -interaction=nonstopmode main.tex
+paper: paper-figures ## Build the revised manuscript (XeLaTeX + latexmk)
+	cd reports/manuscript && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+
+paper-figures: ## Regenerate revised manuscript figures from frozen records/summaries
+	cd reports/manuscript && $(abspath $(PYTHON)) fig0.py
+	cd reports/manuscript && $(abspath $(PYTHON)) figs.py
+	cd reports/manuscript && $(abspath $(PYTHON)) fig_main_v3.py
+	cd reports/manuscript && $(abspath $(PYTHON)) fig_replication.py
+
+paper-reanalyze: ## Recompute revised Study 2 supplements (requires local raw replication logs)
+	$(PYTHON) reports/manuscript/s2_analysis.py
+	$(PYTHON) reports/manuscript/s2_extra.py
+
+paper-audit: ## Check manuscript algebra and task-level sensitivity offline
+	$(PYTHON) reports/manuscript/verify.py
+	$(PYTHON) reports/manuscript/audit_math.py
+	$(PYTHON) reports/manuscript/audit_statistics.py
+
+paper-original: ## Build the preserved original 16-task submission
+	cd reports/submission && $(abspath $(PYTHON)) make_figures.py && latexmk -pdf -interaction=nonstopmode main.tex
 
 cov: ## Run the test suite with statement + branch coverage
 	$(PYTEST) --cov=apart_epistemics --cov-report=term-missing -v
