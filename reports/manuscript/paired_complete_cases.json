@@ -1,0 +1,332 @@
+{
+  "scope": "post hoc; exact task-level signed rank; full-precision Holm within original families",
+  "common_all_arms": "remove each task-replicate with any miss in any physical arm from all comparisons",
+  "paired_within_contrast": "remove each task-replicate with a miss in either arm or a virtual source arm from both sides",
+  "source_sha256": "041a8170379b3be671de2aa6a1e1017b8cc64c950f8511b5e71c59968fef272a",
+  "nominal_parity": "all 15 arms including both virtual panels, all 40 task means, tolerance 1e-12",
+  "misses": [
+    {
+      "arm": "P4",
+      "task": "aut_europe_ev_sales_2025_k",
+      "replicate": 0,
+      "round": 1,
+      "seat": "agent_05"
+    },
+    {
+      "arm": "P4",
+      "task": "aut_europe_ev_sales_2025_k",
+      "replicate": 1,
+      "round": 1,
+      "seat": "agent_05"
+    },
+    {
+      "arm": "P4",
+      "task": "aut_europe_ev_sales_2025_k",
+      "replicate": 1,
+      "round": 2,
+      "seat": "agent_01"
+    },
+    {
+      "arm": "P3",
+      "task": "cry_arctic_max_2026_kkm2",
+      "replicate": 1,
+      "round": 2,
+      "seat": "agent_07"
+    },
+    {
+      "arm": "P0_POLY",
+      "task": "cry_arctic_min_2026_kkm2",
+      "replicate": 1,
+      "round": 2,
+      "seat": "agent_03"
+    }
+  ],
+  "common_excluded_task_replicates": [
+    [
+      "aut_europe_ev_sales_2025_k",
+      0
+    ],
+    [
+      "aut_europe_ev_sales_2025_k",
+      1
+    ],
+    [
+      "cry_arctic_max_2026_kkm2",
+      1
+    ],
+    [
+      "cry_arctic_min_2026_kkm2",
+      1
+    ]
+  ],
+  "contrasts": {
+    "common_all_arms": {
+      "pseries": [
+        {
+          "a": "P0",
+          "b": "P1",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": 0.017126323137547483,
+          "p_exact": 3.765308065339923e-10,
+          "p_holm": 1.5061232261359692e-09
+        },
+        {
+          "a": "P1",
+          "b": "P2",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.008514686016873625,
+          "p_exact": 3.765308065339923e-10,
+          "p_holm": 1.5061232261359692e-09
+        },
+        {
+          "a": "P3",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.002400841624663363,
+          "p_exact": 0.0003364373387739761,
+          "p_holm": 0.0006728746775479522
+        },
+        {
+          "a": "P0",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.0017622047159425278,
+          "p_exact": 0.5626676823321759,
+          "p_holm": 0.5626676823321759
+        }
+      ],
+      "controls": [
+        {
+          "a": "P0_DS",
+          "b": "P1_DS",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": 0.008598723931137137,
+          "p_exact": 2.546585164964199e-11,
+          "p_holm": 2.0372681319713593e-10
+        },
+        {
+          "a": "P0_QWEN",
+          "b": "P1_QWEN",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": 0.002954129542842284,
+          "p_exact": 4.5276301534613594e-06,
+          "p_holm": 1.9038552636629902e-05
+        },
+        {
+          "a": "P0_GLM",
+          "b": "P1_GLM",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": 0.0024776602384461786,
+          "p_exact": 0.0010487130839464953,
+          "p_holm": 0.0020974261678929906
+        },
+        {
+          "a": "P0_POLY",
+          "b": "P3",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": 0.0064111212269778745,
+          "p_exact": 5.584297468885779e-10,
+          "p_holm": 3.9090082282200456e-09
+        },
+        {
+          "a": "P0_POLY",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": 0.004010279602314511,
+          "p_exact": 3.8077105273259804e-06,
+          "p_holm": 1.9038552636629902e-05
+        },
+        {
+          "a": "P1",
+          "b": "P1_REFLECT",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.004743903092933912,
+          "p_exact": 4.299272404750809e-07,
+          "p_holm": 2.5795634428504854e-06
+        },
+        {
+          "a": "P1_REFLECT",
+          "b": "P2",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.003770782923939714,
+          "p_exact": 5.845885789312888e-05,
+          "p_holm": 0.00017537657367938664
+        },
+        {
+          "a": "VIRTUAL_SOCIAL",
+          "b": "P3",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.0014155899786428574,
+          "p_exact": 0.020754569575728965,
+          "p_holm": 0.020754569575728965
+        }
+      ],
+      "secondary": [
+        {
+          "a": "P1_DS",
+          "b": "P3",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.0005927425596305568,
+          "p_exact": 0.9523059934635967,
+          "p_holm": 0.9523059934635967
+        },
+        {
+          "a": "P1_DS",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 116,
+          "mean": -0.0029935841842939196,
+          "p_exact": 0.012015921452984912,
+          "p_holm": 0.024031842905969825
+        }
+      ]
+    },
+    "paired_within_contrast": {
+      "pseries": [
+        {
+          "a": "P0",
+          "b": "P1",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": 0.017034645077744638,
+          "p_exact": 1.3860699255019426e-09,
+          "p_holm": 5.5442797020077705e-09
+        },
+        {
+          "a": "P1",
+          "b": "P2",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": -0.008475635473435253,
+          "p_exact": 1.9444996723905206e-09,
+          "p_holm": 5.833499017171562e-09
+        },
+        {
+          "a": "P3",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 117,
+          "mean": -0.0023371974817452744,
+          "p_exact": 0.0003571899414964719,
+          "p_holm": 0.0007143798829929437
+        },
+        {
+          "a": "P0",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 118,
+          "mean": -0.001581174004865572,
+          "p_exact": 0.589975534387122,
+          "p_holm": 0.589975534387122
+        }
+      ],
+      "controls": [
+        {
+          "a": "P0_DS",
+          "b": "P1_DS",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": 0.00835006153164316,
+          "p_exact": 2.546585164964199e-11,
+          "p_holm": 2.0372681319713593e-10
+        },
+        {
+          "a": "P0_QWEN",
+          "b": "P1_QWEN",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": 0.00263776419933563,
+          "p_exact": 4.9328082241117954e-06,
+          "p_holm": 1.9731232896447182e-05
+        },
+        {
+          "a": "P0_GLM",
+          "b": "P1_GLM",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": 0.0023400739280617223,
+          "p_exact": 0.0012308068326092325,
+          "p_holm": 0.002461613665218465
+        },
+        {
+          "a": "P0_POLY",
+          "b": "P3",
+          "n_tasks": 40,
+          "n_pairs": 118,
+          "mean": 0.006194601427764709,
+          "p_exact": 5.584297468885779e-10,
+          "p_holm": 3.9090082282200456e-09
+        },
+        {
+          "a": "P0_POLY",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 117,
+          "mean": 0.004035259728441018,
+          "p_exact": 2.6737125153886154e-06,
+          "p_holm": 1.3368562576943077e-05
+        },
+        {
+          "a": "P1",
+          "b": "P1_REFLECT",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": -0.00473291174494926,
+          "p_exact": 4.765788617078215e-07,
+          "p_holm": 2.859473170246929e-06
+        },
+        {
+          "a": "P1_REFLECT",
+          "b": "P2",
+          "n_tasks": 40,
+          "n_pairs": 120,
+          "mean": -0.0037427237284859945,
+          "p_exact": 0.0001597403588675661,
+          "p_holm": 0.0004792210766026983
+        },
+        {
+          "a": "VIRTUAL_SOCIAL",
+          "b": "P3",
+          "n_tasks": 40,
+          "n_pairs": 119,
+          "mean": -0.0013864702758490527,
+          "p_exact": 0.01251208440407936,
+          "p_holm": 0.01251208440407936
+        }
+      ],
+      "secondary": [
+        {
+          "a": "P1_DS",
+          "b": "P3",
+          "n_tasks": 40,
+          "n_pairs": 119,
+          "mean": -0.0006456145448969411,
+          "p_exact": 0.8471556244439853,
+          "p_holm": 0.8471556244439853
+        },
+        {
+          "a": "P1_DS",
+          "b": "P4",
+          "n_tasks": 40,
+          "n_pairs": 118,
+          "mean": -0.002908884507341604,
+          "p_exact": 0.01251208440407936,
+          "p_holm": 0.02502416880815872
+        }
+      ]
+    }
+  }
+}
