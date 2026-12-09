@@ -237,7 +237,5 @@ summary = {
     "means": {k: float(v.mean()) for k, v in E.items()},
     "worse_gemma": int(w.sum()),
 }
-(HERE / "figure-provenance.json").write_text(
-    json.dumps(summary, indent=2)
-)
+(HERE / "figure-provenance.json").write_text(json.dumps(summary, indent=2))
 print("Created five result graphs. Same-direction shares:", shares)
