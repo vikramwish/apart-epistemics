@@ -50,6 +50,10 @@ source = ["apart_epistemics"]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.format]
+# Study 4 registered the exact bytes of this shared analyzer before data collection.
+exclude = ["scripts/analyze_study3.py"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "C90", "PT", "RUF"]
 
