@@ -1,0 +1,110 @@
+# arXiv sweep, 1–22 Nov 2026 (run 22 Nov 2026)
+
+Query: export.arxiv.org API, cat:{cs.CL,cs.AI,cs.MA,cs.LG} AND submittedDate:[202611010000 TO 202611222359]. Totals: cs.CL 1,412; cs.AI 3,460; cs.MA 227 (4,295 unique); cs.LG 3,468 (2,109 not already covered).
+
+Read in full: 2611.09203 (overlap on COPY rung), 2611.08971 (related only). Abstract-checked: 2611.07913 (method-relevant). Full-text verification also done for Kumaran 2507.03120 and BenchForm 2501.13381.
+
+## Keyword-flagged candidates (cs.CL/cs.AI/cs.MA), abstracts screened
+- 2611.08971 | Phantom Consensus: Measuring Social Reasoning in Multi-Agent LLM Decision-Making
+- 2611.26029 | Serialization Tax in Shared-Latent Exchangeable Decisions
+- 2611.16315 | Shared Item-Level Error Limits the Aggregation of Small Language Models in Fermi Estimation
+- 2611.20649 | Borrowed Strength, Imported Risk: Capability Gaps and Reception Govern Heterogeneous LLM Debate
+- 2611.19636 | ROUNDS: Source-Framed Diagnostic Revision after Multi-Turn Clinical Evidence
+- 2611.21235 | Language-model agents' beliefs can be manipulated via truthful evidence in open channel
+- 2611.07140 | More Agents, More Reliable? System-Level Reliability of Multi-Agent LLMs under Operational-Profile Uncertainty
+- 2611.17589 | Small Open-Weight Language Models for Crowd Decision-Making: Capabilities and Limits of Output-Level Fusion and Linguistic Aggregation
+- 2611.03980 | Measuring Model-Specific Alignment Drift in LLM-Based Opinion Dynamics
+- 2611.16881 | Protein Language Models Fail To Capture Contact Predictions Under Invariant Relabeling
+- 2611.10045 | Don't Blame The Preferences: Examining The Emergence of Sycophancy in LLM Training
+- 2611.10831 | Multimodal Models Can See, But Can They Think? A Study of Turkish Visual Reasoning
+- 2611.04289 | When Debate Amplifies Risk: Social-Bias Vulnerabilities in Multi-Agent Safety Deliberation
+- 2611.14686 | What Entropy-Based View Selection Cannot See: An Audit of Test-Time Adaptation for Vision-Language Models
+- 2611.05556 | AGORA: Reliability-Aware Aggregation of LLM Judges on Small Evaluation Sets
+- 2611.10277 | Adversarial Evaluation of Large Language Models for Patient-Friendly Radiology Report Summarization
+- 2611.09652 | Breaking the Privacy Promise: Gradient Inversion Attacks on Federated Low-Rank Adapted Vision Transformers
+- 2611.17753 | Superfluid: Local AI Server for Distributed LLM Inference
+- 2611.21405 | Shaping AI's Beliefs Before It Generates: Human Sense of Agency in Creative AI
+- 2611.22868 | Against Coercion: AI Alignment as a Synthetic Social Contract
+- 2611.25747 | SAM 3 Sees More Than It Detects: Promptable Concept Maps Beyond Categories
+- 2611.04624 | Polyp Matching Using Deep Learning
+- 2611.20901 | Auditing a Moving Target: Evidence Anchoring and the Expiry of Fairness Audits of Provider-Served Language Models
+- 2611.06734 | Smartphone-Aided VR Exergames for HIIT: Gamifying Fitness with Real-Time Pose Estimation
+- 2611.09264 | Nudging Decision Models: Do Digital Nudges Steer Fast, Generation-Free AI Agents?
+- 2611.09147 | BMMS: Policy-Conditioned Measurement of Behavioral Compliance in Language Models
+- 2611.02407 | Networked Synthetic Social Engineering on the Web
+- 2611.02177 | ANCHOR: KL-Anchored Adaptation for Stable Offline-to-Online RL
+- 2611.04264 | Reliability Stress Testing of RAG Retrieval under Query-Relevant Corpus Poisoning
+- 2611.04260 | Neologism Inoculation Prompting
+- 2611.16478 | One Model, Two Precisions: Does Disagreement Between Quantized Copies Tell You When a Small Model Is Wrong?
+- 2611.16722 | Mind the Accuracy-Approval Gap: How Users Evaluate Sycophantic AI in Everyday Tasks
+- 2611.17931 | MineralExp: Benchmarking LLM Agents for Experimental Design in Real-World Mineral Exploration
+- 2611.14931 | Hint-Informed Self-Distillation for Reasoning Segmentation
+- 2611.09846 | Ensemble Methodology for Reference-Free Confidence Estimation in LLM-based Code Summarization
+- 2611.13218 | Wrong the Same Way: Cross-Prompt Sharing Both Suppresses and Amplifies Reward Hacking in RLVR
+- 2611.17629 | Training-Free Acceleration of Multi-View 3D Transformers via Regime-Aware Attention Approximation
+- 2611.23964 | Dual-Manifold Variational Autoencoders
+- 2611.20045 | Security of Deep Research Agents: Attack Surface, Defenses, Benchmarks, and Agenda Seeding against Research Planning
+- 2611.18531 | Alignment by Socialization: Learning Tradeoffs Under Selection
+- 2611.22368 | Seeing What Still Holds: How Waiting Control Changes Cooperative Recovery
+- 2611.12013 | Enhancing Multi-Step Chemical Mechanism Prediction with Graph-Guided Preference Data
+- 2611.04277 | Harness-S: Learning from Sibling Harnesses for Generalizable Agent Training
+- 2611.11894 | Distilling Instructions into Weights: Closed-Form Edits Fix a Robot Policy's Misreading
+- 2611.11035 | Room to Reconsider: Reply Length Decides Whether Pushback Makes Language Models Sycophantic or Self-Correcting
+- 2611.06585 | Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains
+- 2611.09712 | ICare-DT: a digital twin for continuous forecasting of intensive care patients
+- 2611.07554 | The Memory Trap: Language Agents Overgeneralize from Benign Interactions
+- 2611.02271 | Current state of LLMs for Arabic dialectal machine translation
+- 2611.13061 | The Left Ripple of Byte-Pair Encoding: Certified Lookbehind for Every Dictionary
+- 2611.16968 | Morphological Simplification in Alzheimer's Disease: Computational Analysis and Identification From Connected Speech
+- 2611.20728 | ANCHOR: Cluster-Grounded 5W1H Extraction via Large-Small Model Collaboration
+- 2611.21535 | Evaluating Cultural Reasoning and Robustness in LLMs for Spanish Political Discourse
+- 2611.12691 | A Lattice-Based HMM Approach to Aruz Scansion of Ottoman Poetry
+- 2611.02318 | A Capitulation Direction Emerges With Scale and Is Causally Load-Bearing Where Validation Is Strong: Eight Models, Two Families, and Five Measurement Hazards
+- 2611.04099 | Evaluation Contracts and Evaluation Leverage: Sliced-Gap Readings in Structured Prediction Can Move Without Model Change
+- 2611.17052 | Auditing AI peer reviewers: a benchmark on real scientific papers
+- 2611.18067 | Agent-as-a-Judge
+- 2611.21539 | Seen but Unsaid: Locating and Repairing Cross-Image Comparison in Vision-Language Models
+- 2611.15925 | ShadowBench: Exposing Lexical Anchoring and the Illusion of Forgetting in Large Language Models
+- 2611.13788 | LLM Validation Makes Minimal-Pair Benchmarks Easier for Language Models
+- 2611.20821 | CuRSE-Bench: A Benchmark for Probing Cultural Blind Spots in Text-to-Image Safety Evaluation
+- 2611.03982 | SLATE: A Large-Scale Benchmark for Long-Horizon API Selection in E-commerce Tool Use
+- 2611.04231 | Constructing a Regional Slang Lexicon for Electricity Demands via Soft-Label Bidirectional Anchoring and Active Learning
+- 2611.08671 | Greedy Byte-Pair Encoding Achieves 0.391 of the Optimum, Past the One-Third Barrier for Packing-Based Analyses
+- 2611.07238 | How Do AI Agents Waste Your Money?
+- 2611.10738 | Matchability-Aware Conformal Prediction for Open-Ended Language Model Generation
+- 2611.10683 | TransMem: Transition-Aware Retrieval for Evolving Personal Memory
+- 2611.13752 | Word-Level Alignment of OCR and Ground Truth under Zoning and Reading-Order Errors
+- 2611.06022 | Who Pays for the Knowledge Models Copy? Model Collapse as Lossy Transmission and Rogers' Paradox
+- 2611.15194 | The Neighbour's Label: Opposite Subgroup Effects of Same-Dialogue Exposure in Next-Act Evaluation
+- 2611.18908 | MemeEconomy: Do LLM Agents Trade Ethics for Survival?
+- 2611.11030 | Building and Auditing Chemical Datasets with LLMs: A General LLM-as-a-Judge Framework Applied to Homogeneous Catalytic PET Depolymerisation
+- 2611.19455 | Text Speeding Itself Up: Recency and Restraint in Session-Local Drafting
+- 2611.09203 | Copies Are Not Confirmations: How News Duplication Fools LLM Judges and Continual Learners
+- 2611.22045 | Beyond Acuity Accuracy: A Multidimensional Framework for Evaluating Patient-Facing Emergency Triage AI Tools
+- 2611.24972 | No-Harm-Jury A Jury-Based Multi-Dimensional Harm Evaluation Framework for Medical AI Responses
+- 2611.14480 | Pterodactyl: Pushing the Limits of Efficient Automated Translation Evaluation
+- 2611.15102 | One Fabrication Is Enough: A Fake News Article Changes the Forecasts of LLM Forecasting Systems
+- 2611.15729 | DISCERN: Preserve at Write, Resolve at Read for Persistent LLM-Agent Memory
+- 2611.01981 | Opening the Black Box of Neural Auction Mechanisms
+- 2611.13960 | From Attack Surface to Defense Architecture: Compositional Security for Agentic Coding Harnesses
+- 2611.24877 | Auditing black-box clinical prediction models with a large language model through queries alone: a blinded test with planted flaws
+- 2611.17620 | Safety Side Effects of Preventative Persona Steering: An Empirical Audit
+- 2611.18816 | Foundation Model Fine-Tuning with Attention-based Multi-View Fusion for Multi-Task Cardiac Function Assessment
+- 2611.22838 | Better Rankers, Worse Retrievers: The Hidden Cost of RL Post-Training in Generative Recommendation
+- 2611.24077 | AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation
+- 2611.19448 | CLEW: Log-Anchored Backward Tracing for Root-Cause Code Localization
+- 2611.22278 | DACE: Diversity-Driven Adversarial Co-Evolution for Robust LLM Safety Alignment
+- 2611.23365 | Training Language Models for Introspective Oversight
+- 2611.23363 | Image Watermarking With Memory Across Reissuance
+- 2611.07123 | PromptOps: Iterative Prompt Optimization for LLM-as-a-Judge Systems
+- 2611.08837 | Solver-Admitted Metamorphic Testing of Learned Network Optimization Surrogates
+- 2611.05611 | Hybrid Spark: Adaptive Speculative Decoding That Lets the Content Choose the Drafter
+- 2611.15475 | Loyalty Capture: Reporting Relationships and Structural Sycophancy in Frontier AI Models
+- 2611.02692 | LLMs Cannot Be Neutral: Gender Sensitivity Across Candidates, Evaluators, and Models
+- 2611.09061 | Does Reasoning Improve Psychological Depth in Large Language Models?
+- 2611.13568 | Pair-Merge Tokenisation Is Hard to Approximate on Binary Strings and Strongly NP-Hard on Unary Datasets
+- 2611.10997 | Open Problems in Chatbots and Mental Health
+- 2611.20156 | Risk-certified prompt optimization for LLM-as-a-judge guardrails
+- 2611.22186 | Is 4-Bit Quantization More Than Noise to a Chat Model's Safety Behaviour? Attributing Behavioural Shifts with Matched Perturbations
+- 2611.26077 | Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation
+- 2611.23747 | A Comparison of Heuristic, Human-Sensitive, and Self-Play DRL Policies in Human-Agent Teaming
