@@ -1,0 +1,33 @@
+{
+  "source": "reports/manuscript/task_metrics.json",
+  "sha256": "5ea9d7c6126ab646cdd60f38007b15c2282551f33f0afc3074b9689d5698de5a",
+  "n": 40,
+  "unit": "task; average of three replicates",
+  "uncertainty": "95% task-bootstrap percentile CI; 10000 paired resamples; seed42; unadjusted",
+  "transformations": "Task means only; no excluded points. Decomposition shares = difference in same-direction term / difference in total error.",
+  "accounting_shares": {
+    "Gemma": 55.754224794429106,
+    "DeepSeek": 58.09519522803301,
+    "Qwen": 69.18393513303535,
+    "GLM": 63.57712017702903,
+    "Mixed panel": 57.14479485637422
+  },
+  "means": {
+    "P0": 0.0148715938294669,
+    "P0_DS": 0.007916487682239504,
+    "P0_GLM": 0.009773840513753376,
+    "P0_POLY": 0.009487751634807412,
+    "P0_QWEN": 0.00903317610793843,
+    "P1": 0.03190623890721153,
+    "P1_DS": 0.016266549213882663,
+    "P1_GLM": 0.012113914441815105,
+    "P1_QWEN": 0.011670940307274058,
+    "P1_REFLECT": 0.027173327162262277,
+    "P2": 0.023430603433776277,
+    "P3": 0.01556253868297495,
+    "P4": 0.013343099541825337,
+    "VIRTUAL_SOCIAL": 0.016975975970139674,
+    "VIRTUAL_SILENT": 0.00942459385264111
+  },
+  "worse_gemma": 36
+}
