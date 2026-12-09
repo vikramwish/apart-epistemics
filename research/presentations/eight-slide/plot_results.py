@@ -10,9 +10,9 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from matplotlib.lines import Line2D
 
-ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "reports/manuscript"
-OUT = ROOT / ".assets"
+HERE = Path(__file__).resolve().parent
+D = HERE.parents[1] / "manuscript"
+OUT = HERE.parent / "assets"
 f = fm.FontProperties(fname=str(OUT / "IBMPlexMono-Regular.ttf"))
 fm.fontManager.addfont(str(OUT / "IBMPlexMono-Regular.ttf"))
 plt.rcParams.update(
@@ -224,7 +224,7 @@ armplot(
     ],
 )
 summary = {
-    "source": "reports/manuscript/task_metrics.json",
+    "source": "research/manuscript/task_metrics.json",
     "sha256": hashlib.sha256((D / "task_metrics.json").read_bytes()).hexdigest(),
     "n": 40,
     "unit": "task; average of three replicates",
@@ -237,7 +237,7 @@ summary = {
     "means": {k: float(v.mean()) for k, v in E.items()},
     "worse_gemma": int(w.sum()),
 }
-(ROOT / "output/research-slides-v2/figure-provenance.json").write_text(
+(HERE / "figure-provenance.json").write_text(
     json.dumps(summary, indent=2)
 )
 print("Created five result graphs. Same-direction shares:", shares)
