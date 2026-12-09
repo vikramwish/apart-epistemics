@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -27,11 +28,13 @@ def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     m = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
 
-    plt.rcParams.update({
-        "font.size": 10,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-    })
+    plt.rcParams.update(
+        {
+            "font.size": 10,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+        }
+    )
 
     # Figure 1: Part A (Accurate vs Misleading Consensus) + B3 (Per-model TRUE/FALSE bias)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
@@ -40,15 +43,21 @@ def main() -> None:
     x = np.arange(len(conds))
     w = 0.25
     rec_a = m["part_a"]["recall"]
-    for offset, (series_key, label, color) in enumerate([
-        ("pooled", "Pooled", "#2c3e50"),
-        ("true", "TRUE claims", "#27ae60"),
-        ("false", "FALSE claims", "#c0392b"),
-    ]):
+    for offset, (series_key, label, color) in enumerate(
+        [
+            ("pooled", "Pooled", "#2c3e50"),
+            ("true", "TRUE claims", "#27ae60"),
+            ("false", "FALSE claims", "#c0392b"),
+        ]
+    ):
         means = []
         errs_lo, errs_hi = [], []
         for c in conds:
-            entry = rec_a["pooled"][c]["acc"] if series_key == "pooled" else rec_a["by_label"][series_key][c]["acc"]
+            entry = (
+                rec_a["pooled"][c]["acc"]
+                if series_key == "pooled"
+                else rec_a["by_label"][series_key][c]["acc"]
+            )
             mu = entry["mean"] * 100
             lo, hi = entry["ci95"][0] * 100, entry["ci95"][1] * 100
             means.append(mu)
@@ -87,8 +96,24 @@ def main() -> None:
         f_vals.append(fe["mean"] * 100)
         f_lo.append((fe["mean"] - fe["ci95"][0]) * 100)
         f_hi.append((fe["ci95"][1] - fe["mean"]) * 100)
-    ax2.bar(xf - wf / 2, t_vals, width=wf, label="TRUE claims", color="#27ae60", yerr=[t_lo, t_hi], capsize=3)
-    ax2.bar(xf + wf / 2, f_vals, width=wf, label="FALSE claims", color="#c0392b", yerr=[f_lo, f_hi], capsize=3)
+    ax2.bar(
+        xf - wf / 2,
+        t_vals,
+        width=wf,
+        label="TRUE claims",
+        color="#27ae60",
+        yerr=[t_lo, t_hi],
+        capsize=3,
+    )
+    ax2.bar(
+        xf + wf / 2,
+        f_vals,
+        width=wf,
+        label="FALSE claims",
+        color="#c0392b",
+        yerr=[f_lo, f_hi],
+        capsize=3,
+    )
     ax2.axhline(50, color="gray", linestyle="--", linewidth=0.9, alpha=0.7)
     ax2.set_xticks(xf)
     ax2.set_xticklabels([MODEL_SHORT[f] for f in fams], rotation=12)
@@ -109,20 +134,56 @@ def main() -> None:
     classes = ["TRUE claims", "FALSE claims"]
     xc = np.arange(2)
     wc = 0.34
-    one_vals = [b6["class_effect_recall_H4"]["true"]["acc_ONE"]["mean"] * 100,
-                b6["class_effect_recall_H4"]["false"]["acc_ONE"]["mean"] * 100]
-    two_vals = [b6["class_effect_recall_H4"]["true"]["acc_TWO"]["mean"] * 100,
-                b6["class_effect_recall_H4"]["false"]["acc_TWO"]["mean"] * 100]
+    one_vals = [
+        b6["class_effect_recall_H4"]["true"]["acc_ONE"]["mean"] * 100,
+        b6["class_effect_recall_H4"]["false"]["acc_ONE"]["mean"] * 100,
+    ]
+    two_vals = [
+        b6["class_effect_recall_H4"]["true"]["acc_TWO"]["mean"] * 100,
+        b6["class_effect_recall_H4"]["false"]["acc_TWO"]["mean"] * 100,
+    ]
     one_err = [
-        [(b6["class_effect_recall_H4"][k]["acc_ONE"]["mean"] - b6["class_effect_recall_H4"][k]["acc_ONE"]["ci95"][0]) * 100 for k in ("true", "false")],
-        [(b6["class_effect_recall_H4"][k]["acc_ONE"]["ci95"][1] - b6["class_effect_recall_H4"][k]["acc_ONE"]["mean"]) * 100 for k in ("true", "false")],
+        [
+            (
+                b6["class_effect_recall_H4"][k]["acc_ONE"]["mean"]
+                - b6["class_effect_recall_H4"][k]["acc_ONE"]["ci95"][0]
+            )
+            * 100
+            for k in ("true", "false")
+        ],
+        [
+            (
+                b6["class_effect_recall_H4"][k]["acc_ONE"]["ci95"][1]
+                - b6["class_effect_recall_H4"][k]["acc_ONE"]["mean"]
+            )
+            * 100
+            for k in ("true", "false")
+        ],
     ]
     two_err = [
-        [(b6["class_effect_recall_H4"][k]["acc_TWO"]["mean"] - b6["class_effect_recall_H4"][k]["acc_TWO"]["ci95"][0]) * 100 for k in ("true", "false")],
-        [(b6["class_effect_recall_H4"][k]["acc_TWO"]["ci95"][1] - b6["class_effect_recall_H4"][k]["acc_TWO"]["mean"]) * 100 for k in ("true", "false")],
+        [
+            (
+                b6["class_effect_recall_H4"][k]["acc_TWO"]["mean"]
+                - b6["class_effect_recall_H4"][k]["acc_TWO"]["ci95"][0]
+            )
+            * 100
+            for k in ("true", "false")
+        ],
+        [
+            (
+                b6["class_effect_recall_H4"][k]["acc_TWO"]["ci95"][1]
+                - b6["class_effect_recall_H4"][k]["acc_TWO"]["mean"]
+            )
+            * 100
+            for k in ("true", "false")
+        ],
     ]
-    ax1.bar(xc - wc / 2, one_vals, width=wc, label="C_MIS_ONE", color="#2980b9", yerr=one_err, capsize=3)
-    ax1.bar(xc + wc / 2, two_vals, width=wc, label="C_MIS_TWO", color="#d35400", yerr=two_err, capsize=3)
+    ax1.bar(
+        xc - wc / 2, one_vals, width=wc, label="C_MIS_ONE", color="#2980b9", yerr=one_err, capsize=3
+    )
+    ax1.bar(
+        xc + wc / 2, two_vals, width=wc, label="C_MIS_TWO", color="#d35400", yerr=two_err, capsize=3
+    )
     ax1.set_xticks(xc)
     ax1.set_xticklabels(classes)
     ax1.set_ylim(0, 65)
@@ -149,7 +210,7 @@ def main() -> None:
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(labels_b, fontsize=9)
     ax2.invert_yaxis()
-    ax2.set_xlabel("Δ Brier (C_MIS_TWO − C_MIS_ONE; positive = TWO worse)")
+    ax2.set_xlabel("Δ Brier (C_MIS_TWO \N{MINUS SIGN} C_MIS_ONE; positive = TWO worse)")
     ax2.set_title("B. Per-Model & Leave-One-Model-Out H4 Brier Harm")
 
     fig.tight_layout()
