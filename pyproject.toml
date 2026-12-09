@@ -22,10 +22,11 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6",
 ]
-# Regenerate the submitted paper's figures (reports/submission/make_figures.py)
+# Regenerate the paper figures and the revised manuscript's supplemental analyses.
 paper = [
   "matplotlib>=3.8",
   "numpy>=1.26",
+  "scipy>=1.11",
 ]
 
 [project.scripts]

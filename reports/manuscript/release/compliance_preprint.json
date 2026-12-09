@@ -1,0 +1,19 @@
+{
+  "pdf": "/Users/vikramviswanath/apart_epistemics/reports/manuscript/release/mad-in-herds-preprint.pdf",
+  "total_pages": 23,
+  "declared_content_pages": 10,
+  "max_content_pages": 10,
+  "page_size": "612 x 792 pts (letter)",
+  "pdf_author": "Vikram Viswanath",
+  "require_anonymous": false,
+  "fonts": {
+    "n_fonts": 23,
+    "type3_fonts": [],
+    "unembedded_fonts": [],
+    "ok": true
+  },
+  "source_hits": {},
+  "warnings": [],
+  "failures": [],
+  "passed": true
+}

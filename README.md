@@ -1,21 +1,23 @@
-# Dialectical Counter-Anchoring and Social Herding in LLM Crowds
+# Mad in Herds: AI Assistants Amplify a Biased Crowd
 
 [![CI](https://github.com/vikramwish/apart-epistemics/actions/workflows/ci.yml/badge.svg)](https://github.com/vikramwish/apart-epistemics/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-245A7A.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2F6F4E.svg)](LICENSE)
 
-Code, data, and audit trail for **"Dialectical Counter-Anchoring Eliminates Social Herding
-That Nearly Doubles Homogeneous LLM Crowd Error"** (Vikram Viswanath), written at the
+Code, data, and audit trail for **"Mad in Herds: AI Assistants Amplify a Biased Crowd"**
+(Vikram Viswanath), developed from research at the
 [AI × Epistemics Research Sprint](https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15),
 Apart Research, November 2026.
 
-**Paper:** [`reports/submission/main.pdf`](reports/submission/main.pdf) ·
+**Revised paper:** [`reports/manuscript/main.pdf`](reports/manuscript/main.pdf) ·
+**Source and build notes:** [`reports/manuscript/`](reports/manuscript/README.md) ·
+**Original submission:** [`reports/submission/main.pdf`](reports/submission/main.pdf) ·
 **Detailed report:** [`reports/POLYPHONY_EXPERIMENT_REPORT.md`](reports/POLYPHONY_EXPERIMENT_REPORT.md) ·
 **Post-sprint replication:** [`results/polyphony-replication-2025/REPORT.md`](results/polyphony-replication-2025/REPORT.md)
 
 ---
 
-## Study
+## Original discovery study
 
 Eight LLM-assisted agents estimate 16 scientific quantities over two rounds, updating
 their `log10` belief toward their assistant's answer (`alpha = 0.4`). Five conditions vary
@@ -65,7 +67,8 @@ run on the 16 tasks, then replicated under a
 ## Repository layout
 
 ```text
-reports/submission/     Paper source (main.tex), PDF, bibliography, figure script
+reports/manuscript/     Revised discovery + replication paper, sources, fonts, figure and analysis scripts
+reports/submission/     Preserved original paper source, PDF, bibliography, figure script
 reports/                Experiment report, claim-evidence table, revision changelog, SVG figures
 results/                Recorded live runs (see results/README.md)
   polyphony-p0-p4/                  Paper's primary 16-task study + audit outputs
@@ -82,12 +85,15 @@ LITERATURE_REVIEW.md    Background literature, including the control-arm rationa
 
 ## Reproduce the paper
 
-Everything below runs offline from the committed results, with no API keys or model calls.
+Paper builds run offline from the committed results, with no API keys or model calls.
+The optional `paper-reanalyze` target requires the large local replication traces.
 
 ```bash
 make install     # .venv with the package, test tools, matplotlib + numpy (Python 3.11+)
 make reproduce   # Re-derive P0-P4 statistics, Holm families, LOTO, cross-terms (~20s)
-make paper       # Regenerate figures and build the PDF (needs latexmk)
+make paper       # Build the revised paper and figures (needs XeLaTeX + latexmk)
+make paper-original  # Rebuild the preserved original submission
+make paper-reanalyze # Recompute revised supplements (requires local replication raw logs)
 
 # Pre-registered controls analysis; matches results/polyphony-controls/preregistered_analysis.json
 .venv/bin/python scripts/analyze_controls_preregistered.py \
