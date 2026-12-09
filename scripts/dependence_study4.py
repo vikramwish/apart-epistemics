@@ -125,8 +125,7 @@ def cross_family_dependence(
         raise ValueError("No claims with decisive verdicts across all families")
 
     vecs = {
-        fam: np.array([errors_by_claim[c][fam] for c in claim_ids], dtype=float)
-        for fam in families
+        fam: np.array([errors_by_claim[c][fam] for c in claim_ids], dtype=float) for fam in families
     }
     error_rates = {fam: float(vecs[fam].mean()) for fam in families}
 
@@ -197,12 +196,10 @@ def verify_expected_anchors(report: dict[str, Any]) -> None:
     assert abs(cf["mean_phi"] - 0.2331) < 0.005, cf["mean_phi"]
     assert abs(cf["n_eff_4families"] - 2.3540) < 0.02, cf["n_eff_4families"]
     assert abs(cf["joint_failure_rate"] - 22 / 417) < 1e-6, cf["joint_failure_rate"]
-    assert abs(cf["independent_expected_joint_failure"] - 0.00917) < 0.0005, (
-        cf["independent_expected_joint_failure"]
-    )
-    assert abs(cf["p_correct_given_unanimous"] - 133 / 155) < 1e-6, (
-        cf["p_correct_given_unanimous"]
-    )
+    assert abs(cf["independent_expected_joint_failure"] - 0.00917) < 0.0005, cf[
+        "independent_expected_joint_failure"
+    ]
+    assert abs(cf["p_correct_given_unanimous"] - 133 / 155) < 1e-6, cf["p_correct_given_unanimous"]
 
 
 def main(argv: list[str] | None = None) -> int:

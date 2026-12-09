@@ -137,10 +137,14 @@ def fit_logistic_mixed_difficulty(
             k_mat[i, j] = float(k_val)
             n_mat[i, j] = float(n_val)
 
-    def _neg_log_lik(params: np.ndarray) -> float:
+    log_gh_p = np.log(_GH_P)
+    n_items = float(len(item_ids))
+    reg_weight = 1e-4
+
+    def _neg_log_lik_and_grad(params: np.ndarray) -> tuple[float, np.ndarray]:
         alphas = params[:m_count]
         betas = params[m_count : 2 * m_count]
-        log_sigma = float(np.clip(params[-1], -6.0, 2.5))
+        log_sigma = float(params[-1])
         sigma = math.exp(log_sigma)
         # eta shape: (N, M, Q) where Q = len(_GH_Z)
         eta = (
@@ -152,17 +156,41 @@ def fit_logistic_mixed_difficulty(
         log_p = -np.logaddexp(0.0, -eta)
         log_1mp = -np.logaddexp(0.0, eta)
         ll_nq = np.sum(k_mat[:, :, None] * log_p + (n_mat - k_mat)[:, :, None] * log_1mp, axis=1)
-        log_marg = special.logsumexp(ll_nq + np.log(_GH_P)[None, :], axis=1)
-        # Weak ridge to stabilize boundary/separable cells without biasing slopes
-        reg = 1e-4 * float(np.sum(betas**2) + np.sum(alphas**2))
-        return float(-np.sum(log_marg) + reg)
+        log_joint = ll_nq + log_gh_p[None, :]
+        log_marg = special.logsumexp(log_joint, axis=1)
+
+        # Posterior quadrature weights W_{n,q} and residuals r_{n,m,q} = k - n * p
+        post_w = np.exp(log_joint - log_marg[:, None])
+        prob_nmq = special.expit(eta)
+        resid_nmq = k_mat[:, :, None] - n_mat[:, :, None] * prob_nmq
+
+        # Exact gradients of mean-scaled negative log-likelihood + weak ridge
+        weighted_resid_nm = np.einsum("nq,nmq->nm", post_w, resid_nmq)
+        grad_alpha = (-np.sum(weighted_resid_nm, axis=0) + 2.0 * reg_weight * alphas) / n_items
+        grad_beta = (
+            -np.einsum("n,nm->m", z_d, weighted_resid_nm) + 2.0 * reg_weight * betas
+        ) / n_items
+        grad_log_sigma = -sigma * float(np.einsum("nq,nmq,q->", post_w, resid_nmq, _GH_Z)) / n_items
+
+        reg = reg_weight * float(np.sum(betas**2) + np.sum(alphas**2))
+        val = float((-np.sum(log_marg) + reg) / n_items)
+        grad = np.concatenate([grad_alpha, grad_beta, np.array([grad_log_sigma], dtype=float)])
+        return val, grad
 
     init = np.zeros(2 * m_count + 1, dtype=float)
     init[-1] = math.log(0.5)
-    res = optimize.minimize(_neg_log_lik, init, method="BFGS")
+    bounds = [(-15.0, 15.0)] * (2 * m_count) + [(-6.0, 2.5)]
+    res = optimize.minimize(
+        _neg_log_lik_and_grad,
+        init,
+        method="L-BFGS-B",
+        jac=True,
+        bounds=bounds,
+        options={"ftol": 1e-13, "gtol": 1e-8, "maxiter": 1000},
+    )
     alphas = res.x[:m_count]
     betas = res.x[m_count : 2 * m_count]
-    sigma = float(math.exp(np.clip(res.x[-1], -6.0, 2.5)))
+    sigma = float(math.exp(res.x[-1]))
 
     eta = (
         alphas[None, :, None]
@@ -182,6 +210,8 @@ def fit_logistic_mixed_difficulty(
 
     return {
         "converged": bool(res.success),
+        "max_grad_norm": float(np.max(np.abs(res.jac))) if res.jac is not None else None,
+        "n_iter": int(res.nit),
         "sigma_item_re": sigma,
         "alphas": {m: float(alphas[i]) for i, m in enumerate(models)},
         "betas_difficulty": {m: float(betas[i]) for i, m in enumerate(models)},
@@ -314,6 +344,8 @@ def compute_baseline_dependence(
         "pairwise_agreement": pairwise_p_correct_agree,
         "logistic_mixed_difficulty_fit": {
             "converged": glmm["converged"],
+            "max_grad_norm": glmm["max_grad_norm"],
+            "n_iter": glmm["n_iter"],
             "sigma_item_re": glmm["sigma_item_re"],
             "alphas": glmm["alphas"],
             "betas_difficulty": glmm["betas_difficulty"],

@@ -226,6 +226,41 @@ def test_excess_co_error_detects_residual_correlation_beyond_difficulty():
     r1r2_excess = dep["pairwise_excess_co_error"]["R1__R2"]["excess_co_error"]
     assert gg2_excess > r1r2_excess + 0.05
     assert dep["pairwise_phi"]["G__G2"] > 0.25
+    assert dep["logistic_mixed_difficulty_fit"]["converged"] is True
+    assert dep["logistic_mixed_difficulty_fit"]["max_grad_norm"] < 1e-6
+
+
+def test_logistic_mixed_difficulty_converges_on_large_sparse_panel():
+    rng = random.Random(123)
+    models = ("G", "R1", "R2", "R3", "R4")
+    rows = []
+    # 600 items with ~92% zero-error boundary cells (matching Phase 1 sparsity)
+    for i in range(600):
+        cid = f"sp_{i:04d}"
+        hard = i % 12 == 0
+        for m in models:
+            k_trials = 16 if m == "G" else 8
+            p_err = 0.75 if hard else 0.01
+            for s in range(k_trials):
+                wrong = rng.random() < p_err
+                rows.append(
+                    {
+                        "claim_id": cid,
+                        "family": "wdi",
+                        "stratum": "test",
+                        "split": "train",
+                        "label": "true",
+                        "model": m,
+                        "sample_idx": s,
+                        "verdict": "FALSE" if wrong else "TRUE",
+                        "p": 10.0 if wrong else 90.0,
+                    }
+                )
+    item_stats = compute_item_statistics(rows, "G", ("R1", "R2", "R3", "R4"))
+    dep = compute_baseline_dependence(rows, models, item_stats)
+    fit = dep["logistic_mixed_difficulty_fit"]
+    assert fit["converged"] is True
+    assert fit["max_grad_norm"] < 1e-6
 
 
 def test_verdict_scoring_handles_verdict_confidence_inversion():
