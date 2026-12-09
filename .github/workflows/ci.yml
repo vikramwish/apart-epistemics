@@ -26,7 +26,7 @@ jobs:
       - name: Install package and test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -e ".[dev,paper,independence]"
 
       - name: Run Ruff lint and format checks
         run: |
