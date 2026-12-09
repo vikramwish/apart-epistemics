@@ -73,7 +73,7 @@ checkout, or read a file directly with `git show branch:path`.
 | 2 · 40-task replication | `replication-2025` | `scripts/audit_replication_2025.py`, `tests/test_probe_replication_tasks.py` | `docs/PREREGISTRATION_replication_2025.md`, `results/polyphony-replication-2025/` |
 | 3 · Judge panels | `study3-judge-panels` | `src/apart_epistemics/study3/`, `scripts/analyze_study3.py`, `tests/test_study3_*.py` | `results/study3-judge-panels/REPORT.md`, `results/study3-audit/REPORT.md` |
 | 4 · Evidence and recall | `study4-audit` | `src/apart_epistemics/study4/`, `audit/study4/`, `tests/test_study4_*.py` | `configs/study4_registration.json`, `results/study4-evidence-recall/DEVIATIONS.md`, `audit/study4/REPORT.md` |
-| 5 · Consensus calibration design | `codex/study5-consensus-calibration` | `src/apart_epistemics/study5/`, `tests/test_study5_design.py` | `reports/LLM judge consensus calibration.md`, `research_notes/LLM judge consensus calibration/` |
+| 5 · Consensus calibration design | `study5-consensus-calibration` | `src/apart_epistemics/study5/`, `tests/test_study5_design.py` | `reports/LLM judge consensus calibration.md`, `research_notes/LLM judge consensus calibration/` |
 | Independence engineering | `independence-engineering` | [Analysis, gate and WSP](src/apart_epistemics/independence/), [Colab notebooks](notebooks/), `tests/test_independence_*.py`, `tests/test_phase2_gate.py`, `tests/test_wsp.py` | [Baseline](results/independence-phase1-analysis/PHASE1_BASELINE_REPORT.md), [validation gate](results/independence-phase2-gate/PHASE2_GATE_REPORT.md), [weight-space diagnostics](results/independence-wsp-rigor/WSP_RIGOR_REPORT.md), [Phase 3 draft](results/independence-a/preregistered_analysis.draft.json) |
 
 The Phase 2 command is `python scripts/evaluate_phase2_gate.py --help`. Its
@@ -85,11 +85,11 @@ Raw API logs and model tensors stay local. The historical Phase 3 draft records 
 provisional gate report and earlier versions of the gate evaluator and FWSP runner. Its
 hashes refer to that draft, while the archived validation report records a later pass.
 
-For the revised discovery and replication manuscript, use `codex/manuscript-release`
+For the revised discovery and replication manuscript, use `manuscript-release`
 (`reports/manuscript/`, `make paper-audit`). The later arXiv revision and claim audit
 are under `research/manuscript/` on `revision/arxiv-v1`. The supplied submission PDF is
 `reports/Mad_in_Herds.pdf` on `submission/ready`. Slide sources and figure provenance
-live in `research/presentations/` on `codex/study2-presentations`.
+live in `research/presentations/` on `study2-presentations`.
 
 The original discovery and replication files in this checkout are arranged as follows.
 
