@@ -53,12 +53,15 @@ def analyze(raw_path):
                 reps = range(spec["replicates"])
                 n_agents, rnd = spec["n_agents"], spec["n_rounds"]
             c, q, r, t, seat = (
-                row[key] for key in ("condition_id", "question_id", "replicate", "round_idx", "agent_id")
+                row[key]
+                for key in ("condition_id", "question_id", "replicate", "round_idx", "agent_id")
             )
             panel = idx[c][q, r, t]
             if seat in panel:
                 raise ValueError(f"Duplicate {c}/{q}/{r}/{t}/{seat}")
-            panel[seat] = {k: row[k] for k in ("agent_log10_after", "agent_log10_before", "model_slug")}
+            panel[seat] = {
+                k: row[k] for k in ("agent_log10_after", "agent_log10_before", "model_slug")
+            }
             if row["miss"]:
                 missing[c].add((q, r))
                 misses.append(dict(arm=c, task=q, replicate=r, round=t, seat=seat))
@@ -73,7 +76,9 @@ def analyze(raw_path):
         (frozen.VIRTUAL_SOCIAL, "P3", frozen.K1_SOCIAL),
         (frozen.VIRTUAL_SILENT, "P0_POLY", frozen.K1_SILENT),
     ):
-        errors[virtual], problems = frozen.virtual_panel_errors(idx, template, source, truth, rnd, n_agents)
+        errors[virtual], problems = frozen.virtual_panel_errors(
+            idx, template, source, truth, rnd, n_agents
+        )
         if problems:
             raise ValueError(problems)
         # A first-round miss in a source panel can change the telemetry of its other seats.
@@ -100,11 +105,20 @@ def analyze(raw_path):
             families[family] = rows
         results[mode] = families
     return dict(
-        scope="post hoc; exact task-level signed rank; full-precision Holm within original families",
-        common_all_arms="remove each task-replicate with any miss in any physical arm from all comparisons",
-        paired_within_contrast="remove each task-replicate with a miss in either arm or a virtual source arm from both sides",
+        scope=(
+            "post hoc; exact task-level signed rank; full-precision Holm within original families"
+        ),
+        common_all_arms=(
+            "remove each task-replicate with any miss in any physical arm from all comparisons"
+        ),
+        paired_within_contrast=(
+            "remove each task-replicate with a miss in either arm or a virtual source arm "
+            "from both sides"
+        ),
         source_sha256=digest.hexdigest(),
-        nominal_parity="all 15 arms including both virtual panels, all 40 task means, tolerance 1e-12",
+        nominal_parity=(
+            "all 15 arms including both virtual panels, all 40 task means, tolerance 1e-12"
+        ),
         misses=sorted(misses, key=lambda x: (x["task"], x["replicate"], x["round"], x["seat"])),
         common_excluded_task_replicates=sorted(all_misses),
         contrasts=results,
@@ -113,9 +127,17 @@ def analyze(raw_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("raw", nargs="?", type=Path, default=ROOT / "results/polyphony-replication-2025/numeric_runs.jsonl")
+    parser.add_argument(
+        "raw",
+        nargs="?",
+        type=Path,
+        default=ROOT / "results/polyphony-replication-2025/numeric_runs.jsonl",
+    )
     args = parser.parse_args()
     result = analyze(args.raw)
     dest = HERE / "paired_complete_cases.json"
     dest.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    print(f"Wrote {dest.name}: {len(result['misses'])} misses; {len(result['common_excluded_task_replicates'])} excluded seeds")
+    print(
+        f"Wrote {dest.name}: {len(result['misses'])} misses; "
+        f"{len(result['common_excluded_task_replicates'])} excluded seeds"
+    )
