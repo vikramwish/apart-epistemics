@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 PAYLOAD_CANDIDATES = [
@@ -238,7 +238,11 @@ def finetune_strong_student(
     torch.cuda.manual_seed_all(seed)
 
     base, tokenizer = load_model(strong_model_id, load_4bit=True)
-    base = prepare_model_for_kbit_training(base, use_gradient_checkpointing=True)
+    # Keep embed_tokens & lm_head in bfloat16 (avoids prepare_model_for_kbit_training's +3.1 GB fp32 upcast)
+    for p in base.parameters():
+        p.requires_grad = False
+    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    base.enable_input_require_grads()
     base.config.use_cache = False
     lora_cfg = LoraConfig(
         r=16,
@@ -259,11 +263,13 @@ def finetune_strong_student(
     model = get_peft_model(base, lora_cfg)
     tid, fid = verdict_token_ids(tokenizer)
 
+    import bitsandbytes as bnb
+
     rng = random.Random(seed)
     order = list(range(len(label_pool)))
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=0.01)
+    opt = bnb.optim.PagedAdamW8bit(model.parameters(), lr=1e-4, weight_decay=0.01)
     model.train()
-    bs, grad_accum = 4, 8
+    bs, grad_accum = 2, 16
     step = 0
     for ep in range(epochs):
         rng.shuffle(order)

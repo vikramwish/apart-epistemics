@@ -311,6 +311,24 @@ def paired_arm_contrast(
     return entity_clustered_paired_test(diffs_by_ent, n_draws=n_draws, seed=42)
 
 
+def _detect_primary_generator(run_jsonl: Path) -> str:
+    """Detect whether the test JSONL contains deepseek-v4-flash or deepseek-v4.1-flash-1017."""
+    counts: dict[str, int] = defaultdict(int)
+    with run_jsonl.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("miss"):
+                continue
+            m = str(r.get("model", ""))
+            if m.startswith("deepseek-"):
+                counts[m] += 1
+    if not counts:
+        return "deepseek-v4-flash"
+    return max(counts, key=lambda k: counts[k])
+
+
 def run_confirmatory_analysis(
     claims_path: Path,
     api_test_jsonl: Path,
@@ -319,13 +337,15 @@ def run_confirmatory_analysis(
     *,
     phase1_val_jsonl: Path | None = None,
     phase1_g2_jsonl: Path | None = None,
+    target_model: str | None = None,
     n_draws: int = 10000,
 ) -> dict[str, Any]:
     claims = json.loads(claims_path.read_text())
     claims_by_id = {c["claim_id"]: c for c in claims}
+    resolved_target = target_model or _detect_primary_generator(api_test_jsonl)
 
     g_test = load_generator_stats(
-        api_test_jsonl, "deepseek-v4-flash", {"test_in_family", "test_heldout"}
+        api_test_jsonl, resolved_target, {"test_in_family", "test_heldout"}
     )
     g2_test = load_generator_stats(api_test_jsonl, "glm-5.2", {"test_in_family", "test_heldout"})
     arm_preds = load_arm_predictions(phase3_dir)
@@ -471,6 +491,8 @@ def run_confirmatory_analysis(
 
     report = {
         "preregistration_commit": "9bcd739",
+        "target_model": resolved_target,
+        "api_test_jsonl": str(api_test_jsonl),
         "sesoi_pp": SESOI_PP,
         "acc_guard_pp": ACC_GUARD_PP,
         "phase2_3seed_gate": phase2_gate,
@@ -487,7 +509,7 @@ def run_confirmatory_analysis(
     lines = [
         "# Independence Engineering (Track A) — Phase 3 Confirmatory Report",
         "",
-        f"**Preregistration commit:** `9bcd739` | **Verdict:** `{interp}`",
+        f"**Preregistration commit:** `9bcd739` | **Target generator:** `{resolved_target}` | **Verdict:** `{interp}`",
         "",
         "## Primary H1 (`test_heldout`: `code_output` + `wikidata`)",
         f"- Blind-spot items (`e_G >= 0.75`): `{h1_heldout['n_blind_spots']}`",
@@ -549,6 +571,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--phase1-g2", type=Path, default=ROOT / "results/independence-phase1-g2/run.jsonl"
     )
+    parser.add_argument(
+        "--target-model",
+        type=str,
+        default=None,
+        help="Override target generator name in --api-test (auto-detects deepseek-* if omitted).",
+    )
     args = parser.parse_args()
     rep = run_confirmatory_analysis(
         args.claims,
@@ -557,5 +585,6 @@ if __name__ == "__main__":
         args.out_dir,
         phase1_val_jsonl=args.phase1_val,
         phase1_g2_jsonl=args.phase1_g2,
+        target_model=args.target_model,
     )
     print("Verdict:", rep["interpretation_map_verdict"])

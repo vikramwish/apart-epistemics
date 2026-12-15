@@ -34,7 +34,7 @@ def _load_api_key() -> str:
 
 
 def _api_json(
-    method: str, path: str, key: str, body: dict[str, Any] | None = None
+    method: str, path: str, key: str, body: dict[str, Any] | None = None, *, timeout: int = 120
 ) -> dict[str, Any]:
     url = API_BASE + path
     data = json.dumps(body).encode("utf-8") if body is not None else None
@@ -46,7 +46,7 @@ def _api_json(
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = resp.read().decode("utf-8")
             return json.loads(raw) if raw.strip() else {}
     except urllib.error.HTTPError as exc:
@@ -97,23 +97,24 @@ def upload_and_launch(sft_path: Path) -> dict[str, Any]:
     key = _load_api_key()
     raw_bytes = sft_path.read_bytes()
     sha = hashlib.sha256(raw_bytes).hexdigest()
-    dataset_name = "independence-track-b-provenance-4000"
+    dataset_name = "independence-track-b-raw-4000-v2"
 
-    # 1. Initiate presigned upload
-    init_resp = _api_json(
+    # 1. Create raw dataset (no synthetic rewriting) with explicit prompt/completion mapping
+    created = _api_json(
         "POST",
-        "/api/v1/datasets/upload/initiate",
+        "/api/v1/datasets",
         key,
-        {"name": dataset_name, "file_format": "jsonl"},
+        {
+            "source": {
+                "name": dataset_name,
+                "file_format": "jsonl",
+                "processing_mode": "raw",
+                "column_mapping": {"prompt": "prompt", "completion": "completion"},
+            }
+        },
     )
-    print("Initiate upload keys:", sorted(init_resp.keys()))
-    upload_url = (
-        init_resp.get("upload_url") or init_resp.get("presigned_url") or init_resp.get("url")
-    )
-    s3_key = init_resp.get("s3_key") or init_resp.get("key")
-    dataset_id = init_resp.get("dataset_id") or init_resp.get("id")
-    if not upload_url:
-        raise RuntimeError(f"No upload_url in initiate response: {init_resp}")
+    dataset_id = created["dataset_id"]
+    upload_url = created["upload_instructions"]["url"]
 
     # 2. PUT bytes to presigned URL
     put_req = urllib.request.Request(
@@ -122,31 +123,16 @@ def upload_and_launch(sft_path: Path) -> dict[str, Any]:
         headers={"Content-Type": "application/octet-stream"},
         method="PUT",
     )
-    with urllib.request.urlopen(put_req, timeout=60) as put_resp:
+    with urllib.request.urlopen(put_req, timeout=120) as put_resp:
         print(f"S3 PUT status: {put_resp.status}")
 
     # 3. Complete upload
-    if dataset_id:
-        comp_resp = _api_json(
-            "POST",
-            f"/api/v1/datasets/{dataset_id}/upload/complete",
-            key,
-            {"file_size_bytes": len(raw_bytes), "sha256": sha},
-        )
-    else:
-        comp_resp = _api_json(
-            "POST",
-            "/api/v1/datasets/upload/complete",
-            key,
-            {
-                "s3_key": s3_key,
-                "name": dataset_name,
-                "file_format": "jsonl",
-                "file_size_bytes": len(raw_bytes),
-                "sha256": sha,
-            },
-        )
-        dataset_id = comp_resp.get("dataset_id") or comp_resp.get("id")
+    comp_resp = _api_json(
+        "POST",
+        f"/api/v1/datasets/{dataset_id}/upload/complete",
+        key,
+        {"file_size_bytes": len(raw_bytes), "sha256": sha},
+    )
     print("Upload complete:", comp_resp)
 
     # 4. Wait for dataset ingestion to succeed
@@ -166,7 +152,6 @@ def upload_and_launch(sft_path: Path) -> dict[str, Any]:
         "model": "Qwen/Qwen3.5-9B",
         "training_method": "instruction",
         "data_format": "instruction",
-        "column_mapping": {"prompt": "prompt", "completion": "completion"},
         "max_iterations": 1,
         "hyperparams": {
             "training_type": "lora",
@@ -176,15 +161,18 @@ def upload_and_launch(sft_path: Path) -> dict[str, Any]:
             "n_epochs": 2,
             "learning_rate": 1e-4,
         },
-        "idempotency_key": f"trackb-qwen35-9b-{sha[:12]}",
+        "idempotency_key": f"trackb-qwen35-9b-raw-{sha[:12]}",
     }
-    run_resp = _api_json("POST", "/api/v1/autoscientist", key, run_payload)
+    run_resp = _api_json("POST", "/api/v1/autoscientist", key, run_payload, timeout=120)
     print("Launched Adaption AutoScientist run:", json.dumps(run_resp, indent=2))
     out_meta = {
         "dataset_id": dataset_id,
         "dataset_name": dataset_name,
-        "upload_complete": comp_resp,
-        "autoscientist_run": run_resp,
+        "autoscientist_run_id": run_resp.get("id") or run_resp.get("run_id"),
+        "model": "Qwen/Qwen3.5-9B",
+        "status_at_launch": run_resp.get("status"),
+        "created_at": run_resp.get("created_at"),
+        "preregistration_commit": "5a64f7c",
     }
     (OUT_DIR / "adaption_run.json").write_text(json.dumps(out_meta, indent=2) + "\n")
     return out_meta
