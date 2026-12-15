@@ -13,7 +13,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 API_BASE = "https://api.prod.adaptionlabs.ai"
-DATASET_ID = "35b17af3-aa87-4b74-85b4-f9b1083ad064"
+DATASET_ID_4K = "35b17af3-aa87-4b74-85b4-f9b1083ad064"
+DATASET_ID_10K = "5ea0cc57-d9e5-4b4f-997c-5d22d274c1aa"
+SMALL_MODELS = {"Qwen/Qwen3.5-9B", "Qwen/Qwen3.5-4B", "Qwen/Qwen3.5-2B", "google/gemma-3-4b-pt"}
 OUT_PATH = ROOT / "results/independence-b/adaption_sweep_runs.json"
 
 SWEEP_MODELS: list[str] = [
@@ -78,12 +80,12 @@ def _slug(model_id: str) -> str:
 
 def main() -> None:
     key = _load_key()
-    # Fetch existing runs so we never double-launch a model on DATASET_ID
+    # Fetch existing runs so we never double-launch a model on either Track B dataset
     code, existing_resp = _api("GET", "/api/v1/autoscientist", key, timeout=30)
     existing_by_model: dict[str, dict[str, Any]] = {}
     if code == 200:
         for r in existing_resp.get("runs", []):
-            if r.get("dataset_id") == DATASET_ID:
+            if r.get("dataset_id") in (DATASET_ID_4K, DATASET_ID_10K):
                 existing_by_model[r["model"]] = r
 
     records: list[dict[str, Any]] = []
@@ -92,6 +94,7 @@ def main() -> None:
         records.append(
             {
                 "model": "Qwen/Qwen3.5-9B",
+                "dataset_id": r0.get("dataset_id"),
                 "run_id": r0.get("id"),
                 "status": r0.get("status"),
                 "http_code": 200,
@@ -100,6 +103,7 @@ def main() -> None:
         )
 
     for model_id in SWEEP_MODELS:
+        ds_id = DATASET_ID_4K if model_id in SMALL_MODELS else DATASET_ID_10K
         if model_id in existing_by_model:
             r = existing_by_model[model_id]
             print(
@@ -108,6 +112,7 @@ def main() -> None:
             records.append(
                 {
                     "model": model_id,
+                    "dataset_id": r.get("dataset_id"),
                     "run_id": r.get("id"),
                     "status": r.get("status"),
                     "http_code": 200,
@@ -117,7 +122,7 @@ def main() -> None:
             continue
 
         payload = {
-            "dataset_id": DATASET_ID,
+            "dataset_id": ds_id,
             "model": model_id,
             "training_method": "instruction",
             "data_format": "instruction",
@@ -130,9 +135,9 @@ def main() -> None:
                 "n_epochs": 2,
                 "learning_rate": 1e-4,
             },
-            "idempotency_key": f"trackb-raw-{_slug(model_id)}-v1",
+            "idempotency_key": f"trackb-raw-{_slug(model_id)}-v2",
         }
-        print(f"[LAUNCH] {model_id} ...", flush=True)
+        print(f"[LAUNCH] {model_id} (dataset={ds_id[:8]}) ...", flush=True)
         t0 = time.time()
         status_code, resp = _api("POST", "/api/v1/autoscientist", key, payload, timeout=90)
         elapsed = round(time.time() - t0, 1)
@@ -145,6 +150,7 @@ def main() -> None:
             records.append(
                 {
                     "model": model_id,
+                    "dataset_id": ds_id,
                     "run_id": run_id,
                     "status": resp.get("status"),
                     "http_code": status_code,
@@ -156,6 +162,7 @@ def main() -> None:
             records.append(
                 {
                     "model": model_id,
+                    "dataset_id": ds_id,
                     "run_id": run_id,
                     "status": "error",
                     "http_code": status_code,
@@ -179,11 +186,21 @@ def main() -> None:
         # Save progress after every model
         OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUT_PATH.write_text(
-            json.dumps({"dataset_id": DATASET_ID, "runs": records}, indent=2) + "\n"
+            json.dumps(
+                {"dataset_id_4k": DATASET_ID_4K, "dataset_id_10k": DATASET_ID_10K, "runs": records},
+                indent=2,
+            )
+            + "\n"
         )
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps({"dataset_id": DATASET_ID, "runs": records}, indent=2) + "\n")
+    OUT_PATH.write_text(
+        json.dumps(
+            {"dataset_id_4k": DATASET_ID_4K, "dataset_id_10k": DATASET_ID_10K, "runs": records},
+            indent=2,
+        )
+        + "\n"
+    )
     print(f"Saved sweep manifest -> {OUT_PATH}", flush=True)
 
 

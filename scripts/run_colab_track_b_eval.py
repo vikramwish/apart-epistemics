@@ -11,7 +11,12 @@ from pathlib import Path
 
 import torch
 from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import (
+    AutoConfig,
+    AutoModelForCausalLM,
+    AutoModelForImageTextToText,
+    AutoTokenizer,
+)
 
 PAYLOAD_PATH = Path("/content/track_b_eval_payload.json.gz")
 ADAPTER_ARCHIVE_CANDIDATES = [
@@ -60,7 +65,7 @@ def verdict_token_ids(tokenizer) -> tuple[int, int]:
     return int(t_ids[0]), int(f_ids[0])
 
 
-def score_prompts(model, tokenizer, prompts: list[str], batch_size: int = 16) -> list[float]:
+def score_prompts(model, tokenizer, prompts: list[str], batch_size: int = 8) -> list[float]:
     model.eval()
     tid, fid = verdict_token_ids(tokenizer)
     formatted = [format_prompt(tokenizer, p) for p in prompts]
@@ -91,14 +96,21 @@ def main() -> None:
     adapter_dir = resolve_adapter_dir()
     print(f"Loading base model {model_id} and adapter from {adapter_dir}", flush=True)
 
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
+    tokenizer = AutoTokenizer.from_pretrained(str(adapter_dir))
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
 
-    base_model = AutoModelForCausalLM.from_pretrained(
-        model_id, torch_dtype=torch.bfloat16, device_map="auto"
-    )
+    cfg = AutoConfig.from_pretrained(model_id)
+    archs = getattr(cfg, "architectures", None) or []
+    if any("ConditionalGeneration" in a for a in archs):
+        base_model = AutoModelForImageTextToText.from_pretrained(
+            model_id, torch_dtype=torch.bfloat16, device_map="auto"
+        )
+    else:
+        base_model = AutoModelForCausalLM.from_pretrained(
+            model_id, torch_dtype=torch.bfloat16, device_map="auto"
+        )
 
     sections = {
         "test_worlds": [x["prompt"] for x in payload["test_worlds"]],
