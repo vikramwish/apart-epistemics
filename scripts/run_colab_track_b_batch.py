@@ -84,10 +84,16 @@ def main() -> None:
         if load_4bit:
             cmd.append("--load-4bit")
         print(f"\n=== Evaluating Track B: {slug} ({hf_id}, 4bit={load_4bit}) ===", flush=True)
-        proc = subprocess.run(cmd, check=False)
-        ok = proc.returncode == 0 and out_path.exists()
-        print(f"=== Result {slug}: ok={ok} (rc={proc.returncode}) ===", flush=True)
-        summary.append({"slug": slug, "model_id": hf_id, "ok": ok, "rc": proc.returncode})
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1
+        )
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+        rc = proc.wait()
+        ok = rc == 0 and out_path.exists()
+        print(f"=== Result {slug}: ok={ok} (rc={rc}) ===", flush=True)
+        summary.append({"slug": slug, "model_id": hf_id, "ok": ok, "rc": rc})
         gc.collect()
 
     (OUT_DIR / "batch_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
