@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
+import shutil
 import tarfile
 import time
 import zipfile
@@ -16,6 +18,7 @@ from transformers import (
     AutoModelForCausalLM,
     AutoModelForImageTextToText,
     AutoTokenizer,
+    BitsAndBytesConfig,
 )
 
 PAYLOAD_PATH = Path("/content/track_b_eval_payload.json.gz")
@@ -27,9 +30,12 @@ ADAPTER_ARCHIVE_CANDIDATES = [
 OUT_PATH = Path("/content/track_b_eval_outputs.json.gz")
 
 
-def resolve_adapter_dir() -> Path:
+def resolve_adapter_dir(adapter_path: Path | None = None) -> Path:
     extract_root = Path("/content/track_b_adapter_extracted")
-    for cand in ADAPTER_ARCHIVE_CANDIDATES:
+    if extract_root.exists():
+        shutil.rmtree(extract_root)
+    candidates = [adapter_path] if adapter_path is not None else ADAPTER_ARCHIVE_CANDIDATES
+    for cand in candidates:
         if not cand.exists():
             continue
         if cand.is_dir():
@@ -88,29 +94,48 @@ def score_prompts(model, tokenizer, prompts: list[str], batch_size: int = 8) -> 
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--payload", type=Path, default=PAYLOAD_PATH)
+    parser.add_argument("--model-id", type=str, default=None)
+    parser.add_argument("--adapter", type=Path, default=None)
+    parser.add_argument("--out", type=Path, default=OUT_PATH)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--load-4bit", action="store_true")
+    args = parser.parse_args()
+
     print(f"CUDA: {torch.cuda.get_device_name(0)}", flush=True)
-    with gzip.open(PAYLOAD_PATH, "rt", encoding="utf-8") as gz:
+    with gzip.open(args.payload, "rt", encoding="utf-8") as gz:
         payload = json.load(gz)
 
-    model_id = payload["model_id"]
-    adapter_dir = resolve_adapter_dir()
-    print(f"Loading base model {model_id} and adapter from {adapter_dir}", flush=True)
+    model_id = args.model_id or payload["model_id"]
+    adapter_dir = resolve_adapter_dir(args.adapter)
+    print(
+        f"Loading base model {model_id} (4bit={args.load_4bit}) and adapter from {adapter_dir}",
+        flush=True,
+    )
 
     tokenizer = AutoTokenizer.from_pretrained(str(adapter_dir))
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
 
+    load_kwargs: dict = {"device_map": "auto"}
+    if args.load_4bit:
+        load_kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.bfloat16,
+        )
+    else:
+        load_kwargs["torch_dtype"] = torch.bfloat16
+
     cfg = AutoConfig.from_pretrained(model_id)
     archs = getattr(cfg, "architectures", None) or []
     if any("ConditionalGeneration" in a for a in archs):
-        base_model = AutoModelForImageTextToText.from_pretrained(
-            model_id, torch_dtype=torch.bfloat16, device_map="auto"
-        )
+        base_model = AutoModelForImageTextToText.from_pretrained(model_id, **load_kwargs)
     else:
-        base_model = AutoModelForCausalLM.from_pretrained(
-            model_id, torch_dtype=torch.bfloat16, device_map="auto"
-        )
+        base_model = AutoModelForCausalLM.from_pretrained(model_id, **load_kwargs)
 
     sections = {
         "test_worlds": [x["prompt"] for x in payload["test_worlds"]],
@@ -122,17 +147,22 @@ def main() -> None:
     print("=== Scoring BASE model ===", flush=True)
     for sec, prompts in sections.items():
         print(f"[base] {sec} (n={len(prompts)})", flush=True)
-        results["base"][sec] = score_prompts(base_model, tokenizer, prompts)
+        results["base"][sec] = score_prompts(
+            base_model, tokenizer, prompts, batch_size=args.batch_size
+        )
 
     print("=== Attaching Track B LoRA adapter ===", flush=True)
     tuned_model = PeftModel.from_pretrained(base_model, str(adapter_dir))
     for sec, prompts in sections.items():
         print(f"[track_b] {sec} (n={len(prompts)})", flush=True)
-        results["track_b"][sec] = score_prompts(tuned_model, tokenizer, prompts)
+        results["track_b"][sec] = score_prompts(
+            tuned_model, tokenizer, prompts, batch_size=args.batch_size
+        )
 
-    with gzip.open(OUT_PATH, "wt", encoding="utf-8") as gz:
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(args.out, "wt", encoding="utf-8") as gz:
         json.dump({"model_id": model_id, "scores": results}, gz)
-    print(f"Saved Track B evaluation outputs -> {OUT_PATH}", flush=True)
+    print(f"Saved Track B evaluation outputs -> {args.out}", flush=True)
 
 
 if __name__ == "__main__":
