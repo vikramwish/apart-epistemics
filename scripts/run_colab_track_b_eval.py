@@ -142,6 +142,9 @@ def main() -> None:
         "study4_recall": [x["prompt"] for x in payload["study4_recall"]],
         "copy_probes": [x["prompt"] for x in payload["copy_probes"]],
     }
+    for opt_sec in ("metales_probes", "echo_probes", "bridge_items"):
+        if opt_sec in payload:
+            sections[opt_sec] = [x["prompt"] for x in payload[opt_sec]]
 
     results: dict[str, dict[str, list[float]]] = {"base": {}, "track_b": {}}
     print("=== Scoring BASE model ===", flush=True)
