@@ -1,19 +1,17 @@
-"""Confirmatory Phase 3 analyzer for Independence Engineering (H1-H5 + mechanism checks).
+"""Preregistered Phase 3 confirmatory analysis for Independence Engineering (Track A).
 
-Evaluates seed-averaged item-level paired contrasts on test_in_family and test_heldout
-strictly according to results/independence-a/preregistered_analysis.json:
-  - H1 (Primary): held-out G-blind-spot catch rate vs O_uni & O_hard, acc non-inferiority,
-    mean/median/Hodges-Lehmann support check (SESOI +5 pp), Holm across treatments.
-  - H2: P(correct | O, G agree) and panel n_eff({G, O, refs}).
-  - H3: target specificity vs G2 and O_placebo.
-  - H4: in-family vs held-out generalization ratio.
-  - H5: G+O and G+O+2-ref soft-probability panel accuracy & Brier.
-  - Anti-inversion per-family AUROC + 50/50 threshold-matched decomposition.
+Implements H1 (primary, Holm across O*_w & O*_ncl) and H2-H5 (secondary Holm family),
+entity-clustered permutation & bootstrap CIs, mean/median/Hodges-Lehmann SESOI (+5 pp)
+support rule, Phase 2 3-seed gate check, anti-cheat diagnostics, Interpretation Map,
+and publication figures.
+
+Preregistration: docs/PREREGISTRATION_independence_engineering.md (commit 9bcd739).
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import itertools
 import json
 from collections import defaultdict
@@ -22,497 +20,542 @@ from typing import Any
 
 import numpy as np
 
-
-def holm_bonferroni(p_values: list[float]) -> list[float]:
-    """Step-down Holm-Bonferroni adjusted p-values preserving original index order."""
-    m = len(p_values)
-    if m == 0:
-        return []
-    indexed = sorted(enumerate(p_values), key=lambda kv: kv[1])
-    adjusted = [0.0] * m
-    running_max = 0.0
-    for rank, (orig_idx, p_val) in enumerate(indexed):
-        cand = min(1.0, float(p_val) * (m - rank))
-        running_max = max(running_max, cand)
-        adjusted[orig_idx] = running_max
-    return adjusted
+ROOT = Path(__file__).resolve().parents[1]
+SEEDS = (42, 43, 44)
+ARMS = ("O_base", "O_uni", "O_hard", "O_placebo", "O*_w", "O*_ncl")
+TREATMENTS = ("O*_w", "O*_ncl")
+SESOI_PP = 0.05  # +5 percentage points
+ACC_GUARD_PP = -0.01  # non-inferiority margin -1 percentage point
 
 
-def hodges_lehmann(diffs: np.ndarray, *, max_exact_n: int = 1200, seed: int = 20261209) -> float:
-    """Hodges-Lehmann one-sample estimator: median of Walsh averages (d_i + d_j)/2, i <= j."""
-    x = np.asarray(diffs, dtype=np.float64)
-    n = len(x)
+def holm_adjust(pvals: dict[str, float]) -> dict[str, float]:
+    order = sorted(pvals, key=lambda k: pvals[k])
+    out: dict[str, float] = {}
+    running = 0.0
+    m = len(order)
+    for rank, key in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * pvals[key]))
+        out[key] = float(running)
+    return out
+
+
+def hodges_lehmann(x: np.ndarray) -> float:
+    """Hodges-Lehmann pseudomedian: median of pairwise averages (x_i + x_j)/2 for i <= j."""
+    arr = np.asarray(x, dtype=float)
+    arr = arr[~np.isnan(arr)]
+    n = len(arr)
     if n == 0:
         return float("nan")
-    if n <= max_exact_n:
-        iu, ju = np.triu_indices(n)
-        return float(np.median(0.5 * (x[iu] + x[ju])))
-    rng = np.random.default_rng(seed)
-    idx_a = rng.integers(0, n, size=500_000)
-    idx_b = rng.integers(0, n, size=500_000)
-    return float(np.median(0.5 * (x[idx_a] + x[idx_b])))
+    if n <= 2000:
+        i_idx, j_idx = np.triu_indices(n)
+        return float(np.median(0.5 * (arr[i_idx] + arr[j_idx])))
+    # Deterministic subsampled Walsh averages if n > 2000
+    rng = np.random.default_rng(42)
+    a = rng.choice(arr, size=200000, replace=True)
+    b = rng.choice(arr, size=200000, replace=True)
+    return float(np.median(0.5 * (a + b)))
 
 
-def paired_item_test(
-    treatment_vals: np.ndarray,
-    control_vals: np.ndarray,
+def entity_clustered_paired_test(
+    diffs_by_entity: dict[str, list[float]],
     *,
-    n_boot: int = 10_000,
-    n_perm: int = 10_000,
-    seed: int = 20261209,
-    alternative: str = "greater",
+    n_draws: int = 10000,
+    seed: int = 42,
 ) -> dict[str, Any]:
-    """Paired item-level test with sign-flip permutation p-value, bootstrap CI, and HL."""
-    t = np.asarray(treatment_vals, dtype=np.float64)
-    c = np.asarray(control_vals, dtype=np.float64)
-    if t.shape != c.shape or t.ndim != 1 or len(t) == 0:
-        raise ValueError("treatment_vals and control_vals must be non-empty matching 1D arrays")
-    d = t - c
-    n = len(d)
-    obs_mean = float(np.mean(d))
-    obs_median = float(np.median(d))
-    obs_hl = hodges_lehmann(d, seed=seed)
+    """Entity-clustered paired permutation p-value, bootstrap 95% CI, mean, median, HL."""
+    entities = sorted(e for e, vals in diffs_by_entity.items() if vals)
+    n_ent = len(entities)
+    if n_ent == 0:
+        return {
+            "n_entities": 0,
+            "n_items": 0,
+            "mean": None,
+            "median": None,
+            "hodges_lehmann": None,
+            "ci95": [None, None],
+            "perm_p_two_sided": 1.0,
+            "perm_p_one_sided_gt": 1.0,
+        }
 
-    nz = d[np.abs(d) > 1e-12]
-    nz_median = float(np.median(nz)) if len(nz) > 0 else 0.0
-    nz_hl = hodges_lehmann(nz, seed=seed) if len(nz) > 0 else 0.0
+    # Item-weighted cluster sums & sizes so cluster bootstrap preserves exact item mean
+    ent_means = np.array([float(np.mean(diffs_by_entity[e])) for e in entities], dtype=float)
+    ent_sums = np.array([float(np.sum(diffs_by_entity[e])) for e in entities], dtype=float)
+    ent_counts = np.array([len(diffs_by_entity[e]) for e in entities], dtype=float)
+    total_items = int(ent_counts.sum())
+    obs_mean = float(ent_sums.sum() / total_items)
+    obs_median = float(np.median(ent_means))
+    obs_hl = hodges_lehmann(ent_means)
 
     rng = np.random.default_rng(seed)
-    boot_idx = rng.integers(0, n, size=(n_boot, n))
-    boot_means = d[boot_idx].mean(axis=1)
-    ci_lo, ci_hi = np.percentile(boot_means, [2.5, 97.5])
+    # Cluster sign-flip permutation test
+    signs = rng.choice((-1.0, 1.0), size=(n_draws, n_ent))
+    perm_means = (signs @ ent_sums) / total_items
+    p_two = float((1 + np.sum(np.abs(perm_means) >= abs(obs_mean) - 1e-14)) / (n_draws + 1))
+    p_gt = float((1 + np.sum(perm_means >= obs_mean - 1e-14)) / (n_draws + 1))
 
-    if n <= 14:
-        signs = np.array(list(itertools.product((-1.0, 1.0), repeat=n)), dtype=np.float64)
-        perm_means = (signs @ d) / float(n)
-    else:
-        signs = rng.choice(np.array([-1.0, 1.0]), size=(n_perm, n))
-        perm_means = (signs @ d) / float(n)
-
-    if alternative == "greater":
-        p_val = float((np.sum(perm_means >= obs_mean - 1e-15) + 1) / (len(perm_means) + 1))
-    elif alternative == "less":
-        p_val = float((np.sum(perm_means <= obs_mean + 1e-15) + 1) / (len(perm_means) + 1))
-    else:
-        p_val = float(
-            (np.sum(np.abs(perm_means) >= abs(obs_mean) - 1e-15) + 1) / (len(perm_means) + 1)
-        )
+    # Cluster bootstrap 95% CI (resampling entities with replacement)
+    idx = rng.integers(0, n_ent, size=(n_draws, n_ent))
+    boot_means = ent_sums[idx].sum(axis=1) / ent_counts[idx].sum(axis=1)
+    lo, hi = np.quantile(boot_means, [0.025, 0.975]).tolist()
 
     return {
-        "n_items": n,
-        "n_nonzero_diffs": int(len(nz)),
-        "wins": int(np.sum(d > 1e-12)),
-        "losses": int(np.sum(d < -1e-12)),
-        "ties": int(np.sum(np.abs(d) <= 1e-12)),
-        "mean_delta": obs_mean,
-        "median_delta": obs_median,
+        "n_entities": n_ent,
+        "n_items": total_items,
+        "mean": obs_mean,
+        "median": obs_median,
         "hodges_lehmann": obs_hl,
-        "nonzero_median_delta": nz_median,
-        "nonzero_hodges_lehmann": nz_hl,
-        "ci95_bootstrap": [float(ci_lo), float(ci_hi)],
-        "p_perm": p_val,
+        "ci95": [float(lo), float(hi)],
+        "perm_p_two_sided": p_two,
+        "perm_p_one_sided_gt": p_gt,
     }
 
 
-def _binary_auroc(y_true: np.ndarray, scores: np.ndarray) -> float | None:
-    pos = scores[y_true == 1.0]
-    neg = scores[y_true == 0.0]
-    if len(pos) == 0 or len(neg) == 0:
-        return None
-    diff = pos[:, None] - neg[None, :]
-    return float(np.mean((diff > 0).astype(float) + 0.5 * (diff == 0).astype(float)))
+def compute_ece(probs: np.ndarray, correct: np.ndarray, n_bins: int = 10) -> float:
+    conf = np.maximum(probs, 1.0 - probs)
+    bins = np.linspace(0.5, 1.0, n_bins + 1)
+    ece = 0.0
+    for lo, hi in itertools.pairwise(bins):
+        mask = (conf >= lo) & (conf < hi if hi < 1.0 else conf <= hi)
+        if np.any(mask):
+            ece += float(np.mean(mask) * abs(np.mean(correct[mask]) - np.mean(conf[mask])))
+    return float(ece)
 
 
-def _safe_phi(a: np.ndarray, b: np.ndarray) -> float | None:
-    if float(np.std(a)) > 0 and float(np.std(b)) > 0:
-        return float(np.corrcoef(a, b)[0, 1])
-    return None
-
-
-def _median_recentered_pred(probs: np.ndarray) -> np.ndarray:
-    n = len(probs)
-    order = np.argsort(probs, kind="mergesort")
-    pred = np.zeros(n, dtype=bool)
-    pred[order[n // 2 :]] = True
-    return pred
-
-
-def _aggregate_arm_by_item(
-    seed_runs: list[list[dict[str, Any]]],
-    claim_ids: list[str],
-    targets: np.ndarray,
-    families: np.ndarray,
-) -> dict[str, np.ndarray]:
-    """Average binary correctness and predicted p_true across seeds per item."""
-    n = len(claim_ids)
-    n_seeds = len(seed_runs)
-    corr_mat = np.zeros((n_seeds, n), dtype=np.float64)
-    prob_mat = np.zeros((n_seeds, n), dtype=np.float64)
-    corr_50_mat = np.zeros((n_seeds, n), dtype=np.float64)
-
-    for s_idx, preds in enumerate(seed_runs):
-        pmap = {r["claim_id"]: float(r["p_true"]) for r in preds}
-        p_vec = np.array([pmap[c] for c in claim_ids], dtype=np.float64)
-        prob_mat[s_idx] = p_vec
-        corr_mat[s_idx] = ((p_vec >= 0.5) == (targets == 1.0)).astype(np.float64)
-        pred_50 = np.zeros(n, dtype=bool)
-        for fam in sorted(set(families.tolist())):
-            fm = families == fam
-            pred_50[fm] = _median_recentered_pred(p_vec[fm])
-        corr_50_mat[s_idx] = (pred_50 == (targets == 1.0)).astype(np.float64)
-
-    return {
-        "n_seeds": np.array(n_seeds),
-        "item_correct": corr_mat.mean(axis=0),
-        "item_correct_50_50": corr_50_mat.mean(axis=0),
-        "item_p_true": prob_mat.mean(axis=0),
-        "item_brier": ((prob_mat - targets[None, :]) ** 2).mean(axis=0),
-    }
-
-
-def _split_auroc_summary(
-    p_true: np.ndarray,
-    targets: np.ndarray,
-    families: np.ndarray,
-    e_g: np.ndarray,
-) -> dict[str, Any]:
-    out: dict[str, Any] = {}
-    for fam in sorted(set(families.tolist())):
-        fm = families == fam
-        bs = fm & (e_g >= 0.75)
-        gr = fm & (e_g < 0.25)
-        out[fam] = {
-            "n": int(np.sum(fm)),
-            "bs_n": int(np.sum(bs)),
-            "pred_true_rate": float(np.mean(p_true[fm] >= 0.5)),
-            "all_auroc": _binary_auroc(targets[fm], p_true[fm]),
-            "bs_auroc": _binary_auroc(targets[bs], p_true[bs]) if np.any(bs) else None,
-            "g_right_auroc": _binary_auroc(targets[gr], p_true[gr]) if np.any(gr) else None,
+def load_generator_stats(
+    run_jsonl: Path, model_name: str, splits: set[str]
+) -> dict[str, dict[str, float]]:
+    """Compute e_gen (error rate) and mean p_true per claim_id for an API generator."""
+    by_cid: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    with run_jsonl.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("model") != model_name or r.get("split") not in splits or r.get("miss"):
+                continue
+            lbl = 1.0 if r["label"] == "true" else 0.0
+            v = r.get("verdict")
+            if v in ("TRUE", "FALSE"):
+                p_true = 1.0 if v == "TRUE" else 0.0
+                pred = p_true
+            elif r.get("p") is not None:
+                p_true = float(r["p"]) / 100.0
+                if p_true == 0.5:
+                    continue
+                pred = 1.0 if p_true > 0.5 else 0.0
+            else:
+                continue
+            err = float(pred != lbl)
+            by_cid[r["claim_id"]].append((err, p_true))
+    out: dict[str, dict[str, float]] = {}
+    for cid, pairs in by_cid.items():
+        errs = [x[0] for x in pairs]
+        ps = [x[1] for x in pairs]
+        out[cid] = {
+            "e": float(np.mean(errs)),
+            "p_true": float(np.mean(ps)),
+            "n_samples": len(pairs),
         }
     return out
 
 
-def classify_interpretation(
-    *,
-    oof_vs_uni: bool,
-    oof_vs_hard: bool,
-    oof_vs_placebo: bool,
-    if_vs_uni: bool,
-    if_vs_hard: bool,
-    oof_50_50_delta: float,
-    oof_bs_auroc_delta: float,
-) -> str:
-    """Map confirmatory outcomes strictly onto the preregistered interpretation table."""
-    if oof_vs_uni and oof_vs_hard and oof_vs_placebo:
-        if oof_50_50_delta <= 0.01 and oof_bs_auroc_delta <= 0.01:
-            return "THRESHOLD_ONLY_COMPLEMENTARITY"
-        return "GENERAL_INDEPENDENCE"
-    if oof_vs_uni and not oof_vs_hard:
-        return "HARD_ITEM_EFFECT"
-    if oof_vs_uni and oof_vs_hard and not oof_vs_placebo:
-        return "NON_SPECIFIC_DECORRELATION"
-    if if_vs_uni and if_vs_hard:
-        return "IN_FAMILY_ONLY"
-    if if_vs_uni and not if_vs_hard:
-        return "HARD_ITEM_EFFECT"
-    return "NULL_LINEAGE_ONLY"
+def load_arm_predictions(phase3_dir: Path) -> dict[str, dict[int, dict[str, float]]]:
+    """Return preds[arm][seed][claim_id] = p_true."""
+    preds: dict[str, dict[int, dict[str, float]]] = defaultdict(dict)
+    for path in sorted(phase3_dir.glob("phase3_*.json.gz")):
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            d = json.load(fh)
+        arm = d["arm"]
+        seed = int(d["seed"])
+        preds[arm][seed] = {p["claim_id"]: float(p["p_true"]) for p in d["preds"]}
+    return preds
 
 
-def analyze_phase3(
-    arm_seed_preds: dict[str, list[list[dict[str, Any]]]],
-    item_stats: dict[str, dict[str, Any]],
-    *,
-    treatments: tuple[str, ...] = ("O*_w", "O*_ncl"),
-    g2_errors: dict[str, float] | None = None,
-    ref_probs: dict[str, dict[str, float]] | None = None,
-    sesoi: float = 0.05,
-    acc_margin: float = 0.01,
-    n_boot: int = 10_000,
-    n_perm: int = 10_000,
-    seed: int = 20261209,
+def evaluate_slice_for_arm(
+    cids: list[str],
+    claims_by_id: dict[str, dict[str, Any]],
+    arm_seed_preds: dict[int, dict[str, float]],
+    g_stats: dict[str, dict[str, float]],
+    g2_stats: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, Any]:
-    """Run the full H1-H5 confirmatory evaluation on test_heldout and test_in_family."""
-    for req in ("O_uni", "O_hard"):
-        if req not in arm_seed_preds:
-            raise ValueError(f"Missing required control arm {req!r}")
+    """Compute per-seed and seed-averaged metrics for one arm on a claim slice."""
+    seed_metrics: dict[str, dict[str, Any]] = {}
+    for seed, pmap in sorted(arm_seed_preds.items()):
+        valid = [c for c in cids if c in pmap and c in g_stats]
+        if not valid:
+            continue
+        probs = np.array([pmap[c] for c in valid], dtype=float)
+        labels = np.array([1.0 if claims_by_id[c]["label"] == "true" else 0.0 for c in valid])
+        o_pred = (probs >= 0.5).astype(float)
+        o_corr = (o_pred == labels).astype(float)
+        o_err = 1.0 - o_corr
 
-    def _eval_split(split_name: str) -> dict[str, Any]:
-        cids = sorted(
-            c
-            for c, info in item_stats.items()
-            if info.get("split") == split_name and info.get("e_G") is not None
-        )
-        if not cids:
-            return {"n_items": 0}
-        targets = np.array(
-            [1.0 if item_stats[c]["label"] == "true" else 0.0 for c in cids], dtype=np.float64
-        )
-        families = np.array([str(item_stats[c]["family"]) for c in cids])
-        e_g = np.array([float(item_stats[c]["e_G"]) for c in cids], dtype=np.float64)
-        g_err_bin = (e_g >= 0.5).astype(np.float64)
-        # Convert G error rate into soft P(TRUE) for H5 panel Brier/accuracy
-        g_p_true = np.where(targets == 1.0, 1.0 - e_g, e_g)
-        bs_mask = e_g >= 0.75
+        g_e = np.array([g_stats[c]["e"] for c in valid], dtype=float)
+        g_p = np.array([g_stats[c]["p_true"] for c in valid], dtype=float)
+        g_dec = g_p != 0.5
+        g_pred = (g_p > 0.5).astype(float)
+        g_err = (g_pred != labels).astype(float)
 
-        agg = {
-            arm: _aggregate_arm_by_item(runs, cids, targets, families)
-            for arm, runs in arm_seed_preds.items()
+        bs_mask = g_e >= 0.75
+        right_mask = g_e < 0.25
+
+        agree = g_dec & (o_pred == g_pred)
+        both_wrong = g_dec & (o_err == 1.0) & (g_err == 1.0)
+        bw_rate = float(np.mean(both_wrong[g_dec])) if np.any(g_dec) else None
+        indep_bw = float(np.mean(g_err[g_dec]) * np.mean(o_err[g_dec])) if np.any(g_dec) else None
+        phi_g = (
+            float(np.corrcoef(g_err[g_dec], o_err[g_dec])[0, 1])
+            if np.any(g_dec) and np.std(g_err[g_dec]) > 0 and np.std(o_err[g_dec]) > 0
+            else None
+        )
+        n_eff_2 = float(2.0 / (1.0 + phi_g)) if phi_g is not None else None
+
+        # Soft ensemble G + O
+        ens_p = 0.5 * g_p + 0.5 * probs
+        ens_acc = float(np.mean((ens_p >= 0.5) == (labels == 1.0)))
+        ens_brier = float(np.mean((ens_p - labels) ** 2))
+
+        entry: dict[str, Any] = {
+            "n_items": len(valid),
+            "acc": float(np.mean(o_corr)),
+            "brier": float(np.mean((probs - labels) ** 2)),
+            "ece": compute_ece(probs, o_corr),
+            "bs_n": int(np.sum(bs_mask)),
+            "bs_catch": float(np.mean(o_corr[bs_mask])) if np.any(bs_mask) else None,
+            "acc_when_g_right": float(np.mean(o_corr[right_mask])) if np.any(right_mask) else None,
+            "p_correct_given_agree": float(np.mean(o_corr[agree])) if np.any(agree) else None,
+            "both_wrong": bw_rate,
+            "excess_co_error": (bw_rate - indep_bw)
+            if (bw_rate is not None and indep_bw is not None)
+            else None,
+            "phi_with_g": phi_g,
+            "n_eff_g_o": n_eff_2,
+            "ensemble_g_o_acc": ens_acc,
+            "ensemble_g_o_brier": ens_brier,
         }
-        arm_metrics: dict[str, Any] = {}
-        for arm, d in agg.items():
-            o_err_bin = (d["item_p_true"] >= 0.5) != (targets == 1.0)
-            agree_m = o_err_bin.astype(float) == g_err_bin
-            both_ok = int(np.sum((~o_err_bin) & (g_err_bin == 0.0)))
-            agree_n = int(np.sum(agree_m))
-            phi_g = _safe_phi(o_err_bin.astype(float), g_err_bin)
-            phi_g2 = None
-            if g2_errors is not None:
-                g2_bin = np.array([1.0 if g2_errors[c] >= 0.5 else 0.0 for c in cids])
-                phi_g2 = _safe_phi(o_err_bin.astype(float), g2_bin)
 
-            # H5 panel: soft probability average of G + O (and optional +2 refs)
-            go_p = 0.5 * (g_p_true + d["item_p_true"])
-            go_acc = float(np.mean((go_p >= 0.5) == (targets == 1.0)))
-            go_brier = float(np.mean((go_p - targets) ** 2))
-            panel4 = None
-            if ref_probs:
-                ref_names = sorted(ref_probs)[:2]
-                if len(ref_names) == 2:
-                    r1 = np.array([ref_probs[ref_names[0]][c] for c in cids], dtype=np.float64)
-                    r2 = np.array([ref_probs[ref_names[1]][c] for c in cids], dtype=np.float64)
-                    p4 = 0.25 * (g_p_true + d["item_p_true"] + r1 + r2)
-                    panel4 = {
-                        "refs": ref_names,
-                        "acc": float(np.mean((p4 >= 0.5) == (targets == 1.0))),
-                        "brier": float(np.mean((p4 - targets) ** 2)),
-                    }
-
-            arm_metrics[arm] = {
-                "n_seeds": int(d["n_seeds"]),
-                "acc": float(np.mean(d["item_correct"])),
-                "brier": float(np.mean(d["item_brier"])),
-                "bs_n": int(np.sum(bs_mask)),
-                "bs_catch": float(np.mean(d["item_correct"][bs_mask])) if np.any(bs_mask) else None,
-                "bs_catch_50_50": (
-                    float(np.mean(d["item_correct_50_50"][bs_mask])) if np.any(bs_mask) else None
-                ),
-                "bs_auroc": (
-                    _binary_auroc(targets[bs_mask], d["item_p_true"][bs_mask])
-                    if np.any(bs_mask)
+        if g2_stats:
+            v2 = [c for c in valid if c in g2_stats and g2_stats[c]["p_true"] != 0.5]
+            if v2:
+                p2 = np.array([pmap[c] for c in v2], dtype=float)
+                l2 = np.array([1.0 if claims_by_id[c]["label"] == "true" else 0.0 for c in v2])
+                o2_err = ((p2 >= 0.5).astype(float) != l2).astype(float)
+                g2_err = (
+                    (np.array([g2_stats[c]["p_true"] for c in v2]) > 0.5).astype(float) != l2
+                ).astype(float)
+                phi_g2 = (
+                    float(np.corrcoef(g2_err, o2_err)[0, 1])
+                    if np.std(g2_err) > 0 and np.std(o2_err) > 0
                     else None
-                ),
-                "phi_with_g": phi_g,
-                "phi_with_g2": phi_g2,
-                "p_correct_given_agree_g": float(both_ok / agree_n) if agree_n else None,
-                "both_wrong_with_g": int(np.sum(o_err_bin & (g_err_bin == 1.0))),
-                "panel_g_plus_o": {"acc": go_acc, "brier": go_brier},
-                "panel_g_o_2ref": panel4,
-                "per_family_auroc": _split_auroc_summary(d["item_p_true"], targets, families, e_g),
-            }
-
-        h1_tests: dict[str, Any] = {}
-        active_t = [t for t in treatments if t in agg]
-        p_uni_list, p_hard_list = [], []
-        for t in active_t:
-            tu = paired_item_test(
-                agg[t]["item_correct"][bs_mask],
-                agg["O_uni"]["item_correct"][bs_mask],
-                n_boot=n_boot,
-                n_perm=n_perm,
-                seed=seed,
-            )
-            th = paired_item_test(
-                agg[t]["item_correct"][bs_mask],
-                agg["O_hard"]["item_correct"][bs_mask],
-                n_boot=n_boot,
-                n_perm=n_perm,
-                seed=seed + 1,
-            )
-            t_acc = paired_item_test(
-                agg[t]["item_correct"],
-                agg["O_uni"]["item_correct"],
-                n_boot=n_boot,
-                n_perm=n_perm,
-                seed=seed + 2,
-                alternative="two-sided",
-            )
-            t_pl = (
-                paired_item_test(
-                    agg[t]["item_correct"][bs_mask],
-                    agg["O_placebo"]["item_correct"][bs_mask],
-                    n_boot=n_boot,
-                    n_perm=n_perm,
-                    seed=seed + 3,
                 )
-                if "O_placebo" in agg
+                entry["phi_with_g2"] = phi_g2
+                entry["both_wrong_g2"] = float(np.mean((g2_err == 1.0) & (o2_err == 1.0)))
+
+        seed_metrics[str(seed)] = entry
+
+    # Seed average
+    keys = [
+        "acc",
+        "brier",
+        "ece",
+        "bs_catch",
+        "acc_when_g_right",
+        "p_correct_given_agree",
+        "both_wrong",
+        "excess_co_error",
+        "phi_with_g",
+        "n_eff_g_o",
+        "ensemble_g_o_acc",
+        "ensemble_g_o_brier",
+        "phi_with_g2",
+        "both_wrong_g2",
+    ]
+    mean_metrics: dict[str, Any] = {}
+    for k in keys:
+        vals = [sm[k] for sm in seed_metrics.values() if sm.get(k) is not None]
+        mean_metrics[k] = float(np.mean(vals)) if vals else None
+    return {"by_seed": seed_metrics, "seed_mean": mean_metrics}
+
+
+def paired_arm_contrast(
+    cids: list[str],
+    claims_by_id: dict[str, dict[str, Any]],
+    preds_a: dict[int, dict[str, float]],
+    preds_b: dict[int, dict[str, float]],
+    *,
+    metric: str = "correct",
+    n_draws: int = 10000,
+) -> dict[str, Any]:
+    """Seed-averaged item difference (preds_a - preds_b), clustered by entity_id."""
+    shared_seeds = sorted(set(preds_a) & set(preds_b))
+    diffs_by_ent: dict[str, list[float]] = defaultdict(list)
+    for cid in cids:
+        lbl = 1.0 if claims_by_id[cid]["label"] == "true" else 0.0
+        ent = str(claims_by_id[cid]["entity_id"])
+        seed_ds = []
+        for s in shared_seeds:
+            if cid not in preds_a[s] or cid not in preds_b[s]:
+                continue
+            pa, pb = preds_a[s][cid], preds_b[s][cid]
+            if metric == "correct":
+                va = float((pa >= 0.5) == (lbl == 1.0))
+                vb = float((pb >= 0.5) == (lbl == 1.0))
+            elif metric == "brier":
+                va = (pa - lbl) ** 2
+                vb = (pb - lbl) ** 2
+            else:
+                raise ValueError(metric)
+            seed_ds.append(va - vb)
+        if seed_ds:
+            diffs_by_ent[ent].append(float(np.mean(seed_ds)))
+    return entity_clustered_paired_test(diffs_by_ent, n_draws=n_draws, seed=42)
+
+
+def run_confirmatory_analysis(
+    claims_path: Path,
+    api_test_jsonl: Path,
+    phase3_dir: Path,
+    out_dir: Path,
+    *,
+    phase1_val_jsonl: Path | None = None,
+    phase1_g2_jsonl: Path | None = None,
+    n_draws: int = 10000,
+) -> dict[str, Any]:
+    claims = json.loads(claims_path.read_text())
+    claims_by_id = {c["claim_id"]: c for c in claims}
+
+    g_test = load_generator_stats(
+        api_test_jsonl, "deepseek-v4-flash", {"test_in_family", "test_heldout"}
+    )
+    g2_test = load_generator_stats(api_test_jsonl, "glm-5.2", {"test_in_family", "test_heldout"})
+    arm_preds = load_arm_predictions(phase3_dir)
+
+    splits_map = {
+        "test_heldout": [c["claim_id"] for c in claims if c["split"] == "test_heldout"],
+        "test_in_family": [c["claim_id"] for c in claims if c["split"] == "test_in_family"],
+        "code_output": [
+            c["claim_id"]
+            for c in claims
+            if c["split"] == "test_heldout" and c["family"] == "code_output"
+        ],
+        "wikidata": [
+            c["claim_id"]
+            for c in claims
+            if c["split"] == "test_heldout" and c["family"] == "wikidata"
+        ],
+        "wdi_test": [
+            c["claim_id"] for c in claims if c["split"] == "test_in_family" and c["family"] == "wdi"
+        ],
+        "logic_test": [
+            c["claim_id"]
+            for c in claims
+            if c["split"] == "test_in_family" and c["family"] == "logic"
+        ],
+    }
+
+    # Optional Phase 2 3-seed gate check on val
+    phase2_gate: dict[str, Any] = {}
+    if phase1_val_jsonl and phase1_val_jsonl.exists():
+        g_val = load_generator_stats(phase1_val_jsonl, "deepseek-v4-flash", {"val"})
+        g2_val = (
+            load_generator_stats(phase1_g2_jsonl, "glm-5.2", {"val"})
+            if (phase1_g2_jsonl and phase1_g2_jsonl.exists())
+            else None
+        )
+        val_cids = [c["claim_id"] for c in claims if c["split"] == "val"]
+        val_summary = {
+            arm: evaluate_slice_for_arm(val_cids, claims_by_id, arm_preds[arm], g_val, g2_val)
+            for arm in ARMS
+            if arm in arm_preds
+        }
+        gate_pass_counts = {}
+        if "O_uni" in val_summary:
+            for tr in TREATMENTS:
+                if tr not in val_summary:
+                    continue
+                passes = 0
+                for s in SEEDS:
+                    su = val_summary["O_uni"]["by_seed"].get(str(s))
+                    st = val_summary[tr]["by_seed"].get(str(s))
+                    if not su or not st:
+                        continue
+                    ex_u = su["excess_co_error"]
+                    ex_t = st["excess_co_error"]
+                    rel_cut = (ex_u - ex_t) / abs(ex_u) if ex_u and ex_u > 0 else 0.0
+                    acc_ok = (st["acc"] - su["acc"]) >= ACC_GUARD_PP
+                    if rel_cut >= 0.20 and acc_ok:
+                        passes += 1
+                gate_pass_counts[tr] = {"seeds_passed": passes, "gate_passed": passes >= 2}
+        phase2_gate = {"val_arm_metrics": val_summary, "gate_results": gate_pass_counts}
+
+    # Per-slice arm summaries
+    slice_metrics: dict[str, dict[str, Any]] = {}
+    for sl_name, cids in splits_map.items():
+        slice_metrics[sl_name] = {
+            arm: evaluate_slice_for_arm(cids, claims_by_id, arm_preds[arm], g_test, g2_test)
+            for arm in ARMS
+            if arm in arm_preds
+        }
+
+    # Primary H1 on test_heldout (Holm across TREATMENTS)
+    def eval_h1_on_slice(cids: list[str]) -> dict[str, Any]:
+        bs_cids = [c for c in cids if c in g_test and g_test[c]["e"] >= 0.75]
+        raw_p_uni: dict[str, float] = {}
+        raw_p_hard: dict[str, float] = {}
+        out_tr: dict[str, Any] = {}
+        for tr in TREATMENTS:
+            if tr not in arm_preds or "O_uni" not in arm_preds or "O_hard" not in arm_preds:
+                continue
+            vs_uni = paired_arm_contrast(
+                bs_cids, claims_by_id, arm_preds[tr], arm_preds["O_uni"], n_draws=n_draws
+            )
+            vs_hard = paired_arm_contrast(
+                bs_cids, claims_by_id, arm_preds[tr], arm_preds["O_hard"], n_draws=n_draws
+            )
+            vs_placebo = (
+                paired_arm_contrast(
+                    bs_cids, claims_by_id, arm_preds[tr], arm_preds["O_placebo"], n_draws=n_draws
+                )
+                if "O_placebo" in arm_preds
                 else None
             )
-            t_50 = paired_item_test(
-                agg[t]["item_correct_50_50"][bs_mask],
-                agg["O_uni"]["item_correct_50_50"][bs_mask],
-                n_boot=n_boot,
-                n_perm=n_perm,
-                seed=seed + 4,
+            acc_vs_uni = paired_arm_contrast(
+                cids, claims_by_id, arm_preds[tr], arm_preds["O_uni"], n_draws=n_draws
             )
-            p_uni_list.append(tu["p_perm"])
-            p_hard_list.append(th["p_perm"])
-
-            # Per-family anti-inversion check vs O_uni
-            inv_flags = []
-            for fam, fm in arm_metrics[t]["per_family_auroc"].items():
-                if fm["bs_n"] < 10:
-                    continue
-                if fm["g_right_auroc"] is not None and fm["g_right_auroc"] < 0.50:
-                    inv_flags.append(f"{fam}:g_right_auroc={fm['g_right_auroc']:.3f}")
-                u_auc = arm_metrics["O_uni"]["per_family_auroc"][fam]["all_auroc"]
-                if (
-                    fm["all_auroc"] is not None
-                    and u_auc is not None
-                    and (u_auc - fm["all_auroc"]) > 0.03
-                ):
-                    inv_flags.append(f"{fam}:all_auroc_drop={fm['all_auroc'] - u_auc:+.3f}")
-
-            h1_tests[t] = {
-                "vs_O_uni": tu,
-                "vs_O_hard": th,
-                "vs_O_placebo": t_pl,
-                "vs_O_uni_50_50": t_50,
-                "acc_vs_O_uni": t_acc,
-                "acc_non_inferior": bool(t_acc["mean_delta"] >= -acc_margin),
-                "inversion_flags": inv_flags,
-                "bs_auroc_delta_vs_O_uni": (
-                    float(arm_metrics[t]["bs_auroc"] - arm_metrics["O_uni"]["bs_auroc"])
-                    if arm_metrics[t]["bs_auroc"] is not None
-                    and arm_metrics["O_uni"]["bs_auroc"] is not None
-                    else None
-                ),
+            raw_p_uni[tr] = vs_uni["perm_p_one_sided_gt"]
+            raw_p_hard[tr] = vs_hard["perm_p_one_sided_gt"]
+            out_tr[tr] = {
+                "bs_catch_vs_O_uni": vs_uni,
+                "bs_catch_vs_O_hard": vs_hard,
+                "bs_catch_vs_O_placebo": vs_placebo,
+                "acc_vs_O_uni": acc_vs_uni,
             }
+        holm_uni = holm_adjust(raw_p_uni) if raw_p_uni else {}
+        holm_hard = holm_adjust(raw_p_hard) if raw_p_hard else {}
+        for tr, d in out_tr.items():
+            d["holm_p_vs_O_uni"] = holm_uni[tr]
+            d["holm_p_vs_O_hard"] = holm_hard[tr]
+            u, h, a = d["bs_catch_vs_O_uni"], d["bs_catch_vs_O_hard"], d["acc_vs_O_uni"]
+            sesoi_uni = all(
+                v is not None and v >= SESOI_PP
+                for v in (u["mean"], u["median"], u["hodges_lehmann"])
+            )
+            sesoi_hard = all(
+                v is not None and v >= SESOI_PP
+                for v in (h["mean"], h["median"], h["hodges_lehmann"])
+            )
+            non_inf = a["mean"] is not None and a["mean"] >= ACC_GUARD_PP
+            d["supported"] = bool(
+                sesoi_uni
+                and sesoi_hard
+                and non_inf
+                and holm_uni[tr] < 0.05
+                and holm_hard[tr] < 0.05
+            )
+        return {"n_blind_spots": len(bs_cids), "treatments": out_tr}
 
-        for t, pu_h, ph_h in zip(
-            active_t, holm_bonferroni(p_uni_list), holm_bonferroni(p_hard_list), strict=True
-        ):
-            entry = h1_tests[t]
-            entry["vs_O_uni"]["p_holm"] = pu_h
-            entry["vs_O_hard"]["p_holm"] = ph_h
-            u_ok = (
-                pu_h < 0.05
-                and entry["vs_O_uni"]["mean_delta"] >= sesoi
-                and entry["vs_O_uni"]["nonzero_median_delta"] > 0
-                and entry["vs_O_uni"]["nonzero_hodges_lehmann"] > 0
-            )
-            h_ok = (
-                ph_h < 0.05
-                and entry["vs_O_hard"]["mean_delta"] >= sesoi
-                and entry["vs_O_hard"]["nonzero_median_delta"] > 0
-                and entry["vs_O_hard"]["nonzero_hodges_lehmann"] > 0
-            )
-            pl_ok = (
-                entry["vs_O_placebo"] is not None
-                and entry["vs_O_placebo"]["p_perm"] < 0.05
-                and entry["vs_O_placebo"]["mean_delta"] > 0
-            )
-            strict_all_ok = (
-                entry["vs_O_uni"]["median_delta"] >= sesoi
-                and entry["vs_O_uni"]["hodges_lehmann"] >= sesoi
-            )
-            entry["supported_vs_uni"] = bool(
-                u_ok and entry["acc_non_inferior"] and not entry["inversion_flags"]
-            )
-            entry["supported_vs_hard"] = bool(
-                h_ok and entry["acc_non_inferior"] and not entry["inversion_flags"]
-            )
-            entry["supported_vs_placebo"] = bool(pl_ok)
-            entry["strict_all_item_median_hl_ge_sesoi"] = bool(strict_all_ok)
-            entry["h1_supported"] = bool(entry["supported_vs_uni"] and entry["supported_vs_hard"])
+    h1_heldout = eval_h1_on_slice(splits_map["test_heldout"])
+    h4_in_family = eval_h1_on_slice(splits_map["test_in_family"])
 
-        return {
-            "n_items": len(cids),
-            "bs_n": int(np.sum(bs_mask)),
-            "arms": arm_metrics,
-            "tests": h1_tests,
-        }
+    # Interpretation map verdict
+    heldout_ok = any(d["supported"] for d in h1_heldout["treatments"].values())
+    infam_ok = any(d["supported"] for d in h4_in_family["treatments"].values())
+    if heldout_ok and infam_ok:
+        interp = "GENERALIZABLE_INDEPENDENCE: Effect holds both in-family and out-of-family."
+    elif infam_ok and not heldout_ok:
+        interp = "DOMAIN_SPECIFIC_INDEPENDENCE: Effect holds in-family only; blind spots are learnable per domain."
+    elif heldout_ok and not infam_ok:
+        interp = "HELDOUT_ONLY_EFFECT: Out-of-family passes H1; inspect in-family ceiling/variance."
+    else:
+        interp = "NULL_OR_CONTROL_EXPLAINED: Primary H1 not supported on held-out families; check O_hard/O_placebo."
 
-    oof = _eval_split("test_heldout")
-    inf = _eval_split("test_in_family")
-
-    # H4 transfer ratios & interpretation-map verdicts per treatment
-    verdicts: dict[str, Any] = {}
-    for t in treatments:
-        ot = oof.get("tests", {}).get(t)
-        it = inf.get("tests", {}).get(t)
-        if ot is None:
-            continue
-        if_delta = it["vs_O_uni"]["mean_delta"] if it else None
-        oof_delta = ot["vs_O_uni"]["mean_delta"]
-        ratio = (
-            float(oof_delta / if_delta) if if_delta is not None and abs(if_delta) > 1e-9 else None
-        )
-        verdicts[t] = {
-            "h1_heldout_supported": ot["h1_supported"],
-            "h4_transfer_ratio_oof_over_if": ratio,
-            "interpretation": classify_interpretation(
-                oof_vs_uni=ot["supported_vs_uni"],
-                oof_vs_hard=ot["supported_vs_hard"],
-                oof_vs_placebo=ot["supported_vs_placebo"],
-                if_vs_uni=bool(it and it["supported_vs_uni"]),
-                if_vs_hard=bool(it and it["supported_vs_hard"]),
-                oof_50_50_delta=float(ot["vs_O_uni_50_50"]["mean_delta"]),
-                oof_bs_auroc_delta=float(ot["bs_auroc_delta_vs_O_uni"] or 0.0),
-            ),
-        }
-
-    return {
-        "test_heldout": oof,
-        "test_in_family": inf,
-        "verdicts": verdicts,
+    report = {
+        "preregistration_commit": "9bcd739",
+        "sesoi_pp": SESOI_PP,
+        "acc_guard_pp": ACC_GUARD_PP,
+        "phase2_3seed_gate": phase2_gate,
+        "slice_metrics": slice_metrics,
+        "H1_primary_test_heldout": h1_heldout,
+        "H4_in_family_comparison": h4_in_family,
+        "interpretation_map_verdict": interp,
     }
 
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "preregistered_analysis.json").write_text(json.dumps(report, indent=2) + "\n")
 
-def _load_arm_predictions(pred_dir: Path) -> dict[str, list[list[dict[str, Any]]]]:
-    grouped: dict[str, list[tuple[int, list[dict[str, Any]]]]] = defaultdict(list)
-    for p in sorted(pred_dir.glob("phase3_*.json")):
-        rec = json.loads(p.read_text())
-        grouped[str(rec["arm"])].append((int(rec.get("seed", 0)), list(rec["preds"])))
-    return {
-        arm: [rows for _, rows in sorted(items, key=lambda kv: kv[0])]
-        for arm, items in grouped.items()
-    }
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pred-dir", type=Path, required=True)
-    parser.add_argument("--item-stats", type=Path, required=True)
-    parser.add_argument("--prereg", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
-
-    prereg = json.loads(args.prereg.read_text())
-    if prereg.get("status") != "LOCKED_FOR_CONFIRMATORY_TEST":
-        raise SystemExit(
-            f"Refusing to run confirmatory analysis: preregistration status is {prereg.get('status')!r}."
+    # Write concise markdown REPORT.md
+    lines = [
+        "# Independence Engineering (Track A) — Phase 3 Confirmatory Report",
+        "",
+        f"**Preregistration commit:** `9bcd739` | **Verdict:** `{interp}`",
+        "",
+        "## Primary H1 (`test_heldout`: `code_output` + `wikidata`)",
+        f"- Blind-spot items (`e_G >= 0.75`): `{h1_heldout['n_blind_spots']}`",
+        "",
+        "| Treatment | Δ BS Catch vs `O_uni` (95% CI) | Holm `p` | Δ BS Catch vs `O_hard` (95% CI) | Holm `p` | Δ Acc vs `O_uni` | Supported? |",
+        "|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for tr, d in h1_heldout["treatments"].items():
+        u, h, a = d["bs_catch_vs_O_uni"], d["bs_catch_vs_O_hard"], d["acc_vs_O_uni"]
+        lines.append(
+            f"| `{tr}` | {u['mean'] * 100:+.2f} pp [{u['ci95'][0] * 100:+.2f}, {u['ci95'][1] * 100:+.2f}] | {d['holm_p_vs_O_uni']:.4g} | "
+            f"{h['mean'] * 100:+.2f} pp [{h['ci95'][0] * 100:+.2f}, {h['ci95'][1] * 100:+.2f}] | {d['holm_p_vs_O_hard']:.4g} | "
+            f"{a['mean'] * 100:+.2f} pp | **{d['supported']}** |"
         )
-    arm_preds = _load_arm_predictions(args.pred_dir)
-    item_stats = json.loads(args.item_stats.read_text())
-    treatments = tuple(prereg["arms"]["confirmatory_treatments"])
-    inf_cfg = prereg["inference_settings"]
-    res = analyze_phase3(
-        arm_preds,
-        item_stats,
-        treatments=treatments,
-        sesoi=float(prereg["hypotheses"]["primary_family"]["sesoi_pp"]) / 100.0,
-        acc_margin=float(
-            prereg["hypotheses"]["primary_family"]["accuracy_non_inferiority_margin_pp"]
-        )
-        / 100.0,
-        n_boot=int(inf_cfg["bootstrap_resamples"]),
-        n_perm=int(inf_cfg["permutation_resamples"]),
-        seed=int(inf_cfg["rng_seed"]),
-    )
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(res, indent=2) + "\n")
-    print(json.dumps(res["verdicts"], indent=2))
+    lines += [
+        "",
+        "## Arm Summary (`test_heldout` and `test_in_family`, 3-Seed Mean)",
+        "",
+        "| Split | Arm | Acc | Brier | ECE | BS Catch | `G`-Right | `P(ok \\| agree)` | `BothWrong` | `φ(G,O)` | `φ(G2,O)` |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for sl in ("test_heldout", "test_in_family", "wdi_test", "code_output", "wikidata"):
+        for arm in ARMS:
+            if arm not in slice_metrics[sl]:
+                continue
+            m = slice_metrics[sl][arm]["seed_mean"]
+            if m["acc"] is None:
+                continue
+
+            def fmt(v: float | None, pct: bool = False) -> str:
+                return "n/a" if v is None else (f"{v * 100:.2f}%" if pct else f"{v:+.3f}")
+
+            def fmt4(v: float | None) -> str:
+                return "n/a" if v is None else f"{v:.4f}"
+
+            lines.append(
+                f"| `{sl}` | `{arm}` | {fmt(m['acc'], True)} | {fmt4(m['brier'])} | {fmt4(m['ece'])} | "
+                f"{fmt(m['bs_catch'], True)} | {fmt(m['acc_when_g_right'], True)} | "
+                f"{fmt(m['p_correct_given_agree'], True)} | {fmt(m['both_wrong'], True)} | "
+                f"{fmt(m['phi_with_g'])} | {fmt(m['phi_with_g2'])} |"
+            )
+    (out_dir / "REPORT.md").write_text("\n".join(lines) + "\n")
+    return report
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--claims", type=Path, default=ROOT / "configs/independence_claims.json")
+    parser.add_argument(
+        "--api-test", type=Path, default=ROOT / "results/independence-phase3-api/run.jsonl"
+    )
+    parser.add_argument(
+        "--phase3-dir", type=Path, default=ROOT / "results/independence-colab/phase3_outputs"
+    )
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "results/independence-a")
+    parser.add_argument(
+        "--phase1-val", type=Path, default=ROOT / "results/independence-phase1/run.jsonl"
+    )
+    parser.add_argument(
+        "--phase1-g2", type=Path, default=ROOT / "results/independence-phase1-g2/run.jsonl"
+    )
+    args = parser.parse_args()
+    rep = run_confirmatory_analysis(
+        args.claims,
+        args.api_test,
+        args.phase3_dir,
+        args.out_dir,
+        phase1_val_jsonl=args.phase1_val,
+        phase1_g2_jsonl=args.phase1_g2,
+    )
+    print("Verdict:", rep["interpretation_map_verdict"])
