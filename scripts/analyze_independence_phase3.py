@@ -614,12 +614,19 @@ def run_confirmatory_analysis(
         "| Treatment | Δ BS Catch vs `O_uni` (95% CI) | Holm `p` | Δ BS Catch vs `O_hard` (95% CI) | Holm `p` | Δ Acc vs `O_uni` | Supported? |",
         "|---|---:|---:|---:|---:|---:|---|",
     ]
+
+    def _fmt_diff(d_obj: dict[str, Any]) -> str:
+        if d_obj.get("mean") is None:
+            return "n/a"
+        return f"{d_obj['mean'] * 100:+.2f} pp [{d_obj['ci95'][0] * 100:+.2f}, {d_obj['ci95'][1] * 100:+.2f}]"
+
     for tr, d in h1_heldout["treatments"].items():
         u, h, a = d["bs_catch_vs_O_uni"], d["bs_catch_vs_O_hard"], d["acc_vs_O_uni"]
+        a_str = f"{a['mean'] * 100:+.2f} pp" if a.get("mean") is not None else "n/a"
         lines.append(
-            f"| `{tr}` | {u['mean'] * 100:+.2f} pp [{u['ci95'][0] * 100:+.2f}, {u['ci95'][1] * 100:+.2f}] | {d['holm_p_vs_O_uni']:.4g} | "
-            f"{h['mean'] * 100:+.2f} pp [{h['ci95'][0] * 100:+.2f}, {h['ci95'][1] * 100:+.2f}] | {d['holm_p_vs_O_hard']:.4g} | "
-            f"{a['mean'] * 100:+.2f} pp | **{d['supported']}** |"
+            f"| `{tr}` | {_fmt_diff(u)} | {d['holm_p_vs_O_uni']:.4g} | "
+            f"{_fmt_diff(h)} | {d['holm_p_vs_O_hard']:.4g} | "
+            f"{a_str} | **{d['supported']}** |"
         )
     lines += [
         "",
