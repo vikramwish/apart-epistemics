@@ -178,6 +178,7 @@ def _select_jobs(
     completed: dict[tuple[str, str, int], dict[str, Any]],
     allow_test_eval: bool = False,
     max_items_per_family: int | None = None,
+    family_order: tuple[str, ...] | None = None,
 ) -> list[tuple[dict[str, Any], str, int]]:
     if not allow_test_eval:
         forbidden = [s for s in splits if s not in ALLOWED_PHASE1_SPLITS]
@@ -194,8 +195,15 @@ def _select_jobs(
         for fam in sorted(by_fam):
             eligible.extend(by_fam[fam][:max_items_per_family])
 
-    # Prioritize validation split first so Step 5 baseline diagnostics finish early.
-    eligible.sort(key=lambda c: (0 if c["split"] == "val" else 1, c["claim_id"]))
+    # Prioritize validation split first, then optional explicit family order.
+    fam_rank = {f: idx for idx, f in enumerate(family_order or ())}
+    eligible.sort(
+        key=lambda c: (
+            0 if c["split"] == "val" else 1,
+            fam_rank.get(c["family"], len(fam_rank)),
+            c["claim_id"],
+        )
+    )
 
     jobs: list[tuple[dict[str, Any], str, int]] = []
     for claim in eligible:
@@ -290,6 +298,7 @@ def run_sampling(
     workers: int = 8,
     allow_test_eval: bool = False,
     max_items_per_family: int | None = None,
+    family_order: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     claims = json.loads(claims_path.read_text())
@@ -310,6 +319,7 @@ def run_sampling(
         completed,
         allow_test_eval=allow_test_eval,
         max_items_per_family=max_items_per_family,
+        family_order=family_order,
     )
 
     stopped = threading.Event()
@@ -411,6 +421,7 @@ if __name__ == "__main__":
     parser.add_argument("--budget-usd", type=float, default=120.0)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--max-items-per-family", type=int)
+    parser.add_argument("--family-order", nargs="+", default=None)
     parser.add_argument("--allow-test-eval", action="store_true")
     args = parser.parse_args()
 
@@ -425,5 +436,6 @@ if __name__ == "__main__":
         workers=args.workers,
         allow_test_eval=args.allow_test_eval,
         max_items_per_family=args.max_items_per_family,
+        family_order=tuple(args.family_order) if args.family_order else None,
     )
     print(json.dumps(res, indent=2))
