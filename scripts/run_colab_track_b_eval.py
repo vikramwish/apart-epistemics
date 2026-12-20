@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import io
 import json
 import shutil
+import subprocess
 import tarfile
 import time
 import zipfile
@@ -42,7 +44,22 @@ def resolve_adapter_dir(adapter_path: Path | None = None) -> Path:
             extract_root = cand
             break
         extract_root.mkdir(parents=True, exist_ok=True)
-        if cand.suffix == ".zip":
+        magic = cand.read_bytes()[:4]
+        if magic == b"\x28\xb5\x2f\xfd":  # Zstandard (.tar.zst)
+            try:
+                import zstandard as zstd
+
+                with cand.open("rb") as fh:
+                    dctx = zstd.ZstdDecompressor()
+                    with dctx.stream_reader(fh) as reader:
+                        raw_tar = reader.read()
+                with tarfile.open(fileobj=io.BytesIO(raw_tar), mode="r:") as tf:
+                    tf.extractall(extract_root)
+            except ImportError:
+                subprocess.run(
+                    ["tar", "--zstd", "-xf", str(cand), "-C", str(extract_root)], check=True
+                )
+        elif cand.suffix == ".zip" or magic[:2] == b"PK":
             with zipfile.ZipFile(cand, "r") as zf:
                 zf.extractall(extract_root)
         else:
@@ -142,6 +159,9 @@ def main() -> None:
         "study4_recall": [x["prompt"] for x in payload["study4_recall"]],
         "copy_probes": [x["prompt"] for x in payload["copy_probes"]],
     }
+    for opt_sec in ("metales_probes", "echo_probes", "bridge_items"):
+        if opt_sec in payload:
+            sections[opt_sec] = [x["prompt"] for x in payload[opt_sec]]
 
     results: dict[str, dict[str, list[float]]] = {"base": {}, "track_b": {}}
     print("=== Scoring BASE model ===", flush=True)

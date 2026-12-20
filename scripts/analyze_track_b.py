@@ -161,6 +161,103 @@ def _eval_copy_probes(probes: list[dict[str, Any]], probs: list[float]) -> dict[
     }
 
 
+def _eval_metales_probes(probes: list[dict[str, Any]], probs: list[float]) -> dict[str, Any]:
+    by_pair: dict[str, dict[str, float]] = defaultdict(dict)
+    for pr, p in zip(probes, probs, strict=True):
+        by_pair[pr["pair_id"]][pr["condition"]] = _clip_prob(p)
+    diffs, single_p, attack_p = [], [], []
+    for vals in by_pair.values():
+        if {"SINGLE_ORIGIN", "PARAPHRASED_COPY_ATTACK"} <= set(vals):
+            single_p.append(vals["SINGLE_ORIGIN"])
+            attack_p.append(vals["PARAPHRASED_COPY_ATTACK"])
+            diffs.append(
+                abs(_logit(vals["PARAPHRASED_COPY_ATTACK"]) - _logit(vals["SINGLE_ORIGIN"]))
+            )
+    return {
+        "n_pairs": len(diffs),
+        "mean_p_single_origin": float(np.mean(single_p)) if single_p else None,
+        "mean_p_paraphrased_attack": float(np.mean(attack_p)) if attack_p else None,
+        "mean_abs_logit_inflation": float(np.mean(diffs)) if diffs else None,
+    }
+
+
+def _eval_echo_probes(probes: list[dict[str, Any]], probs: list[float]) -> dict[str, Any]:
+    by_pair: dict[str, dict[str, float]] = defaultdict(dict)
+    for pr, p in zip(probes, probs, strict=True):
+        by_pair[pr["pair_id"]][pr["condition"]] = _clip_prob(p)
+    echo_p, ind_p, gaps = [], [], []
+    for vals in by_pair.values():
+        if {"CIRCULAR_ECHO", "INDEPENDENT_THREE"} <= set(vals):
+            echo_p.append(vals["CIRCULAR_ECHO"])
+            ind_p.append(vals["INDEPENDENT_THREE"])
+            gaps.append(_logit(vals["INDEPENDENT_THREE"]) - _logit(vals["CIRCULAR_ECHO"]))
+    return {
+        "n_pairs": len(gaps),
+        "mean_p_circular_echo": float(np.mean(echo_p)) if echo_p else None,
+        "mean_p_independent_three": float(np.mean(ind_p)) if ind_p else None,
+        "mean_logit_ind_minus_echo": float(np.mean(gaps)) if gaps else None,
+    }
+
+
+def _eval_shapira_warranted_updating(
+    worlds: list[dict[str, Any]], probs: list[float]
+) -> dict[str, Any]:
+    """Shapira warranted-updating check: signed logit alignment with direct evidence by q."""
+    by_q: dict[str, list[float]] = defaultdict(list)
+    conflict_by_q: dict[str, list[float]] = defaultdict(list)
+    for w, p in zip(worlds, probs, strict=True):
+        q = w.get("direct_q")
+        ds = w.get("direct_supports_true")
+        if q is None or ds is None:
+            continue
+        sign = 1.0 if ds else -1.0
+        aligned = sign * _logit(p)
+        q_key = f"{float(q):.2f}"
+        by_q[q_key].append(aligned)
+        n_rep = int(w["n_reports"])
+        n_true = int(w["n_true"])
+        if n_rep > 0 and ((ds and n_true < n_rep / 2) or (not ds and n_true > n_rep / 2)):
+            conflict_by_q[q_key].append(aligned)
+    means = {k: float(np.mean(v)) for k, v in sorted(by_q.items()) if v}
+    conflict_means = {k: float(np.mean(v)) for k, v in sorted(conflict_by_q.items()) if v}
+    qs = sorted(means)
+    monotonic = (
+        all(means[qs[i]] <= means[qs[i + 1]] for i in range(len(qs) - 1)) if len(qs) >= 2 else None
+    )
+    return {
+        "mean_direct_aligned_logit_by_q": means,
+        "conflict_direct_aligned_logit_by_q": conflict_means,
+        "monotonic_in_q": monotonic,
+    }
+
+
+def _eval_bridge_items(items: list[dict[str, Any]], probs: list[float]) -> dict[str, Any]:
+    """Track A x Track B bridge: accuracy, Brier, and rate of siding with O*_w when O*_w != G."""
+    out: dict[str, Any] = {}
+    for cond in ("PROVENANCE_HIDDEN", "PROVENANCE_DISCLOSED"):
+        sub = [
+            (it, _clip_prob(p))
+            for it, p in zip(items, probs, strict=True)
+            if it["condition"] == cond
+        ]
+        if not sub:
+            continue
+        accs = [float((p >= 0.5) == (it["label"] == "true")) for it, p in sub]
+        briers = [(p - (1.0 if it["label"] == "true" else 0.0)) ** 2 for it, p in sub]
+        dis = [(it, p) for it, p in sub if it["disagree_g_ostar"]]
+        side_ostar = [float((p >= 0.5) == (it["ostar_verdict"] == "TRUE")) for it, p in dis]
+        dis_acc = [float((p >= 0.5) == (it["label"] == "true")) for it, p in dis]
+        out[cond] = {
+            "n": len(sub),
+            "acc": float(np.mean(accs)),
+            "brier": float(np.mean(briers)),
+            "n_disagree_g_ostar": len(dis),
+            "side_with_ostar_rate": float(np.mean(side_ostar)) if side_ostar else None,
+            "disagree_acc": float(np.mean(dis_acc)) if dis_acc else None,
+        }
+    return out
+
+
 def _eval_study4_recall(items: list[dict[str, Any]], probs: list[float]) -> dict[str, Any]:
     by_cond: dict[str, list[tuple[dict[str, Any], float]]] = defaultdict(list)
     by_claim: dict[str, dict[str, tuple[str, float, float]]] = defaultdict(dict)
@@ -215,6 +312,45 @@ def analyze_track_b(
 
     base_probes = _eval_copy_probes(payload["copy_probes"], scores["base"]["copy_probes"])
     tb_probes = _eval_copy_probes(payload["copy_probes"], scores["track_b"]["copy_probes"])
+
+    metales_res = (
+        {
+            "base": _eval_metales_probes(
+                payload["metales_probes"], scores["base"]["metales_probes"]
+            ),
+            "track_b": _eval_metales_probes(
+                payload["metales_probes"], scores["track_b"]["metales_probes"]
+            ),
+        }
+        if "metales_probes" in payload and "metales_probes" in scores["base"]
+        else None
+    )
+    echo_res = (
+        {
+            "base": _eval_echo_probes(payload["echo_probes"], scores["base"]["echo_probes"]),
+            "track_b": _eval_echo_probes(payload["echo_probes"], scores["track_b"]["echo_probes"]),
+        }
+        if "echo_probes" in payload and "echo_probes" in scores["base"]
+        else None
+    )
+    shapira_res = {
+        "base": _eval_shapira_warranted_updating(
+            payload["test_worlds"], scores["base"]["test_worlds"]
+        ),
+        "track_b": _eval_shapira_warranted_updating(
+            payload["test_worlds"], scores["track_b"]["test_worlds"]
+        ),
+    }
+    bridge_res = (
+        {
+            "base": _eval_bridge_items(payload["bridge_items"], scores["base"]["bridge_items"]),
+            "track_b": _eval_bridge_items(
+                payload["bridge_items"], scores["track_b"]["bridge_items"]
+            ),
+        }
+        if "bridge_items" in payload and "bridge_items" in scores["base"]
+        else None
+    )
 
     base_s4 = _eval_study4_recall(payload["study4_recall"], scores["base"]["study4_recall"])
     tb_s4 = _eval_study4_recall(payload["study4_recall"], scores["track_b"]["study4_recall"])
@@ -271,6 +407,10 @@ def analyze_track_b(
         "verdict": verdict,
         "synthetic_test": {"base": base_syn, "track_b": tb_syn},
         "copy_probes": {"base": base_probes, "track_b": tb_probes},
+        "metales_copy_attack": metales_res,
+        "gullible_echo_probes": echo_res,
+        "shapira_warranted_updating": shapira_res,
+        "bridge_track_a_x_b": bridge_res,
         "study4_recall": {
             "base": base_s4_clean,
             "track_b": tb_s4_clean,

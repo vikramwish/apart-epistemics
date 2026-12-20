@@ -171,12 +171,21 @@ def load_arm_predictions(phase3_dir: Path) -> dict[str, dict[int, dict[str, floa
     return preds
 
 
+REF_MODELS = (
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it",
+    "qwen3.8-27b",
+    "nemotron-SEA-LION-v4.8-120b-a12b",
+)
+
+
 def evaluate_slice_for_arm(
     cids: list[str],
     claims_by_id: dict[str, dict[str, Any]],
     arm_seed_preds: dict[int, dict[str, float]],
     g_stats: dict[str, dict[str, float]],
     g2_stats: dict[str, dict[str, float]] | None = None,
+    ref_stats: dict[str, dict[str, dict[str, float]]] | None = None,
 ) -> dict[str, Any]:
     """Compute per-seed and seed-averaged metrics for one arm on a claim slice."""
     seed_metrics: dict[str, dict[str, Any]] = {}
@@ -251,6 +260,81 @@ def evaluate_slice_for_arm(
                 entry["phi_with_g2"] = phi_g2
                 entry["both_wrong_g2"] = float(np.mean((g2_err == 1.0) & (o2_err == 1.0)))
 
+        if ref_stats:
+            avail_refs = [m for m in REF_MODELS if ref_stats.get(m)]
+            if len(avail_refs) >= 2:
+                two_refs = [
+                    m
+                    for m in ("gemma-4-26b-a4b-it", "nemotron-SEA-LION-v4.8-120b-a12b")
+                    if m in avail_refs
+                ]
+                if len(two_refs) < 2:
+                    two_refs = avail_refs[:2]
+                v_ref = [
+                    c
+                    for c in valid
+                    if all(c in ref_stats[m] and ref_stats[m][c]["p_true"] != 0.5 for m in two_refs)
+                ]
+                if v_ref:
+                    l_r = np.array(
+                        [1.0 if claims_by_id[c]["label"] == "true" else 0.0 for c in v_ref]
+                    )
+                    p_g_r = np.array([g_stats[c]["p_true"] for c in v_ref], dtype=float)
+                    p_o_r = np.array([pmap[c] for c in v_ref], dtype=float)
+                    p_refs = [
+                        np.array([ref_stats[m][c]["p_true"] for c in v_ref], dtype=float)
+                        for m in two_refs
+                    ]
+                    p_panel = np.mean([p_g_r, p_o_r, *p_refs], axis=0)
+                    entry["panel_g_o_2ref_acc"] = float(np.mean((p_panel >= 0.5) == (l_r == 1.0)))
+                    entry["panel_g_o_2ref_brier"] = float(np.mean((p_panel - l_r) ** 2))
+                    all_r_valid = [
+                        c
+                        for c in valid
+                        if all(
+                            c in ref_stats[m] and ref_stats[m][c]["p_true"] != 0.5
+                            for m in avail_refs
+                        )
+                    ]
+                    if len(all_r_valid) >= 10:
+                        la = np.array(
+                            [
+                                1.0 if claims_by_id[c]["label"] == "true" else 0.0
+                                for c in all_r_valid
+                            ]
+                        )
+                        err_mat = [
+                            (
+                                (np.array([g_stats[c]["p_true"] for c in all_r_valid]) > 0.5)
+                                != (la == 1.0)
+                            ).astype(float),
+                            (
+                                (np.array([pmap[c] for c in all_r_valid]) >= 0.5) != (la == 1.0)
+                            ).astype(float),
+                        ]
+                        for m in avail_refs:
+                            err_mat.append(
+                                (
+                                    (
+                                        np.array([ref_stats[m][c]["p_true"] for c in all_r_valid])
+                                        > 0.5
+                                    )
+                                    != (la == 1.0)
+                                ).astype(float)
+                            )
+                        k_m = len(err_mat)
+                        phis = []
+                        for i in range(k_m):
+                            for j in range(i + 1, k_m):
+                                if np.std(err_mat[i]) > 0 and np.std(err_mat[j]) > 0:
+                                    phis.append(float(np.corrcoef(err_mat[i], err_mat[j])[0, 1]))
+                        if phis:
+                            mean_phi = float(np.mean(phis))
+                            entry["n_eff_g_o_ref"] = float(
+                                k_m / (1.0 + (k_m - 1) * max(mean_phi, -1.0 / k_m))
+                            )
+                            entry["mean_phi_g_o_ref"] = mean_phi
+
         seed_metrics[str(seed)] = entry
 
     # Seed average
@@ -269,6 +353,10 @@ def evaluate_slice_for_arm(
         "ensemble_g_o_brier",
         "phi_with_g2",
         "both_wrong_g2",
+        "panel_g_o_2ref_acc",
+        "panel_g_o_2ref_brier",
+        "n_eff_g_o_ref",
+        "mean_phi_g_o_ref",
     ]
     mean_metrics: dict[str, Any] = {}
     for k in keys:
@@ -337,6 +425,7 @@ def run_confirmatory_analysis(
     *,
     phase1_val_jsonl: Path | None = None,
     phase1_g2_jsonl: Path | None = None,
+    api_ref_jsonl: Path | None = None,
     target_model: str | None = None,
     n_draws: int = 10000,
 ) -> dict[str, Any]:
@@ -348,6 +437,12 @@ def run_confirmatory_analysis(
         api_test_jsonl, resolved_target, {"test_in_family", "test_heldout"}
     )
     g2_test = load_generator_stats(api_test_jsonl, "glm-5.2", {"test_in_family", "test_heldout"})
+    ref_test: dict[str, dict[str, dict[str, float]]] | None = None
+    if api_ref_jsonl and api_ref_jsonl.exists():
+        ref_test = {
+            m: load_generator_stats(api_ref_jsonl, m, {"test_in_family", "test_heldout"})
+            for m in REF_MODELS
+        }
     arm_preds = load_arm_predictions(phase3_dir)
 
     splits_map = {
@@ -412,7 +507,9 @@ def run_confirmatory_analysis(
     slice_metrics: dict[str, dict[str, Any]] = {}
     for sl_name, cids in splits_map.items():
         slice_metrics[sl_name] = {
-            arm: evaluate_slice_for_arm(cids, claims_by_id, arm_preds[arm], g_test, g2_test)
+            arm: evaluate_slice_for_arm(
+                cids, claims_by_id, arm_preds[arm], g_test, g2_test, ref_stats=ref_test
+            )
             for arm in ARMS
             if arm in arm_preds
         }
@@ -517,12 +614,19 @@ def run_confirmatory_analysis(
         "| Treatment | Δ BS Catch vs `O_uni` (95% CI) | Holm `p` | Δ BS Catch vs `O_hard` (95% CI) | Holm `p` | Δ Acc vs `O_uni` | Supported? |",
         "|---|---:|---:|---:|---:|---:|---|",
     ]
+
+    def _fmt_diff(d_obj: dict[str, Any]) -> str:
+        if d_obj.get("mean") is None:
+            return "n/a"
+        return f"{d_obj['mean'] * 100:+.2f} pp [{d_obj['ci95'][0] * 100:+.2f}, {d_obj['ci95'][1] * 100:+.2f}]"
+
     for tr, d in h1_heldout["treatments"].items():
         u, h, a = d["bs_catch_vs_O_uni"], d["bs_catch_vs_O_hard"], d["acc_vs_O_uni"]
+        a_str = f"{a['mean'] * 100:+.2f} pp" if a.get("mean") is not None else "n/a"
         lines.append(
-            f"| `{tr}` | {u['mean'] * 100:+.2f} pp [{u['ci95'][0] * 100:+.2f}, {u['ci95'][1] * 100:+.2f}] | {d['holm_p_vs_O_uni']:.4g} | "
-            f"{h['mean'] * 100:+.2f} pp [{h['ci95'][0] * 100:+.2f}, {h['ci95'][1] * 100:+.2f}] | {d['holm_p_vs_O_hard']:.4g} | "
-            f"{a['mean'] * 100:+.2f} pp | **{d['supported']}** |"
+            f"| `{tr}` | {_fmt_diff(u)} | {d['holm_p_vs_O_uni']:.4g} | "
+            f"{_fmt_diff(h)} | {d['holm_p_vs_O_hard']:.4g} | "
+            f"{a_str} | **{d['supported']}** |"
         )
     lines += [
         "",
@@ -572,6 +676,12 @@ if __name__ == "__main__":
         "--phase1-g2", type=Path, default=ROOT / "results/independence-phase1-g2/run.jsonl"
     )
     parser.add_argument(
+        "--api-ref",
+        type=Path,
+        default=ROOT / "results/independence-phase3-ref/run.jsonl",
+        help="Optional reference-pool test JSONL for H2 (n_eff) and H5 (G+O+2-ref).",
+    )
+    parser.add_argument(
         "--target-model",
         type=str,
         default=None,
@@ -585,6 +695,7 @@ if __name__ == "__main__":
         args.out_dir,
         phase1_val_jsonl=args.phase1_val,
         phase1_g2_jsonl=args.phase1_g2,
+        api_ref_jsonl=args.api_ref,
         target_model=args.target_model,
     )
     print("Verdict:", rep["interpretation_map_verdict"])
