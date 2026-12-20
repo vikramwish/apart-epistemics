@@ -403,8 +403,14 @@ def main() -> None:
             print(f"Saved {wpath.name}: pool_acc={wdata['pool_acc'] * 100:.2f}%", flush=True)
         weak_label_maps[arm] = {p["claim_id"]: p["p_true"] for p in wdata["pool_preds"]}
 
-    # Step 3: Fine-tune S0 (3 seeds x 4 label sources) on train_label_pool
-    for seed in (42, 43, 44):
+    # Step 3: Fine-tune S0 (optional /content/phase4_seeds.txt subset so each seed backs up cleanly)
+    seed_file = Path("/content/phase4_seeds.txt")
+    seeds = (
+        tuple(int(x) for x in seed_file.read_text().split() if x.strip())
+        if seed_file.exists()
+        else (42, 43, 44)
+    )
+    for seed in seeds:
         for src in ("O_uni", "O_hard", "O*_w", "Oracle"):
             safe = src.replace("*", "star")
             spath = OUT_DIR / f"phase4_strong_{safe}_s{seed}.json.gz"
